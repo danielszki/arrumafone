@@ -62,6 +62,46 @@ const pages = [
     sitemap: { changefreq: "weekly", priority: "0.9" },
   },
   {
+    route: "/conserto-de-celular-butanta",
+    file: "conserto-de-celular-butanta/index.html",
+    title: "Conserto de celular no Butantã (SP) | ArrumaFone",
+    description:
+      "Conserto de celular no Butantã, em domicílio, a partir da nossa base na Rua Júlio Rebollo Perez. Troca de tela, bateria e conector com hora marcada e orçamento claro.",
+    sitemap: { changefreq: "weekly", priority: "0.8" },
+  },
+  {
+    route: "/conserto-de-celular-morumbi",
+    file: "conserto-de-celular-morumbi/index.html",
+    title: "Conserto de celular no Morumbi (SP) | ArrumaFone",
+    description:
+      "Conserto de celular no Morumbi, em domicílio: troca de tela, bateria e conector USB com hora marcada, perto do Estádio, do Shopping Morumbi e da Estação São Paulo-Morumbi.",
+    sitemap: { changefreq: "weekly", priority: "0.8" },
+  },
+  {
+    route: "/conserto-de-celular-vila-sonia",
+    file: "conserto-de-celular-vila-sonia/index.html",
+    title: "Conserto de celular na Vila Sônia (SP) | ArrumaFone",
+    description:
+      "Conserto de celular na Vila Sônia, em domicílio: técnico com hora marcada no Jardim Sabiá, Monte Kemel, Conjunto Residencial Morumbi e entorno da Estação Vila Sônia.",
+    sitemap: { changefreq: "weekly", priority: "0.8" },
+  },
+  {
+    route: "/conserto-de-celular-raposo-tavares",
+    file: "conserto-de-celular-raposo-tavares/index.html",
+    title: "Conserto de celular no Raposo Tavares (SP) | ArrumaFone",
+    description:
+      "Conserto de celular no distrito Raposo Tavares, em domicílio: Cohab, Jardim Raposo Tavares, Parque Ipê e condomínios da rodovia, com orçamento aprovado antes do serviço.",
+    sitemap: { changefreq: "weekly", priority: "0.8" },
+  },
+  {
+    route: "/conserto-de-celular-pinheiros",
+    file: "conserto-de-celular-pinheiros/index.html",
+    title: "Conserto de celular em Pinheiros (SP) | ArrumaFone",
+    description:
+      "Conserto de celular em Pinheiros, em domicílio e no escritório: Estação Pinheiros, Faria Lima e Rua dos Pinheiros. Atendimento de segunda a sexta até as 22h.",
+    sitemap: { changefreq: "weekly", priority: "0.8" },
+  },
+  {
     // Página de redirecionamento para o formulário de avaliação do Google.
     // Fica fora do sitemap e com noindex: o destino é o perfil no Google.
     route: "/avalie-no-google",

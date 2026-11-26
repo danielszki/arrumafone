@@ -60,6 +60,26 @@ const PAGE_META: Record<string, { title: string; description: string; noindex?: 
     title: 'Reparo de conector USB de celular em São Paulo | ArrumaFone',
     description: 'Reparo de conector de carga (USB-C e Lightning) em São Paulo, em domicílio: diagnóstico primeiro, orçamento aprovado antes de qualquer reparo.',
   },
+  '/conserto-de-celular-butanta': {
+    title: 'Conserto de celular no Butantã (SP) | ArrumaFone',
+    description: 'Conserto de celular no Butantã, em domicílio, a partir da nossa base na Rua Júlio Rebollo Perez. Troca de tela, bateria e conector com hora marcada e orçamento claro.',
+  },
+  '/conserto-de-celular-morumbi': {
+    title: 'Conserto de celular no Morumbi (SP) | ArrumaFone',
+    description: 'Conserto de celular no Morumbi, em domicílio: troca de tela, bateria e conector USB com hora marcada, perto do Estádio, do Shopping Morumbi e da Estação São Paulo-Morumbi.',
+  },
+  '/conserto-de-celular-vila-sonia': {
+    title: 'Conserto de celular na Vila Sônia (SP) | ArrumaFone',
+    description: 'Conserto de celular na Vila Sônia, em domicílio: técnico com hora marcada no Jardim Sabiá, Monte Kemel, Conjunto Residencial Morumbi e entorno da Estação Vila Sônia.',
+  },
+  '/conserto-de-celular-raposo-tavares': {
+    title: 'Conserto de celular no Raposo Tavares (SP) | ArrumaFone',
+    description: 'Conserto de celular no distrito Raposo Tavares, em domicílio: Cohab, Jardim Raposo Tavares, Parque Ipê e condomínios da rodovia, com orçamento aprovado antes do serviço.',
+  },
+  '/conserto-de-celular-pinheiros': {
+    title: 'Conserto de celular em Pinheiros (SP) | ArrumaFone',
+    description: 'Conserto de celular em Pinheiros, em domicílio e no escritório: Estação Pinheiros, Faria Lima e Rua dos Pinheiros. Atendimento de segunda a sexta até as 22h.',
+  },
   '/avalie-no-google': {
     title: 'Avalie a ArrumaFone no Google | ArrumaFone',
     description: 'Foi atendido pela ArrumaFone? Conte sua experiência em uma avaliação no Google. Leva menos de um minuto e ajuda quem está escolhendo uma assistência.',
@@ -407,6 +427,216 @@ function ServicePage({ detail }: { detail: ServiceDetail }) {
   );
 }
 
+type Neighborhood = {
+  slug: string;
+  name: string;
+  h1: string;
+  intro: string[];
+  spots: { title: string; copy: string }[];
+  faq: { q: string; a: string }[];
+  photo: { src: string; alt: string; width: number; height: number };
+};
+
+// Páginas de bairro: conteúdo local real e diferente em cada uma (regra
+// anti-doorway: nada de texto trocado — referências verificadas de cada região).
+const neighborhoods: Neighborhood[] = [
+  {
+    slug: 'conserto-de-celular-butanta',
+    name: 'Butantã',
+    h1: 'Conserto de celular no Butantã, São Paulo',
+    intro: [
+      'A base da ArrumaFone fica no próprio Butantã, na Rua Júlio Rebollo Perez, 322. Quem mora, estuda ou trabalha por aqui tem o técnico mais perto possível: você combina o horário pelo WhatsApp e a gente vai até você — casa, apartamento, sala ou a entrada da USP.',
+      'Atendemos o distrito inteiro: da Av. Corifeu de Azevedo Marques ao entorno da Estação Butantã (Linha 4-Amarela), da Cidade Universitária ao Instituto Butantan e as ruas em volta da Av. Vital Brasil. Como a base é aqui, encaixar horário no mesmo dia costuma ser mais simples do que em bairros mais distantes.',
+    ],
+    spots: [
+      { title: 'USP e Cidade Universitária', copy: 'Alunos, professores e salas do campus: troca de tela, bateria ou conector com hora marcada, sem você atravessar a cidade.' },
+      { title: 'Estação Butantã (Linha 4-Amarela)', copy: 'Quem pega o metrô todo dia sabe o estrago de um celular quebrado. Resolvemos no horário que couber na sua rotina.' },
+      { title: 'Comércio da Av. Corifeu e Av. Vital Brasil', copy: 'Lojas, consultórios e escritórios da região: atendemos no local, no horário que menos atrapalhar o atendimento ao cliente.' },
+    ],
+    faq: [
+      { q: 'Vocês atendem perto da USP?', a: 'Atendemos todo o distrito do Butantã, incluindo a Cidade Universitária e o entorno. É só informar o prédio ou a entrada do campus na avaliação rápida.' },
+      { q: 'A loja fica no Butantã mesmo?', a: 'A base fica na Rua Júlio Rebollo Perez, 322, no Butantã. O atendimento é em domicílio: o técnico vai até você com as ferramentas.' },
+      { q: 'Consigo atendimento no mesmo dia?', a: 'Como a base é no bairro, os horários mais próximos costumam sair com mais facilidade. Depende da agenda do dia — chame no WhatsApp para conferir.' },
+    ],
+    photo: { src: '/fotos/bancada-de-trabalho.jpg', alt: 'Bancada de trabalho da ArrumaFone com ferramentas e celulares em reparo', width: 1045, height: 624 },
+  },
+  {
+    slug: 'conserto-de-celular-morumbi',
+    name: 'Morumbi',
+    h1: 'Conserto de celular no Morumbi, São Paulo',
+    intro: [
+      'O Morumbi é um dos pontos onde a ArrumaFone mais atende: condomínios, casas e escritórios entre o Estádio do Morumbi, o Shopping Morumbi e a Estação São Paulo-Morumbi (Linha 4-Amarela).',
+      'A nossa base fica logo ali, no Butantã — o que significa hora marcada de verdade e possibilidade de encaixe no mesmo dia. Você não precisa sair de casa nem arriscar o aparelho em viagem: o técnico vai até você, testa tudo e explica o que estava errado.',
+    ],
+    spots: [
+      { title: 'Estádio do Morumbi', copy: 'Moradores e quem trabalha na região do estádio: em dia de jogo o trânsito muda, então combinamos o horário com folga.' },
+      { title: 'Shopping Morumbi e Av. Giovanni Gronchi', copy: 'Quem trabalha no shopping ou nos prédios da Av. Giovanni Gronchi pode resolver o aparelho no intervalo — com hora marcada.' },
+      { title: 'Estação São Paulo-Morumbi (Linha 4)', copy: 'Rotina puxada não combina com celular quebrado. Atendemos o entorno da estação no horário que você escolher.' },
+    ],
+    faq: [
+      { q: 'Atendem em condomínio com portaria?', a: 'Sim. Combinamos a entrega na portaria ou subimos com a autorização do condomínio, como você preferir.' },
+      { q: 'Em dia de jogo no Morumbi dá para agendar?', a: 'Dá sim — só evitamos os horários de maior fluxo. Combinamos com folga pelo WhatsApp.' },
+      { q: 'Quais serviços vocês fazem no Morumbi?', a: 'Troca de tela, troca de bateria e reparo de conector USB, além de diagnóstico para outros defeitos.' },
+    ],
+    photo: { src: '/fotos/teste-antes-de-entregar.jpg', alt: 'Celular sendo testado na bancada depois do serviço, antes de entregar', width: 813, height: 1080 },
+  },
+  {
+    slug: 'conserto-de-celular-vila-sonia',
+    name: 'Vila Sônia',
+    h1: 'Conserto de celular na Vila Sônia, São Paulo',
+    intro: [
+      'A Vila Sônia é o distrito mais populoso da Subprefeitura do Butantã — mais de 120 mil pessoas entre o Jardim Sabiá, o Jardim Monte Kemel, o Conjunto Residencial Morumbi e o entorno da Estação Vila Sônia–Profa. Elisabeth Tenreiro, da Linha 4-Amarela.',
+      'A ArrumaFone atende toda essa área com hora marcada, a partir da nossa base no Butantã. De apartamento no Conjunto Residencial Morumbi a casa no Jardim Sabiá, o técnico leva a bancada até você e o serviço é feito na sua frente.',
+    ],
+    spots: [
+      { title: 'Estação Vila Sônia–Profa. Elisabeth Tenreiro', copy: 'Terminal de ônibus integrado, na Av. Profº Francisco Morato: se a rotina é metrô + ônibus, resolvemos no horário que você chegar em casa.' },
+      { title: 'Jardim Sabiá, Monte Kemel e vizinhanças', copy: 'Bairros residenciais cheios de prédios e casas: atendimento tranquilo, com orçamento aprovado antes de qualquer cobrança.' },
+      { title: 'Conjunto Residencial Morumbi', copy: 'Grande concentração de apartamentos — e de celular quebrado. Combinamos a melhor hora para não atrapalhar seu dia.' },
+    ],
+    faq: [
+      { q: 'Vocês atendem perto da estação da Linha 4?', a: 'Sim. Atendemos todo o distrito da Vila Sônia, incluindo o entorno da Estação Vila Sônia e do terminal de ônibus.' },
+      { q: 'Atendem em casa e em apartamento?', a: 'Nos dois. Em apartamento, basta combinar a autorização na portaria.' },
+      { q: 'Quanto tempo leva o reparo?', a: 'Depende do modelo e do defeito; a previsão vem no orçamento, antes de começar. Na maioria dos casos, no mesmo dia.' },
+    ],
+    photo: { src: '/fotos/aparelho-aberto.jpg', alt: 'Celular aberto sobre a bancada durante o reparo', width: 1280, height: 720 },
+  },
+  {
+    slug: 'conserto-de-celular-raposo-tavares',
+    name: 'Raposo Tavares',
+    h1: 'Conserto de celular no Raposo Tavares, São Paulo',
+    intro: [
+      'O distrito Raposo Tavares cresceu junto com a rodovia de mesmo nome e virou uma das áreas mais residenciais da zona oeste: condomínios e comunidades do Cohab Raposo Tavares ao Parque Ipê e ao Jardim João XXIII.',
+      'A ArrumaFone cobre essa região com hora marcada a partir da nossa base no Butantã. Você não precisa pegar a Raposo ou a Eliseu de Almeida para resolver: a gente vai até você, com orçamento na mão e o serviço feito na sua frente.',
+    ],
+    spots: [
+      { title: 'Ao longo da Rodovia Raposo Tavares (SP-270)', copy: 'Condomínios e residências do eixo da rodovia: evitamos os horários de maior fluxo e combinamos a janela com você.' },
+      { title: 'Cohab Raposo Tavares e Jardim Raposo Tavares', copy: 'Bairros densos e de rotina corrida — o atendimento em domicílio evita a fila da assistência e o deslocamento.' },
+      { title: 'Parque Ipê, Jardim João XXIII e vizinhanças', copy: 'Do Jardim Amaralina à Vila Borges, atendemos o distrito inteiro: troca de tela, bateria e conector com valor fechado antes.' },
+    ],
+    faq: [
+      { q: 'Vocês atendem o distrito inteiro?', a: 'Sim, o distrito Raposo Tavares inteiro — inclusive os condomínios ao longo da rodovia.' },
+      { q: 'Preciso levar o aparelho até vocês?', a: 'Não. O atendimento é em domicílio: você agenda e o técnico vai até o endereço combinado.' },
+      { q: 'Em qual horário vocês atendem?', a: 'De segunda a sexta, das 8h às 22h. O horário exato é combinado pelo WhatsApp.' },
+    ],
+    photo: { src: '/fotos/letreiro-arrumafone.jpg', alt: 'Letreiro iluminado da ArrumaFone com as palavras Conserto Celular', width: 1280, height: 963 },
+  },
+  {
+    slug: 'conserto-de-celular-pinheiros',
+    name: 'Pinheiros',
+    h1: 'Conserto de celular em Pinheiros, São Paulo',
+    intro: [
+      'Pinheiros é pressa e movimento: escritórios da Faria Lima, restaurantes da Rua dos Pinheiros, o corre do sábado na Feira da Benedito Calixto e o vaivém da Estação Pinheiros, que integra a Linha 4-Amarela com a Linha 9-Esmeralda.',
+      'Para essa rotina, a ArrumaFone atende em domicílio e no escritório com hora marcada — inclusive depois do expediente, já que atendemos de segunda a sexta até as 22h. Troca de tela, bateria ou conector feita na sua frente, com orçamento aprovado antes.',
+    ],
+    spots: [
+      { title: 'Estação Pinheiros (Linha 4 + Linha 9)', copy: 'Integração entre metrô e CPTM: se o celular quebra no meio dessa rotina, resolvemos no horário que você chegar.' },
+      { title: 'Escritórios e coworkings da Faria Lima', copy: 'Atendimento no escritório, em um horário que não atrapalhe reuniões — o técnico vai até lá.' },
+      { title: 'Rua dos Pinheiros, Benedito Calixto e Eldorado', copy: 'Quem trabalha em restaurante, loja ou shopping da região resolve o aparelho sem perder o dia.' },
+    ],
+    faq: [
+      { q: 'Vocês atendem em escritório?', a: 'Sim. Combinamos o melhor horário e o local — sala, coworking ou recepção.' },
+      { q: 'Atendem fora do horário comercial?', a: 'Atendemos de segunda a sexta, das 8h às 22h, então dá para resolver depois do expediente.' },
+      { q: 'Quais serviços vocês fazem em Pinheiros?', a: 'Troca de tela, troca de bateria e reparo de conector USB, com diagnóstico antes e garantia explicada no orçamento.' },
+    ],
+    photo: { src: '/fotos/teste-antes-de-entregar.jpg', alt: 'Técnico testando o celular na bancada antes de entregar', width: 813, height: 1080 },
+  },
+];
+
+function NeighborhoodPage({ neighborhood }: { neighborhood: Neighborhood }) {
+  useEffect(() => { updateMeta(`/${neighborhood.slug}`); }, [neighborhood.slug]);
+  return (
+    <div className="site-shell noise min-h-[100dvh]">
+      <SiteHeader />
+      <main className="grid-lines">
+        <section className="container-narrow pb-10 pt-14 sm:pt-20">
+          <p className="eyebrow mb-5">Onde atendemos</p>
+          <h1 className="font-display max-w-[720px] text-[36px] font-bold leading-[1.03] tracking-[-.05em] text-[#eff8f4] sm:text-[52px]">{neighborhood.h1}</h1>
+          {neighborhood.intro.map(paragraph => (
+            <p key={paragraph.slice(0, 30)} className="mt-5 max-w-[620px] text-[15px] leading-7 text-[#9fb8ba]">{paragraph}</p>
+          ))}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta shine-button flex items-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-bold" data-testid="link-neighborhood-whatsapp"><MessageCircle size={16} /> Orçamento pelo WhatsApp</a>
+            <Link href="/avaliacao" className="shine-button flex items-center gap-2 rounded-full bg-[#62ddd1] px-5 py-3.5 text-[13px] font-bold text-[#0e1a2b]" data-testid="link-neighborhood-assessment">Fazer avaliação rápida <ArrowRight size={15} /></Link>
+            <a href={`tel:+5511976107921`} className="flex items-center gap-2 rounded-full border border-[#2d4a53] px-5 py-3.5 text-[13px] font-bold text-[#bfd4d2] hover:border-[#548f91]" data-testid="link-neighborhood-phone"><Phone size={15} /> {PHONE_LABEL}</a>
+          </div>
+        </section>
+
+        {neighborhood.photo && (
+          <section className="container-narrow pb-2">
+            <figure className="overflow-hidden rounded-[22px] border border-[#263f4b]">
+              <img src={neighborhood.photo.src} alt={neighborhood.photo.alt} width={neighborhood.photo.width} height={neighborhood.photo.height} loading="lazy" className="h-[230px] w-full object-cover sm:h-[330px]" />
+            </figure>
+          </section>
+        )}
+
+        <section className="mt-12 border-y border-[#263b47] bg-[#132638] py-16" aria-label={`Atendimento no ${neighborhood.name}`}>
+          <div className="container-narrow">
+            <p className="eyebrow mb-5">Por aí</p>
+            <h2 className="font-display max-w-[520px] text-[28px] font-bold leading-[1.08] tracking-[-.04em] text-[#eff8f4] sm:text-[36px]">Como atendemos no {neighborhood.name}</h2>
+            <div className="mt-9 grid gap-4 md:grid-cols-3">
+              {neighborhood.spots.map((spot, index) => (
+                <article key={spot.title} className="rounded-[20px] border border-[#2a4650] bg-[#101e2e] p-6" data-testid={`card-neighborhood-spot-${index}`}>
+                  <h3 className="font-display text-[17px] font-bold tracking-[-.02em] text-[#eff8f4]"><MapPin size={15} className="mr-2 inline text-[#62ddd1]" />{spot.title}</h3>
+                  <p className="mt-2 text-[13px] leading-6 text-[#9eb7ba]">{spot.copy}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#0e1a2b] py-16" aria-label="Serviços disponíveis">
+          <div className="container-narrow grid gap-8 md:grid-cols-[.9fr_1.1fr]">
+            <div>
+              <p className="eyebrow mb-5">Serviços</p>
+              <h2 className="font-display text-[28px] font-bold leading-[1.08] tracking-[-.04em] text-[#eff8f4] sm:text-[36px]">O que resolvemos no {neighborhood.name}</h2>
+            </div>
+            <div className="space-y-3">
+              {services.map(service => (
+                <Link key={service.slug} href={`/${service.slug}`} className="flex items-center justify-between gap-4 rounded-[16px] border border-[#2a4650] bg-[#132638] px-5 py-4 transition-colors hover:border-[#58d8cd]/60" data-testid={`link-neighborhood-service-${service.slug}`}>
+                  <span><span className="block text-[14px] font-bold text-[#e4f1ed]">{service.title}</span><span className="mt-1 block text-[12px] text-[#8ea7aa]">{service.copy}</span></span>
+                  <ArrowRight size={16} className="shrink-0 text-[#62ddd1]" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-[#263b47] bg-[#101e2e] py-16" aria-label="Perguntas frequentes">
+          <div className="container-narrow grid gap-8 md:grid-cols-[.9fr_1.1fr]">
+            <div>
+              <p className="eyebrow mb-5">Dúvidas</p>
+              <h2 className="font-display text-[28px] font-bold leading-[1.08] tracking-[-.04em] text-[#eff8f4] sm:text-[36px]">Perguntas frequentes</h2>
+              <p className="mt-4 max-w-[280px] text-[13px] leading-6 text-[#8ea7aa]">Não achou a sua? Chame no WhatsApp — a gente responde de verdade.</p>
+            </div>
+            <div className="space-y-3">
+              {neighborhood.faq.map(item => (
+                <details key={item.q} className="group rounded-[16px] border border-[#2a4650] bg-[#132638] px-5 py-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-1 text-[14px] font-bold text-[#e4f1ed] [&::-webkit-details-marker]:hidden">{item.q}<ChevronDown size={16} className="shrink-0 text-[#62ddd1] transition-transform group-open:rotate-180" /></summary>
+                  <p className="mt-3 text-[13px] leading-6 text-[#9eb7ba]">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="relative overflow-hidden bg-[#62cfc4] py-14 text-[#102432]">
+          <div className="container-narrow relative z-10 flex flex-col items-start justify-between gap-7 md:flex-row md:items-center">
+            <div>
+              <p className="font-display text-[11px] font-bold uppercase tracking-[.2em] text-[#246c6d]">No {neighborhood.name} e região</p>
+              <h2 className="mt-3 max-w-[560px] font-display text-[30px] font-bold leading-[1.04] tracking-[-.05em] sm:text-[42px]">Celular resolvido sem sair de casa.</h2>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/avaliacao" className="shine-button flex items-center gap-2 rounded-full bg-[#102432] px-6 py-4 text-[13px] font-bold text-[#e4f5ef]" data-testid="link-neighborhood-bottom-assessment">Fazer avaliação gratuita <ArrowRight size={16} /></Link>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-[#102432]/30 px-6 py-4 text-[13px] font-bold text-[#102432]" data-testid="link-neighborhood-bottom-whatsapp"><MessageCircle size={16} /> WhatsApp</a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
+
 function Home() {
   useEffect(() => { updateMeta('/'); }, []);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -578,7 +808,7 @@ function Home() {
                   <p>Peça selecionada, mão de obra e teste de funcionamento ficam no mesmo orçamento, aprovado por você antes de qualquer reparo. O conserto de celular em São Paulo feito em casa evita o custo invisível do deslocamento e o risco de transporte. Modelos iPhone e Android dos principais fabricantes são atendidos; basta informar o modelo exato na <Link href="/avaliacao" className="font-semibold text-[#62ddd1] hover:underline">avaliação rápida</Link> para conferirmos a disponibilidade da peça.</p>
                   <h3 className="font-display pt-2 text-[20px] font-bold tracking-[-.03em] text-[#edf8f4]">Como o preço do conserto é definido</h3>
                   <p>Três fatores mandam no valor: o modelo do aparelho, o tipo de peça e a complexidade da abertura. Um conserto de tela de iPhone não custa o mesmo de um Android intermediário, e um conector de carga pode exigir solda. Por isso não trabalhamos com tabela fixa no site: o orçamento é feito caso a caso, com a peça já definida. Você recebe o valor, decide com calma e só então agendamos o <Link href="/#como-funciona" className="font-semibold text-[#62ddd1] hover:underline">atendimento em domicílio</Link>.</p>
-                  <p>Atendemos São Paulo e região — Pinheiros, Vila Mariana, Mooca, Tatuapé, Itaim Bibi, Perdizes e centro. Confirme seu bairro pelo WhatsApp para checarmos a agenda do dia. Ficou com dúvida sobre o seu caso? As <Link href="/#duvidas" className="font-semibold text-[#62ddd1] hover:underline">perguntas frequentes</Link> respondem as mais comuns e, se precisar, o time continua no chat.</p>
+                  <p>Atendemos São Paulo com foco na região oeste — <Link href="/conserto-de-celular-butanta" className="font-semibold text-[#62ddd1] hover:underline">Butantã</Link> (onde fica nossa base), <Link href="/conserto-de-celular-morumbi" className="font-semibold text-[#62ddd1] hover:underline">Morumbi</Link>, <Link href="/conserto-de-celular-vila-sonia" className="font-semibold text-[#62ddd1] hover:underline">Vila Sônia</Link>, <Link href="/conserto-de-celular-raposo-tavares" className="font-semibold text-[#62ddd1] hover:underline">Raposo Tavares</Link> e <Link href="/conserto-de-celular-pinheiros" className="font-semibold text-[#62ddd1] hover:underline">Pinheiros</Link>. Confirme seu bairro pelo WhatsApp para checarmos a agenda do dia. Ficou com dúvida sobre o seu caso? As <Link href="/#duvidas" className="font-semibold text-[#62ddd1] hover:underline">perguntas frequentes</Link> respondem as mais comuns e, se precisar, o time continua no chat.</p>
                 </div>
               </div>
               <div className="space-y-4">
@@ -785,7 +1015,7 @@ function Router() {
   const [location] = useLocation();
   useEffect(() => { updateMeta(location); }, [location]);
   return <>
-    <RoutedErrorBoundary><Switch><Route path="/" component={Home} /><Route path="/avaliacao" component={Assessment} />{serviceDetails.map(detail => <Route key={detail.slug} path={`/${detail.slug}`}><ServicePage detail={detail} /></Route>)}<Route path="/avalie-no-google" component={ReviewInvite} /><Route component={NotFound} /></Switch></RoutedErrorBoundary>
+    <RoutedErrorBoundary><Switch><Route path="/" component={Home} /><Route path="/avaliacao" component={Assessment} />{serviceDetails.map(detail => <Route key={detail.slug} path={`/${detail.slug}`}><ServicePage detail={detail} /></Route>)}{neighborhoods.map(neighborhood => <Route key={neighborhood.slug} path={`/${neighborhood.slug}`}><NeighborhoodPage neighborhood={neighborhood} /></Route>)}<Route path="/avalie-no-google" component={ReviewInvite} /><Route component={NotFound} /></Switch></RoutedErrorBoundary>
     {location !== '/avaliacao' && location !== '/avalie-no-google' && <WhatsAppFloatingButton />}
   </>;
 }

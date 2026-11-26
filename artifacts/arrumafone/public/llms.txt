@@ -8,6 +8,13 @@
 - [Troca de bateria](https://arrumafone.vercel.app/troca-de-bateria): página dedicada com sinais do defeito, como funciona, preço e dúvidas; para aparelhos que desligam cedo, incham ou esquentam durante o uso.
 - [Reparo de conector USB](https://arrumafone.vercel.app/reparo-de-conector-usb): página dedicada com sinais do defeito, como funciona, preço e dúvidas; para celulares que só carregam em determinada posição ou não conectam ao computador.
 
+## Onde atendemos
+- [Conserto de celular no Butantã](https://arrumafone.vercel.app/conserto-de-celular-butanta): base da ArrumaFone (Rua Júlio Rebollo Perez, 322), USP e Cidade Universitária, Estação Butantã.
+- [Conserto de celular no Morumbi](https://arrumafone.vercel.app/conserto-de-celular-morumbi): Estádio do Morumbi, Shopping Morumbi, Estação São Paulo-Morumbi.
+- [Conserto de celular na Vila Sônia](https://arrumafone.vercel.app/conserto-de-celular-vila-sonia): Estação Vila Sônia, Jardim Sabiá, Monte Kemel, Conjunto Residencial Morumbi.
+- [Conserto de celular no Raposo Tavares](https://arrumafone.vercel.app/conserto-de-celular-raposo-tavares): Cohab Raposo Tavares, Parque Ipê, condomínios da Rodovia Raposo Tavares.
+- [Conserto de celular em Pinheiros](https://arrumafone.vercel.app/conserto-de-celular-pinheiros): Estação Pinheiros (Linha 4 e Linha 9), Faria Lima, Rua dos Pinheiros.
+
 ## Como funciona
 - [Como funciona o atendimento](https://arrumafone.vercel.app/#como-funciona): avaliação rápida, contato por WhatsApp, confirmação de região e horário, reparo no local.
 - [Avaliar meu aparelho](https://arrumafone.vercel.app/avaliacao): formulário com modelo e problema do aparelho para receber o orçamento.
@@ -21,7 +28,7 @@
 - Telefone e WhatsApp: +55 11 97610-7921
 - Endereço: Rua Júlio Rebollo Perez, 322 — Butantã, São Paulo - SP, 05538-010
 - Horário: segunda a sexta, das 8h às 22h
-- Área de atendimento: cidade de São Paulo (Pinheiros, Vila Mariana, Mooca, Tatuapé, Itaim Bibi, Perdizes, Butantã, centro) e regiões próximas
+- Área de atendimento: cidade de São Paulo, com foco na região oeste (Butantã, Morumbi, Vila Sônia, Raposo Tavares e Pinheiros)
 - Idioma: português (pt-BR)
 
 ## Observações

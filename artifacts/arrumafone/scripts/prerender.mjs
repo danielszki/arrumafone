@@ -18,6 +18,11 @@ const pages = [
   { route: '/troca-de-tela', file: 'troca-de-tela/index.html' },
   { route: '/troca-de-bateria', file: 'troca-de-bateria/index.html' },
   { route: '/reparo-de-conector-usb', file: 'reparo-de-conector-usb/index.html' },
+  { route: '/conserto-de-celular-butanta', file: 'conserto-de-celular-butanta/index.html' },
+  { route: '/conserto-de-celular-morumbi', file: 'conserto-de-celular-morumbi/index.html' },
+  { route: '/conserto-de-celular-vila-sonia', file: 'conserto-de-celular-vila-sonia/index.html' },
+  { route: '/conserto-de-celular-raposo-tavares', file: 'conserto-de-celular-raposo-tavares/index.html' },
+  { route: '/conserto-de-celular-pinheiros', file: 'conserto-de-celular-pinheiros/index.html' },
   { route: '/avalie-no-google', file: 'avalie-no-google/index.html' },
 ];
 
