@@ -15,6 +15,10 @@ const { render } = await import(pathToFileURL(ssrBundle).href);
 const pages = [
   { route: '/', file: 'index.html' },
   { route: '/avaliacao', file: 'avaliacao/index.html' },
+  { route: '/troca-de-tela', file: 'troca-de-tela/index.html' },
+  { route: '/troca-de-bateria', file: 'troca-de-bateria/index.html' },
+  { route: '/reparo-de-conector-usb', file: 'reparo-de-conector-usb/index.html' },
+  { route: '/avalie-no-google', file: 'avalie-no-google/index.html' },
 ];
 
 const marker = '<div id="root"></div>';

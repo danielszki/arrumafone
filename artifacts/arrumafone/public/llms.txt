@@ -4,19 +4,24 @@
 
 ## Serviços
 - [Conserto de celular em São Paulo](https://arrumafone.vercel.app/): atendimento em domicílio com técnico no endereço combinado.
-- [Troca de tela](https://arrumafone.vercel.app/#servicos): substituição de display quebrado, com teste de toque e brilho antes de fechar o aparelho.
-- [Troca de bateria](https://arrumafone.vercel.app/#servicos): para aparelhos que desligam cedo, incham ou esquentam durante o uso.
-- [Reparo de conector USB](https://arrumafone.vercel.app/#servicos): para celulares que só carregam em determinada posição ou não conectam ao computador.
+- [Troca de tela](https://arrumafone.vercel.app/troca-de-tela): página dedicada com sinais do defeito, como funciona, preço e dúvidas; substituição de display quebrado, com teste de toque e brilho antes de fechar o aparelho.
+- [Troca de bateria](https://arrumafone.vercel.app/troca-de-bateria): página dedicada com sinais do defeito, como funciona, preço e dúvidas; para aparelhos que desligam cedo, incham ou esquentam durante o uso.
+- [Reparo de conector USB](https://arrumafone.vercel.app/reparo-de-conector-usb): página dedicada com sinais do defeito, como funciona, preço e dúvidas; para celulares que só carregam em determinada posição ou não conectam ao computador.
 
 ## Como funciona
 - [Como funciona o atendimento](https://arrumafone.vercel.app/#como-funciona): avaliação rápida, contato por WhatsApp, confirmação de região e horário, reparo no local.
 - [Avaliar meu aparelho](https://arrumafone.vercel.app/avaliacao): formulário com modelo e problema do aparelho para receber o orçamento.
+- [Avaliar a ArrumaFone no Google](https://arrumafone.vercel.app/avalie-no-google): redireciona para o formulário de avaliação do perfil da ArrumaFone no Google Maps.
 - [Dúvidas frequentes](https://arrumafone.vercel.app/#duvidas): regiões atendidas, prazo, garantia de peça e formas de orçamento.
+
+## Perfil no Google
+- [Arruma Fone | Conserto de Celular | Assistência Técnica no Google Maps](https://www.google.com/maps/place/?q=place_id:ChIJX7J6abtXzpQRYMFx5xrklP4): perfil oficial com avaliações de clientes.
 
 ## Dados de contato
 - Telefone e WhatsApp: +55 11 97610-7921
-- Endereço: Rua Julio Rebollo Perez, 322 — São Paulo, SP
-- Área de atendimento: cidade de São Paulo (Pinheiros, Vila Mariana, Mooca, Tatuapé, Itaim Bibi, Perdizes, centro) e regiões próximas
+- Endereço: Rua Júlio Rebollo Perez, 322 — Butantã, São Paulo - SP, 05538-010
+- Horário: segunda a sexta, das 8h às 22h
+- Área de atendimento: cidade de São Paulo (Pinheiros, Vila Mariana, Mooca, Tatuapé, Itaim Bibi, Perdizes, Butantã, centro) e regiões próximas
 - Idioma: português (pt-BR)
 
 ## Observações

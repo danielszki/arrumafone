@@ -17,54 +17,121 @@ const siteUrl = resolveSiteUrl(
 const homeTitle = "Conserto de celular em São Paulo (SP) | ArrumaFone";
 const homeDescription =
   "Conserto de celular em São Paulo: troca de tela, bateria e conector USB em domicílio, com orçamento claro e agendamento fácil pelo WhatsApp. Peça orçamento.";
-const assessmentTitle =
-  "Avaliação de conserto de celular em São Paulo | ArrumaFone";
-const assessmentDescription =
-  "Solicite avaliação para conserto de celular, troca de tela, bateria ou conector em São Paulo. Informe o modelo e receba retorno por e-mail sem compromisso.";
+
+// Uma entrada por rota do SPA. `file` é o destino em dist/public e `route` a
+// URL pública; canonical, og:url e sitemap usam `route`.
+const pages = [
+  {
+    route: "/",
+    file: "index.html",
+    title: homeTitle,
+    description: homeDescription,
+    keepFaqSchema: true,
+    sitemap: { changefreq: "weekly", priority: "1.0" },
+  },
+  {
+    route: "/avaliacao",
+    file: "avaliacao/index.html",
+    title: "Avaliação de conserto de celular em São Paulo | ArrumaFone",
+    description:
+      "Solicite avaliação para conserto de celular, troca de tela, bateria ou conector em São Paulo. Informe o modelo e receba retorno por e-mail sem compromisso.",
+    sitemap: { changefreq: "monthly", priority: "0.8" },
+  },
+  {
+    route: "/troca-de-tela",
+    file: "troca-de-tela/index.html",
+    title: "Troca de tela de celular em São Paulo | ArrumaFone",
+    description:
+      "Troca de tela de celular em São Paulo, em domicílio: diagnóstico do toque, peça selecionada e teste antes de fechar. Orçamento pelo WhatsApp sem compromisso.",
+    sitemap: { changefreq: "weekly", priority: "0.9" },
+  },
+  {
+    route: "/troca-de-bateria",
+    file: "troca-de-bateria/index.html",
+    title: "Troca de bateria de celular em São Paulo | ArrumaFone",
+    description:
+      "Troca de bateria de celular em São Paulo, em domicílio, para aparelhos que desligam cedo, incham ou esquentam. Orçamento claro antes do serviço.",
+    sitemap: { changefreq: "weekly", priority: "0.9" },
+  },
+  {
+    route: "/reparo-de-conector-usb",
+    file: "reparo-de-conector-usb/index.html",
+    title: "Reparo de conector USB de celular em São Paulo | ArrumaFone",
+    description:
+      "Reparo de conector de carga (USB-C e Lightning) em São Paulo, em domicílio: diagnóstico primeiro, orçamento aprovado antes de qualquer reparo.",
+    sitemap: { changefreq: "weekly", priority: "0.9" },
+  },
+  {
+    // Página de redirecionamento para o formulário de avaliação do Google.
+    // Fica fora do sitemap e com noindex: o destino é o perfil no Google.
+    route: "/avalie-no-google",
+    file: "avalie-no-google/index.html",
+    title: "Avalie a ArrumaFone no Google | ArrumaFone",
+    description:
+      "Foi atendido pela ArrumaFone? Conte sua experiência em uma avaliação no Google. Leva menos de um minuto e ajuda quem está escolhendo uma assistência.",
+    robots: "noindex, follow",
+  },
+];
 
 const indexPath = path.join(outputDir, "index.html");
-let homeHtml = await readFile(indexPath, "utf8");
-homeHtml = homeHtml.replaceAll("__SITE_URL__", siteUrl);
-homeHtml = addGoogleVerification(homeHtml);
-homeHtml = inlineCriticalCss(homeHtml, outputDir);
-await writeFile(indexPath, homeHtml);
+let baseHtml = await readFile(indexPath, "utf8");
+baseHtml = baseHtml.replaceAll("__SITE_URL__", siteUrl);
+baseHtml = addGoogleVerification(baseHtml);
+baseHtml = inlineCriticalCss(baseHtml, outputDir);
 
-let assessmentHtml = homeHtml;
-assessmentHtml = stripFaqSchema(assessmentHtml);
-assessmentHtml = assessmentHtml.replace(`<title>${homeTitle}</title>`, `<title>${assessmentTitle}</title>`);
-assessmentHtml = replaceMeta(assessmentHtml, "name", "description", assessmentDescription);
-assessmentHtml = replaceMeta(assessmentHtml, "property", "og:title", assessmentTitle);
-assessmentHtml = replaceMeta(assessmentHtml, "property", "og:description", assessmentDescription);
-assessmentHtml = replaceMeta(assessmentHtml, "property", "og:url", `${siteUrl}/avaliacao`);
-assessmentHtml = replaceMeta(assessmentHtml, "name", "twitter:title", assessmentTitle);
-assessmentHtml = replaceMeta(assessmentHtml, "name", "twitter:description", assessmentDescription);
-assessmentHtml = assessmentHtml.replace(
-  `href="${siteUrl}/"`,
-  `href="${siteUrl}/avaliacao"`,
-);
+for (const page of pages) {
+  let html = baseHtml;
+  if (!page.keepFaqSchema) {
+    html = stripFaqSchema(html);
+  }
+  html = html.replace(
+    `<title>${homeTitle}</title>`,
+    `<title>${page.title}</title>`,
+  );
+  html = replaceMeta(html, "name", "description", page.description);
+  html = replaceMeta(html, "property", "og:title", page.title);
+  html = replaceMeta(html, "property", "og:description", page.description);
+  html = replaceMeta(
+    html,
+    "property",
+    "og:url",
+    `${siteUrl}${page.route === "/" ? "/" : page.route}`,
+  );
+  html = replaceMeta(html, "name", "twitter:title", page.title);
+  html = replaceMeta(html, "name", "twitter:description", page.description);
+  html = html.replace(
+    `id="canonical-url" href="${siteUrl}/"`,
+    `id="canonical-url" href="${siteUrl}${page.route === "/" ? "/" : page.route}"`,
+  );
+  if (page.robots) {
+    html = replaceMeta(html, "name", "robots", page.robots);
+  }
 
-const assessmentDir = path.join(outputDir, "avaliacao");
-await mkdir(assessmentDir, { recursive: true });
-await writeFile(path.join(assessmentDir, "index.html"), assessmentHtml);
+  const target = path.join(outputDir, page.file);
+  await mkdir(path.dirname(target), { recursive: true });
+  await writeFile(target, html);
+  console.log(`built ${page.route} -> ${page.file}`);
+}
 
 const sitemapDate = new Date().toISOString().slice(0, 10);
+
+const sitemapEntries = pages
+  .filter((page) => page.sitemap)
+  .map(
+    (page) => `  <url>
+    <loc>${siteUrl}${page.route === "/" ? "/" : page.route}</loc>
+    <lastmod>${sitemapDate}</lastmod>
+    <changefreq>${page.sitemap.changefreq}</changefreq>
+    <priority>${page.sitemap.priority}</priority>
+  </url>`,
+  )
+  .join("\n");
 
 await writeFile(
   path.join(outputDir, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${siteUrl}/</loc>
-    <lastmod>${sitemapDate}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>${siteUrl}/avaliacao</loc>
-    <lastmod>${sitemapDate}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+${sitemapEntries}
 </urlset>
 `,
 );

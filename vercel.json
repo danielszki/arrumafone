@@ -12,6 +12,38 @@
     {
       "source": "/avaliacao/",
       "destination": "/avaliacao/index.html"
+    },
+    {
+      "source": "/troca-de-tela",
+      "destination": "/troca-de-tela/index.html"
+    },
+    {
+      "source": "/troca-de-tela/",
+      "destination": "/troca-de-tela/index.html"
+    },
+    {
+      "source": "/troca-de-bateria",
+      "destination": "/troca-de-bateria/index.html"
+    },
+    {
+      "source": "/troca-de-bateria/",
+      "destination": "/troca-de-bateria/index.html"
+    },
+    {
+      "source": "/reparo-de-conector-usb",
+      "destination": "/reparo-de-conector-usb/index.html"
+    },
+    {
+      "source": "/reparo-de-conector-usb/",
+      "destination": "/reparo-de-conector-usb/index.html"
+    },
+    {
+      "source": "/avalie-no-google",
+      "destination": "/avalie-no-google/index.html"
+    },
+    {
+      "source": "/avalie-no-google/",
+      "destination": "/avalie-no-google/index.html"
     }
   ],
   "redirects": [

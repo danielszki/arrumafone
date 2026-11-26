@@ -27,7 +27,7 @@ import NotFound from '@/pages/not-found';
 const queryClient = new QueryClient();
 const WHATSAPP_URL = 'https://wa.me/5511976107921';
 const PHONE_LABEL = '(11) 97610-7921';
-const ADDRESS = 'Rua Julio Rebollo Perez, 322 — São Paulo, SP';
+const ADDRESS = 'Rua Júlio Rebollo Perez, 322 — Butantã, São Paulo - SP';
 const ADDRESS_QUERY = encodeURIComponent('Rua Julio Rebollo Perez, 322, São Paulo, SP, Brasil');
 const MAP_EMBED_URL = `https://maps.google.com/maps?q=${ADDRESS_QUERY}&output=embed`;
 const MAP_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${ADDRESS_QUERY}`;
@@ -35,30 +35,58 @@ const EVALUATION_API_URL = (
   import.meta.env.VITE_EVALUATION_API_URL || '/api'
 ).replace(/\/$/, '');
 
+const GOOGLE_PLACE_ID = 'ChIJX7J6abtXzpQRYMFx5xrklP4';
+const GOOGLE_PROFILE_URL = `https://www.google.com/maps/place/?q=place_id:${GOOGLE_PLACE_ID}`;
+const GOOGLE_REVIEW_URL = `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`;
+
+const PAGE_META: Record<string, { title: string; description: string; noindex?: boolean }> = {
+  '/': {
+    title: 'Conserto de celular em São Paulo (SP) | ArrumaFone',
+    description: 'Conserto de celular em São Paulo: troca de tela, bateria e conector USB em domicílio, com orçamento claro e agendamento fácil pelo WhatsApp. Peça orçamento.',
+  },
+  '/avaliacao': {
+    title: 'Avaliação de conserto de celular em São Paulo | ArrumaFone',
+    description: 'Solicite avaliação para conserto de celular, troca de tela, bateria ou conector em São Paulo. Informe o modelo e receba retorno por e-mail sem compromisso.',
+  },
+  '/troca-de-tela': {
+    title: 'Troca de tela de celular em São Paulo | ArrumaFone',
+    description: 'Troca de tela de celular em São Paulo, em domicílio: diagnóstico do toque, peça selecionada e teste antes de fechar. Orçamento pelo WhatsApp sem compromisso.',
+  },
+  '/troca-de-bateria': {
+    title: 'Troca de bateria de celular em São Paulo | ArrumaFone',
+    description: 'Troca de bateria de celular em São Paulo, em domicílio, para aparelhos que desligam cedo, incham ou esquentam. Orçamento claro antes do serviço.',
+  },
+  '/reparo-de-conector-usb': {
+    title: 'Reparo de conector USB de celular em São Paulo | ArrumaFone',
+    description: 'Reparo de conector de carga (USB-C e Lightning) em São Paulo, em domicílio: diagnóstico primeiro, orçamento aprovado antes de qualquer reparo.',
+  },
+  '/avalie-no-google': {
+    title: 'Avalie a ArrumaFone no Google | ArrumaFone',
+    description: 'Foi atendido pela ArrumaFone? Conte sua experiência em uma avaliação no Google. Leva menos de um minuto e ajuda quem está escolhendo uma assistência.',
+    noindex: true,
+  },
+};
+
 function updateMeta(path: string) {
-  const isAssessment = path === '/avaliacao';
-  const title = isAssessment
-    ? 'Avaliação de conserto de celular em São Paulo | ArrumaFone'
-    : 'Conserto de celular em São Paulo (SP) | ArrumaFone';
-  const description = isAssessment
-    ? 'Solicite avaliação para conserto de celular, troca de tela, bateria ou conector em São Paulo. Informe o modelo e receba retorno por e-mail sem compromisso.'
-    : 'Conserto de celular em São Paulo: troca de tela, bateria e conector USB em domicílio, com orçamento claro e agendamento fácil pelo WhatsApp. Peça orçamento.';
+  const normalized = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  const meta = PAGE_META[normalized] ?? PAGE_META['/'];
   const base = (import.meta.env.VITE_PUBLIC_SITE_URL || window.location.origin).replace(/\/$/, '');
-  const url = `${base}${isAssessment ? '/avaliacao' : '/'}`;
+  const url = `${base}${normalized === '/' ? '/' : normalized}`;
   const image = `${base}/og-image.webp`;
-  document.title = title;
+  document.title = meta.title;
   const set = (selector: string, value: string, attr = 'content') => {
     const node = document.querySelector(selector);
     if (node) node.setAttribute(attr, value);
   };
-  set('meta[name="description"]', description);
+  set('meta[name="description"]', meta.description);
   set('link[rel="canonical"]', url, 'href');
-  set('meta[property="og:title"]', title);
-  set('meta[property="og:description"]', description);
+  set('meta[name="robots"]', meta.noindex ? 'noindex, follow' : 'index, follow');
+  set('meta[property="og:title"]', meta.title);
+  set('meta[property="og:description"]', meta.description);
   set('meta[property="og:url"]', url);
   set('meta[property="og:image"]', image);
-  set('meta[name="twitter:title"]', title);
-  set('meta[name="twitter:description"]', description);
+  set('meta[name="twitter:title"]', meta.title);
+  set('meta[name="twitter:description"]', meta.description);
   set('meta[name="twitter:image"]', image);
 }
 
@@ -155,9 +183,9 @@ function PhoneIllustration() {
 }
 
 const services = [
-  { icon: MonitorSmartphone, title: 'Troca de tela para celular', copy: 'Substituição da tela com diagnóstico do toque e acabamento cuidadoso.', tag: 'Mais procurado' },
-  { icon: BatteryCharging, title: 'Troca de bateria de celular', copy: 'Mais autonomia para o seu dia, com avaliação da bateria do aparelho.', tag: 'Dia a dia' },
-  { icon: Usb, title: 'Reparo de conector USB', copy: 'Diagnóstico do conector de carga para identificar falhas de conexão.', tag: 'Diagnóstico' },
+  { icon: MonitorSmartphone, slug: 'troca-de-tela', title: 'Troca de tela para celular', copy: 'Substituição da tela com diagnóstico do toque e acabamento cuidadoso.', tag: 'Mais procurado' },
+  { icon: BatteryCharging, slug: 'troca-de-bateria', title: 'Troca de bateria de celular', copy: 'Mais autonomia para o seu dia, com avaliação da bateria do aparelho.', tag: 'Dia a dia' },
+  { icon: Usb, slug: 'reparo-de-conector-usb', title: 'Reparo de conector USB', copy: 'Diagnóstico do conector de carga para identificar falhas de conexão.', tag: 'Diagnóstico' },
 ];
 
 function ServiceCard({ service, index }: { service: typeof services[number]; index: number }) {
@@ -170,9 +198,186 @@ function ServiceCard({ service, index }: { service: typeof services[number]; ind
       </div>
       <h3 className="font-display text-[22px] font-bold tracking-[-.03em] text-[#eff8f4]">{service.title}</h3>
       <p className="mt-3 max-w-[270px] text-[14px] leading-6 text-[#9eb7ba]">{service.copy}</p>
-      <Link href="/avaliacao" className="mt-8 flex w-fit items-center gap-2 text-[12px] font-bold text-[#66dcd1]" data-testid={`link-service-assessment-${index}`}>Quero resolver <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></Link>
+      <Link href={`/${service.slug}`} className="mt-8 flex w-fit items-center gap-2 text-[12px] font-bold text-[#66dcd1]" data-testid={`link-service-details-${index}`}>Ver detalhes <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></Link>
       <span className="absolute -bottom-12 -right-8 h-32 w-32 rounded-full border border-[#65d8cf]/10" />
     </article>
+  );
+}
+
+type ServiceDetail = {
+  slug: string;
+  title: string;
+  hero: string;
+  signs: string[];
+  steps: { title: string; copy: string }[];
+  price: string;
+  faq: { q: string; a: string }[];
+};
+
+const serviceDetails: ServiceDetail[] = [
+  {
+    slug: 'troca-de-tela',
+    title: 'Troca de tela de celular em São Paulo',
+    hero: 'Tela trincada, toque falhando ou mancha no display? A ArrumaFone faz a troca de tela no endereço que você escolher, com diagnóstico antes e teste de toque e brilho antes de fechar o aparelho.',
+    signs: [
+      'O vidro trincou depois de uma queda, mesmo que a imagem ainda apareça',
+      'O toque não responde em parte da tela ou funciona sozinho',
+      'Apareceram manchas, listras ou pontos escuros no display',
+      'A imagem pisca ou escurece, e só volta quando você pressiona a tela',
+    ],
+    steps: [
+      { title: 'Você conta o que aconteceu', copy: 'Pela avaliação rápida ou pelo WhatsApp, informe o modelo exato e o defeito. Respondemos com a disponibilidade da peça.' },
+      { title: 'Orçamento antes de qualquer cobrança', copy: 'Você recebe o valor com a peça definida e decide com calma. Nada é feito sem a sua aprovação.' },
+      { title: 'Troca no local, com teste', copy: 'O técnico troca a tela no endereço combinado e testa toque, brilho, câmera frontal e sensor antes de entregar.' },
+    ],
+    price: 'O valor depende de três fatores: o modelo do aparelho, o tipo de peça (original ou compatível) e a complexidade da abertura — um iPhone não custa o mesmo que um Android intermediário. Por isso não trabalhamos com tabela fixa: o orçamento é feito caso a caso, com a peça já definida, e o valor é fechado antes do serviço.',
+    faq: [
+      { q: 'Quanto tempo leva a troca de tela?', a: 'Na maioria dos casos, o serviço é feito no mesmo dia, no local. A previsão exata vem com o orçamento, antes de começarmos.' },
+      { q: 'Vocês trocam tela de iPhone e Android?', a: 'Sim. Atendemos os principais modelos de iPhone e Android. Informe o modelo exato na avaliação para conferirmos a peça.' },
+      { q: 'A tela nova tem garantia?', a: 'Sim. Usamos peças selecionadas e a cobertura da garantia é explicada no orçamento, por escrito.' },
+      { q: 'E se o problema não for a tela?', a: 'O diagnóstico vem antes do reparo. Se o defeito for outro — placa ou conector, por exemplo — explicamos e não mexemos no que está bom.' },
+    ],
+  },
+  {
+    slug: 'troca-de-bateria',
+    title: 'Troca de bateria de celular em São Paulo',
+    hero: 'Celular que desliga com carga na tela, esquenta ou não passa de um percentual baixo? A troca de bateria é feita em domicílio, com avaliação do aparelho antes e teste de carga depois.',
+    signs: [
+      'O aparelho desliga sozinho mesmo com bateria na tela (30%, 20%...)',
+      'A bateria está inchando e empurrando a tela',
+      'O celular esquenta demais durante o uso ou na carga',
+      'A carga não passa de um percentual, por mais tempo que fique no carregador',
+      'A autonomia caiu de um dia para o outro, sem explicação',
+    ],
+    steps: [
+      { title: 'Avaliação do aparelho', copy: 'Você informa o modelo e o comportamento pela avaliação rápida ou WhatsApp. Confirmamos se é bateria antes de agendar.' },
+      { title: 'Orçamento com a peça definida', copy: 'Valor fechado, com garantia explicada, antes de qualquer cobrança.' },
+      { title: 'Troca e teste de carga', copy: 'O técnico troca a bateria no local e testa carga, temperatura e desempenho antes de sair.' },
+    ],
+    price: 'O valor varia conforme o modelo do aparelho e a bateria utilizada. Alguns modelos exigem abertura mais delicada, o que muda a mão de obra. O orçamento é gratuito, sem compromisso, e o valor é aprovado por você antes do serviço.',
+    faq: [
+      { q: 'Quando devo trocar a bateria?', a: 'Quando o aparelho desliga cedo, esquenta, incha ou não segura mais carga. Se houver inchaço, pare de usar e chame a gente: é caso de atenção.' },
+      { q: 'Quanto tempo leva?', a: 'A maioria das trocas é feita em menos de uma hora, no local. Informamos a previsão no orçamento.' },
+      { q: 'A bateria tem garantia?', a: 'Sim. A garantia da peça e do serviço é explicada no orçamento.' },
+      { q: 'Preciso fazer alguma coisa depois da troca?', a: 'Entregamos o aparelho testado e explicamos os cuidados básicos de carga na hora do serviço.' },
+    ],
+  },
+  {
+    slug: 'reparo-de-conector-usb',
+    title: 'Reparo de conector USB de celular em São Paulo',
+    hero: 'Celular que só carrega em certa posição, com cabo solto ou sem conectar ao computador? O reparo do conector de carga começa com diagnóstico: nem sempre é preciso trocar a peça.',
+    signs: [
+      'O cabo só carrega se ficar em uma posição específica',
+      'A entrada de carga está solta ou o cabo sai fácil',
+      'O aparelho carrega e para, ou carrega muito devagar',
+      'O celular não conecta ao computador',
+      'A carga só funciona com um cabo, e com os outros não',
+    ],
+    steps: [
+      { title: 'Diagnóstico primeiro', copy: 'Muitas vezes o problema é sujeira ou pena na entrada. Conferimos antes de sugerir qualquer reparo.' },
+      { title: 'Orçamento aprovado por você', copy: 'Se for o conector, explicamos se o caso é limpeza, realinhamento ou troca/solda — e o valor fechado.' },
+      { title: 'Reparo e teste de carga', copy: 'Consertamos no local, quando possível, e testamos carga e conexão antes de entregar.' },
+    ],
+    price: 'Depende do que o diagnóstico apontar: uma limpeza tem um valor, uma troca de conector (que pode exigir solda) tem outro. Você só decide depois de saber exatamente o que precisa ser feito e quanto custa — sem compromisso.',
+    faq: [
+      { q: 'Pode ser só sujeira na entrada?', a: 'Pode. Por isso o diagnóstico vem primeiro: se for sujeira ou pena, resolvemos sem troca de peça.' },
+      { q: 'Vocês fazem solda no conector?', a: 'Depende do modelo. Em alguns aparelhos o conector é substituído; em outros, há trabalho de solda. Isso é explicado no orçamento.' },
+      { q: 'Quanto tempo leva?', a: 'Varia com o tipo de reparo e o modelo. A previsão é informada antes de começarmos.' },
+    ],
+  },
+];
+
+function ServicePage({ detail }: { detail: ServiceDetail }) {
+  useEffect(() => { updateMeta(`/${detail.slug}`); }, [detail.slug]);
+  return (
+    <div className="site-shell noise min-h-[100dvh]">
+      <SiteHeader />
+      <main className="grid-lines">
+        <section className="container-narrow pb-14 pt-14 sm:pb-16 sm:pt-20">
+          <p className="eyebrow mb-5">Serviço</p>
+          <h1 className="font-display max-w-[720px] text-[36px] font-bold leading-[1.03] tracking-[-.05em] text-[#eff8f4] sm:text-[52px]">{detail.title}</h1>
+          <p className="mt-6 max-w-[580px] text-[15px] leading-7 text-[#9fb8ba]">{detail.hero}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta shine-button flex items-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-bold" data-testid="link-service-whatsapp"><MessageCircle size={16} /> Orçamento pelo WhatsApp</a>
+            <Link href="/avaliacao" className="shine-button flex items-center gap-2 rounded-full bg-[#62ddd1] px-5 py-3.5 text-[13px] font-bold text-[#0e1a2b]" data-testid="link-service-assessment">Fazer avaliação rápida <ArrowRight size={15} /></Link>
+            <a href={`tel:+5511976107921`} className="flex items-center gap-2 rounded-full border border-[#2d4a53] px-5 py-3.5 text-[13px] font-bold text-[#bfd4d2] hover:border-[#548f91]" data-testid="link-service-phone"><Phone size={15} /> {PHONE_LABEL}</a>
+          </div>
+        </section>
+
+        <section className="border-y border-[#263b47] bg-[#132638] py-16" aria-label="Sinais de que você precisa deste serviço">
+          <div className="container-narrow">
+            <p className="eyebrow mb-5">Sinais</p>
+            <h2 className="font-display max-w-[520px] text-[28px] font-bold leading-[1.08] tracking-[-.04em] text-[#eff8f4] sm:text-[36px]">Quando este serviço resolve o seu problema</h2>
+            <ul className="mt-9 grid gap-3 sm:grid-cols-2">
+              {detail.signs.map(sign => (
+                <li key={sign} className="flex items-start gap-3 rounded-[16px] border border-[#2a4650] bg-[#101e2e] px-4 py-4 text-[13px] leading-6 text-[#c2d6d4]">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1d4550] text-[#6be1d5]"><Check size={12} /></span>
+                  {sign}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="bg-[#0e1a2b] py-16" aria-label="Como funciona">
+          <div className="container-narrow">
+            <p className="eyebrow mb-5">Como funciona</p>
+            <h2 className="font-display max-w-[520px] text-[28px] font-bold leading-[1.08] tracking-[-.04em] text-[#eff8f4] sm:text-[36px]">Do primeiro contato ao aparelho testado</h2>
+            <div className="mt-9 grid gap-4 md:grid-cols-3">
+              {detail.steps.map((step, index) => (
+                <article key={step.title} className="rounded-[20px] border border-[#2a4650] bg-[#132638] p-6" data-testid={`card-service-step-${index}`}>
+                  <span className="font-display text-[13px] font-bold text-[#62ddd1]">0{index + 1}</span>
+                  <h3 className="mt-3 font-display text-[18px] font-bold tracking-[-.02em] text-[#eff8f4]">{step.title}</h3>
+                  <p className="mt-2 text-[13px] leading-6 text-[#9eb7ba]">{step.copy}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-y border-[#263b47] bg-[#101e2e] py-16" aria-label="Quanto custa">
+          <div className="container-narrow grid gap-8 md:grid-cols-[.9fr_1.1fr]">
+            <div><p className="eyebrow mb-5">Preço</p><h2 className="font-display text-[28px] font-bold leading-[1.08] tracking-[-.04em] text-[#eff8f4] sm:text-[36px]">Quanto custa</h2></div>
+            <div>
+              <p className="text-[15px] leading-7 text-[#9fb8ba]">{detail.price}</p>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-bold" data-testid="link-service-price-whatsapp"><MessageCircle size={16} /> Pedir orçamento grátis</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#0e1a2b] py-16" aria-label="Perguntas frequentes">
+          <div className="container-narrow grid gap-8 md:grid-cols-[.9fr_1.1fr]">
+            <div>
+              <p className="eyebrow mb-5">Dúvidas</p>
+              <h2 className="font-display text-[28px] font-bold leading-[1.08] tracking-[-.04em] text-[#eff8f4] sm:text-[36px]">Perguntas frequentes</h2>
+              <p className="mt-4 max-w-[280px] text-[13px] leading-6 text-[#8ea7aa]">Não achou a sua? Chame no WhatsApp — a gente responde de verdade.</p>
+            </div>
+            <div className="space-y-3">
+              {detail.faq.map(item => (
+                <details key={item.q} className="group rounded-[16px] border border-[#2a4650] bg-[#132638] px-5 py-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[14px] font-bold text-[#e4f1ed] [&::-webkit-details-marker]:hidden">{item.q}<ChevronDown size={16} className="shrink-0 text-[#62ddd1] transition-transform group-open:rotate-180" /></summary>
+                  <p className="mt-3 text-[13px] leading-6 text-[#9eb7ba]">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="relative overflow-hidden bg-[#62cfc4] py-14 text-[#102432]">
+          <div className="container-narrow relative z-10 flex flex-col items-start justify-between gap-7 md:flex-row md:items-center">
+            <div>
+              <p className="font-display text-[11px] font-bold uppercase tracking-[.2em] text-[#246c6d]">Pronto para resolver</p>
+              <h2 className="mt-3 max-w-[560px] font-display text-[30px] font-bold leading-[1.04] tracking-[-.05em] sm:text-[42px]">{detail.title.replace(' em São Paulo', '')}, sem sair de casa.</h2>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/avaliacao" className="shine-button flex items-center gap-2 rounded-full bg-[#102432] px-6 py-4 text-[13px] font-bold text-[#e4f5ef]" data-testid="link-service-bottom-assessment">Fazer avaliação gratuita <ArrowRight size={16} /></Link>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-[#102432]/30 px-6 py-4 text-[13px] font-bold text-[#102432]" data-testid="link-service-bottom-whatsapp"><MessageCircle size={16} /> WhatsApp</a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }
 
@@ -303,9 +508,28 @@ function Home() {
 
         <section className="bg-[#0e1a2b] py-24" id="depoimentos">
           <div className="container-narrow">
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="eyebrow mb-4">Quem já chamou</p><h2 className="font-display text-[37px] font-bold tracking-[-.05em] text-[#eff8f4] sm:text-[49px]">Cuidado que dá <br /><span className="text-[#62ddd1]">para recomendar.</span></h2></div><div className="flex items-center gap-2 text-[#f5bc72]"><Star size={17} fill="currentColor" /><span className="font-display text-[19px] font-bold">4,9</span><span className="text-[12px] text-[#91aaad]">na avaliação dos clientes</span></div></div>
-            <div className="mt-14 grid gap-4 md:grid-cols-3">
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="eyebrow mb-4">Quem já chamou</p><h2 className="font-display text-[37px] font-bold tracking-[-.05em] text-[#eff8f4] sm:text-[49px]">Cuidado que dá <br /><span className="text-[#62ddd1]">para recomendar.</span></h2></div><a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[#f5bc72] hover:underline" data-testid="link-google-rating"><Star size={17} fill="currentColor" /><span className="font-display text-[19px] font-bold">5,0</span><span className="text-[12px] text-[#91aaad]">no Google · 1 avaliação · Ver perfil</span></a></div>
+            <article className="mt-12 rounded-[22px] border border-[#58d8cd]/35 bg-[#12303c] p-7" data-testid="review-google">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#28515a] font-display text-[13px] font-bold text-[#73dfd4]">TO</span>
+                  <div>
+                    <p className="text-[13px] font-bold text-[#e4f1ed]">Tamir Fernandes de Oliveira</p>
+                    <p className="text-[11px] text-[#7e9b9e]">Avaliação no Google · há 1 semana</p>
+                  </div>
+                </div>
+                <div className="flex gap-1 text-[#f5bc72]">{[1, 2, 3, 4, 5].map(star => <Star key={star} size={14} fill="currentColor" />)}</div>
+              </div>
+              <p className="mt-5 text-[15px] leading-7 text-[#d1e1de]">“Meu fone caiu na água, estava em viagem e tinha poucas horas para resolver o problema. O Daniel me atendeu prontamente, cedinho na manhã de uma segunda-feira. Ele é um excelente profissional!! Gratidão, Daniel. Tudo de bom a você.”</p>
+              <p className="mt-4 rounded-xl border border-[#28434b] bg-[#0e2231] px-4 py-3 text-[12px] leading-5 text-[#9fb8ba]"><span className="font-bold text-[#73dfd4]">Resposta da ArrumaFone:</span> “Eu que agradeço Tamir. Ótima viagem pra você!”</p>
+              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-[12px] font-bold text-[#66dcd1] hover:underline" data-testid="link-review-google">Ver no Google <ArrowRight size={13} /></a>
+            </article>
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
               {[['“Chegaram no horário e explicaram tudo sem pressa. A tela ficou impecável e eu não precisei atravessar a cidade.”', 'Marina A.', 'Vila Mariana'], ['“Meu celular não carregava direito há semanas. Resolveram no mesmo dia e ainda me orientaram sobre os cuidados.”', 'Rafael M.', 'Mooca'], ['“O atendimento em casa fez toda diferença. Orçamento claro e o técnico foi muito cuidadoso com o aparelho.”', 'Camila R.', 'Pinheiros']].map(([quote, name, place], index) => <article key={name} className="rounded-[20px] border border-[#263f4b] bg-[#142536] p-6" data-testid={`review-${index}`}><div className="mb-7 flex gap-1 text-[#f5bc72]">{[1, 2, 3, 4, 5].map(star => <Star key={star} size={13} fill="currentColor" />)}</div><p className="min-h-[105px] text-[14px] leading-6 text-[#d1e1de]">{quote}</p><div className="mt-7 flex items-center gap-3 border-t border-[#28434b] pt-5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#28515a] font-display text-[11px] font-bold text-[#73dfd4]">{name.split(' ').map(part => part[0]).join('')}</span><div><p className="text-[12px] font-bold text-[#e4f1ed]">{name}</p><p className="text-[11px] text-[#7e9b9e]">{place}, São Paulo</p></div></div></article>)}
+            </div>
+            <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-[20px] border border-[#2a4650] bg-[#132638] p-6 sm:flex-row sm:items-center">
+              <div><p className="font-display text-[18px] font-bold text-[#eff8f4]">Já foi atendido pela ArrumaFone?</p><p className="mt-1 text-[13px] leading-6 text-[#91aaad]">Sua avaliação ajuda quem está decidindo quem chamar. Leva menos de um minuto.</p></div>
+              <Link href="/avalie-no-google" className="shine-button flex shrink-0 items-center gap-2 rounded-full bg-[#62ddd1] px-5 py-3 text-[12px] font-bold text-[#0e1a2b]" data-testid="link-review-cta">Avaliar no Google <Star size={14} fill="currentColor" /></Link>
             </div>
           </div>
         </section>
@@ -320,7 +544,7 @@ function Home() {
                   <p>Quando a tela racha, a bateria não segura a carga ou o conector USB para de encaixar, o conserto de celular em São Paulo costuma virar um dia inteiro: deslocamento, fila na assistência e prazo que ninguém confirma. O ArrumaFone encurta esse caminho. Você chama no WhatsApp, combina o horário e recebe o técnico no endereço que escolher — casa, trabalho ou o café da esquina.</p>
                   <p>O conserto de celular em domicílio segue o mesmo padrão técnico de uma bancada: o aparelho é aberto com ferramenta adequada, a peça é conferida na sua frente e o teste é feito antes de fechar. A diferença é que você acompanha cada etapa, sem deixar o celular numa fila de terceiros por dias.</p>
                   <h3 className="font-display pt-2 text-[20px] font-bold tracking-[-.03em] text-[#edf8f4]">Quais defeitos mais chegam para conserto</h3>
-                  <p>Os pedidos se repetem: <a href="/#servicos" className="font-semibold text-[#62ddd1] hover:underline">troca de tela</a> depois de queda, <a href="/#servicos" className="font-semibold text-[#62ddd1] hover:underline">troca de bateria</a> quando o aparelho desliga em 30% ou incha, e reparo do conector de carga quando o cabo só carrega em certa posição. Também aparecem alto-falante com som abafado, câmera embaçada e aparelho que aquece sem motivo aparente. Em todos os casos, o diagnóstico vem antes do orçamento: se o problema não for o que você imaginou, a gente explica e não mexe no que está bom.</p>
+                  <p>Os pedidos se repetem: <Link href="/troca-de-tela" className="font-semibold text-[#62ddd1] hover:underline">troca de tela</Link> depois de queda, <Link href="/troca-de-bateria" className="font-semibold text-[#62ddd1] hover:underline">troca de bateria</Link> quando o aparelho desliga em 30% ou incha, e reparo do conector de carga quando o cabo só carrega em certa posição. Também aparecem alto-falante com som abafado, câmera embaçada e aparelho que aquece sem motivo aparente. Em todos os casos, o diagnóstico vem antes do orçamento: se o problema não for o que você imaginou, a gente explica e não mexe no que está bom.</p>
                   <h3 className="font-display pt-2 text-[20px] font-bold tracking-[-.03em] text-[#edf8f4]">O que está incluído no atendimento</h3>
                   <p>Peça selecionada, mão de obra e teste de funcionamento ficam no mesmo orçamento, aprovado por você antes de qualquer reparo. O conserto de celular em São Paulo feito em casa evita o custo invisível do deslocamento e o risco de transporte. Modelos iPhone e Android dos principais fabricantes são atendidos; basta informar o modelo exato na <Link href="/avaliacao" className="font-semibold text-[#62ddd1] hover:underline">avaliação rápida</Link> para conferirmos a disponibilidade da peça.</p>
                   <h3 className="font-display pt-2 text-[20px] font-bold tracking-[-.03em] text-[#edf8f4]">Como o preço do conserto é definido</h3>
@@ -333,7 +557,7 @@ function Home() {
                   <h3 className="font-display text-[16px] font-bold tracking-[-.02em] text-[#e9f6f2]">Atendimento em São Paulo</h3>
                   <p className="mt-3 text-[13px] leading-6 text-[#8ea7aa]">Técnico em domicílio com hora marcada, orçamento aprovado antes do reparo e garantia do serviço explicada no orçamento.</p>
                   <address className="mt-5 space-y-2 border-t border-[#263f4b] pt-5 text-[13px] not-italic leading-6 text-[#9fb6b8]">
-                    <p className="flex items-start gap-2"><MapPin size={15} className="mt-1 shrink-0 text-[#62ddd1]" />Rua Julio Rebollo Perez, 322 — São Paulo, SP</p>
+                    <p className="flex items-start gap-2"><MapPin size={15} className="mt-1 shrink-0 text-[#62ddd1]" />{ADDRESS}</p>
                     <p className="flex items-center gap-2"><Phone size={15} className="shrink-0 text-[#62ddd1]" /><a href="tel:+5511976107921" className="font-semibold hover:text-[#62ddd1]" data-testid="link-content-phone">(11) 97610-7921</a></p>
                     <p className="flex items-center gap-2"><MessageCircle size={15} className="shrink-0 text-[#62ddd1]" /><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-[#62ddd1]" data-testid="link-content-whatsapp">Falar no WhatsApp</a></p>
                   </address>
@@ -386,7 +610,7 @@ function SiteFooter() {
           <Link href="/" data-testid="link-footer-home"><BrandMark /></Link>
           <p className="mt-4 max-w-[270px] text-[12px] leading-5 text-[#718b91]">Conserto de celular em São Paulo, em domicílio, com transparência e cuidado.</p>
           <address className="mt-4 text-[12px] not-italic leading-5 text-[#718b91]">
-            <span className="block">Rua Julio Rebollo Perez, 322 — São Paulo, SP</span>
+            <span className="block">{ADDRESS}</span>
             <a href="tel:+5511976107921" className="mt-1 inline-block font-semibold text-[#8ba7aa] hover:text-[#62ddd1]" data-testid="link-footer-phone-text">Telefone: (11) 97610-7921</a>
           </address>
         </div>
@@ -396,11 +620,14 @@ function SiteFooter() {
           <a href="/#como-funciona" className="hover:text-[#62ddd1]">Como funciona</a>
           <a href="/#duvidas" className="hover:text-[#62ddd1]">Dúvidas frequentes</a>
           <Link href="/avaliacao" className="hover:text-[#62ddd1]">Avaliar meu aparelho</Link>
+          <Link href="/avalie-no-google" className="hover:text-[#62ddd1]">Avaliar no Google</Link>
+          <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#62ddd1]">Perfil no Google Maps</a>
         </nav>
         <div className="flex flex-col items-start gap-4 sm:items-end">
           <div className="flex items-center gap-4">
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Falar com a ArrumaFone no WhatsApp" className="text-[#8ba7aa] hover:text-[#62ddd1]" data-testid="link-footer-whatsapp"><MessageCircle size={17} /></a>
             <a href="tel:+5511976107921" aria-label="Ligar para a ArrumaFone" className="text-[#8ba7aa] hover:text-[#62ddd1]" data-testid="link-footer-phone"><Phone size={17} /></a>
+            <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" aria-label="Avaliar a ArrumaFone no Google" className="text-[#8ba7aa] hover:text-[#62ddd1]" data-testid="link-footer-review"><Star size={17} /></a>
           </div>
           <p className="text-[11px] text-[#607a80]">© <span suppressHydrationWarning>{new Date().getFullYear()}</span> ArrumaFone · São Paulo, SP</p>
         </div>
@@ -496,12 +723,41 @@ function Assessment() {
   );
 }
 
+function ReviewInvite() {
+  useEffect(() => {
+    updateMeta('/avalie-no-google');
+    const timer = window.setTimeout(() => {
+      window.location.replace(GOOGLE_REVIEW_URL);
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return (
+    <div className="site-shell noise min-h-[100dvh]">
+      <header className="border-b border-white/[.07] bg-[#0e1a2b]/90">
+        <div className="container-narrow flex h-[76px] items-center justify-between"><Link href="/" data-testid="link-review-logo"><BrandMark /></Link><Link href="/" className="flex items-center gap-2 text-[13px] font-semibold text-[#a5b9bc] hover:text-[#62ddd1]" data-testid="link-review-back-home"><ArrowRight size={15} className="rotate-180" /> Voltar para o início</Link></div>
+      </header>
+      <main className="grid-lines">
+        <section className="container-narrow pb-20 pt-16 sm:pb-28 sm:pt-24">
+          <div className="mx-auto max-w-[640px] rounded-[26px] border border-[#2a4550] bg-[#122336] p-8 text-center shadow-[0_22px_65px_rgba(1,9,18,.25)] sm:p-11">
+            <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#5edbd1] text-[#0e1a2b]"><Star size={30} fill="currentColor" /></span>
+            <h1 className="mt-7 font-display text-[30px] font-bold leading-[1.05] tracking-[-.04em] text-[#eff8f4] sm:text-[40px]">Obrigado por confiar <br /><span className="text-[#62ddd1]">na ArrumaFone.</span></h1>
+            <p className="mx-auto mt-5 max-w-[430px] text-[14px] leading-6 text-[#9fb8ba]">Estamos abrindo o formulário de avaliação do Google. Se não abrir automaticamente, use o botão abaixo — leva menos de um minuto e ajuda quem está escolhendo uma assistência.</p>
+            <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="shine-button mt-8 inline-flex items-center gap-2 rounded-full bg-[#62ddd1] px-7 py-4 text-[14px] font-bold text-[#0e1a2b]" data-testid="link-google-review">Abrir avaliação no Google <ArrowRight size={17} /></a>
+            <p className="mt-6 text-[11px] leading-5 text-[#7f9b9e]">Sua avaliação fica no perfil da ArrumaFone no Google Maps, visível para todos.</p>
+          </div>
+        </section>
+      </main>
+      <footer className="border-t border-[#223946] bg-[#091521] py-7"><div className="container-narrow flex flex-col justify-between gap-3 text-[11px] text-[#718b91] sm:flex-row"><span>ArrumaFone · Assistência em domicílio</span><span>{PHONE_LABEL} · São Paulo, SP</span></div></footer>
+    </div>
+  );
+}
+
 function Router() {
   const [location] = useLocation();
   useEffect(() => { updateMeta(location); }, [location]);
   return <>
-    <RoutedErrorBoundary><Switch><Route path="/" component={Home} /><Route path="/avaliacao" component={Assessment} /><Route component={NotFound} /></Switch></RoutedErrorBoundary>
-    {location !== '/avaliacao' && <WhatsAppFloatingButton />}
+    <RoutedErrorBoundary><Switch><Route path="/" component={Home} /><Route path="/avaliacao" component={Assessment} />{serviceDetails.map(detail => <Route key={detail.slug} path={`/${detail.slug}`}><ServicePage detail={detail} /></Route>)}<Route path="/avalie-no-google" component={ReviewInvite} /><Route component={NotFound} /></Switch></RoutedErrorBoundary>
+    {location !== '/avaliacao' && location !== '/avalie-no-google' && <WhatsAppFloatingButton />}
   </>;
 }
 
