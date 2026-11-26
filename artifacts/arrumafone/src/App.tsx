@@ -128,7 +128,8 @@ function SiteHeader() {
             <MessageCircle size={15} /> Falar pelo WhatsApp
           </a>
         </div>
-        <button type="button" onClick={() => setMenuOpen(!menuOpen)} className="rounded-lg p-2 text-[#d8ebe8] md:hidden" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} data-testid="button-mobile-menu">
+        <a href={`tel:+5511976107921`} className="flex h-11 w-11 items-center justify-center rounded-full border border-[#2d4a53] text-[#62ddd1] md:hidden" aria-label="Ligar para a ArrumaFone" data-testid="link-mobile-call"><Phone size={19} /></a>
+        <button type="button" onClick={() => setMenuOpen(!menuOpen)} className="rounded-lg p-3 text-[#d8ebe8] md:hidden" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} data-testid="button-mobile-menu">
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
@@ -139,6 +140,7 @@ function SiteHeader() {
             <a href="#como-funciona" onClick={() => setMenuOpen(false)} className="text-sm font-semibold text-[#b4c7cc]" data-testid="mobile-link-how">Como funciona</a>
             <a href="#depoimentos" onClick={() => setMenuOpen(false)} className="text-sm font-semibold text-[#b4c7cc]" data-testid="mobile-link-reviews">Avaliações</a>
             <a href="#duvidas" onClick={() => setMenuOpen(false)} className="text-sm font-semibold text-[#b4c7cc]" data-testid="mobile-link-faq">Dúvidas</a>
+            <a href={`tel:+5511976107921`} className="flex w-fit items-center gap-2 rounded-full border border-[#2d4a53] px-5 py-3 text-sm font-bold text-[#62ddd1]" data-testid="mobile-link-phone"><Phone size={15} /> Ligar: {PHONE_LABEL}</a>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta flex w-fit items-center gap-2 rounded-full px-5 py-3 text-sm font-bold" data-testid="mobile-link-whatsapp">Falar pelo WhatsApp <ArrowRight size={15} /></a>
           </div>
         </nav>
@@ -188,6 +190,14 @@ const services = [
   { icon: Usb, slug: 'reparo-de-conector-usb', title: 'Reparo de conector USB', copy: 'Diagnóstico do conector de carga para identificar falhas de conexão.', tag: 'Diagnóstico' },
 ];
 
+// Fotos reais de trabalhos (do perfil da ArrumaFone no Google Maps) — nunca banco de imagens.
+const jobPhotos = [
+  { src: '/fotos/bancada-de-trabalho.jpg', width: 1045, height: 624, alt: 'Bancada de trabalho da ArrumaFone com mat antiestático, multímetro, fonte e dois celulares em reparo', caption: 'A bancada completa vai até você: mat antiestático, multímetro e ferramenta profissional.' },
+  { src: '/fotos/aparelho-aberto.jpg', width: 1280, height: 720, alt: 'Celular Motorola aberto sobre o mat azul da bancada, com tampa traseira e componentes à mostra durante o reparo', caption: 'Aparelho aberto para reparo — você acompanha cada etapa.' },
+  { src: '/fotos/letreiro-arrumafone.jpg', width: 1280, height: 963, alt: 'Letreiro iluminado da ArrumaFone com desenho de celular e as palavras Conserto Celular', caption: 'ArrumaFone: conserto de celular em São Paulo.' },
+  { src: '/fotos/teste-antes-de-entregar.jpg', width: 813, height: 1080, alt: 'Técnico segurando celular ligando com o logotipo Powered by Android sobre a bancada, em teste final', caption: 'Nada é entregue sem teste: o aparelho liga e passa por tudo antes de voltar para você.' },
+];
+
 function ServiceCard({ service, index }: { service: typeof services[number]; index: number }) {
   const Icon = service.icon;
   return (
@@ -198,7 +208,7 @@ function ServiceCard({ service, index }: { service: typeof services[number]; ind
       </div>
       <h3 className="font-display text-[22px] font-bold tracking-[-.03em] text-[#eff8f4]">{service.title}</h3>
       <p className="mt-3 max-w-[270px] text-[14px] leading-6 text-[#9eb7ba]">{service.copy}</p>
-      <Link href={`/${service.slug}`} className="mt-8 flex w-fit items-center gap-2 text-[12px] font-bold text-[#66dcd1]" data-testid={`link-service-details-${index}`}>Ver detalhes <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></Link>
+      <Link href={`/${service.slug}`} className="mt-8 flex w-fit items-center gap-2 py-2 text-[12px] font-bold text-[#66dcd1]" data-testid={`link-service-details-${index}`}>Ver detalhes <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></Link>
       <span className="absolute -bottom-12 -right-8 h-32 w-32 rounded-full border border-[#65d8cf]/10" />
     </article>
   );
@@ -212,6 +222,7 @@ type ServiceDetail = {
   steps: { title: string; copy: string }[];
   price: string;
   priceFrom?: string;
+  photo?: { src: string; alt: string; width: number; height: number };
   faq: { q: string; a: string }[];
 };
 
@@ -233,6 +244,7 @@ const serviceDetails: ServiceDetail[] = [
     ],
     price: 'O valor depende de três fatores: o modelo do aparelho, o tipo de peça (original ou compatível) e a complexidade da abertura — um iPhone não custa o mesmo que um Android intermediário. Por isso não trabalhamos com tabela fixa: o orçamento é feito caso a caso, com a peça já definida, e o valor é fechado antes do serviço.',
     priceFrom: 'A partir de R$ 189',
+    photo: { src: '/fotos/aparelho-aberto.jpg', alt: 'Celular aberto sobre a bancada durante o reparo de tela', width: 1280, height: 720 },
     faq: [
       { q: 'Quanto tempo leva a troca de tela?', a: 'Na maioria dos casos, o serviço é feito no mesmo dia, no local. A previsão exata vem com o orçamento, antes de começarmos.' },
       { q: 'Vocês trocam tela de iPhone e Android?', a: 'Sim. Atendemos os principais modelos de iPhone e Android. Informe o modelo exato na avaliação para conferirmos a peça.' },
@@ -258,6 +270,7 @@ const serviceDetails: ServiceDetail[] = [
     ],
     price: 'O valor varia conforme o modelo do aparelho e a bateria utilizada. Alguns modelos exigem abertura mais delicada, o que muda a mão de obra. O orçamento é gratuito, sem compromisso, e o valor é aprovado por você antes do serviço.',
     priceFrom: 'A partir de R$ 149',
+    photo: { src: '/fotos/teste-antes-de-entregar.jpg', alt: 'Celular sendo testado na bancada depois do serviço, antes de entregar', width: 813, height: 1080 },
     faq: [
       { q: 'Quando devo trocar a bateria?', a: 'Quando o aparelho desliga cedo, esquenta, incha ou não segura mais carga. Se houver inchaço, pare de usar e chame a gente: é caso de atenção.' },
       { q: 'Quanto tempo leva?', a: 'A maioria das trocas é feita em menos de uma hora, no local. Informamos a previsão no orçamento.' },
@@ -282,6 +295,7 @@ const serviceDetails: ServiceDetail[] = [
       { title: 'Reparo e teste de carga', copy: 'Consertamos no local, quando possível, e testamos carga e conexão antes de entregar.' },
     ],
     price: 'Depende do que o diagnóstico apontar: uma limpeza tem um valor, uma troca de conector (que pode exigir solda) tem outro. Você só decide depois de saber exatamente o que precisa ser feito e quanto custa — sem compromisso.',
+    photo: { src: '/fotos/bancada-de-trabalho.jpg', alt: 'Bancada de trabalho da ArrumaFone com ferramentas e aparelhos em reparo', width: 1045, height: 624 },
     faq: [
       { q: 'Pode ser só sujeira na entrada?', a: 'Pode. Por isso o diagnóstico vem primeiro: se for sujeira ou pena, resolvemos sem troca de peça.' },
       { q: 'Vocês fazem solda no conector?', a: 'Depende do modelo. Em alguns aparelhos o conector é substituído; em outros, há trabalho de solda. Isso é explicado no orçamento.' },
@@ -306,6 +320,14 @@ function ServicePage({ detail }: { detail: ServiceDetail }) {
             <a href={`tel:+5511976107921`} className="flex items-center gap-2 rounded-full border border-[#2d4a53] px-5 py-3.5 text-[13px] font-bold text-[#bfd4d2] hover:border-[#548f91]" data-testid="link-service-phone"><Phone size={15} /> {PHONE_LABEL}</a>
           </div>
         </section>
+
+        {detail.photo && (
+          <section className="container-narrow pb-2">
+            <figure className="overflow-hidden rounded-[22px] border border-[#263f4b]">
+              <img src={detail.photo.src} alt={detail.photo.alt} width={detail.photo.width} height={detail.photo.height} loading="lazy" className="h-[230px] w-full object-cover sm:h-[330px]" />
+            </figure>
+          </section>
+        )}
 
         <section className="border-y border-[#263b47] bg-[#132638] py-16" aria-label="Sinais de que você precisa deste serviço">
           <div className="container-narrow">
@@ -441,7 +463,7 @@ function Home() {
         <section className="bg-[#101e2e] py-24" id="como-funciona">
           <div className="container-narrow">
             <div className="grid gap-14 md:grid-cols-[.8fr_1.2fr]">
-              <div><p className="eyebrow mb-5">Como funciona</p><h2 className="font-display text-[38px] font-bold leading-[1.03] tracking-[-.05em] text-[#eff8f4] sm:text-[51px]">Você chama. <br /><span className="text-[#62ddd1]">A gente cuida.</span></h2><p className="mt-6 max-w-[340px] text-[15px] leading-7 text-[#91aaad]">Um processo simples para você não perder tempo, nem ficar com dúvidas.</p><Link href="/avaliacao" className="mt-8 inline-flex items-center gap-2 text-[13px] font-bold text-[#62ddd1]" data-testid="link-how-assessment">Começar avaliação <ArrowRight size={15} /></Link></div>
+              <div><p className="eyebrow mb-5">Como funciona</p><h2 className="font-display text-[38px] font-bold leading-[1.03] tracking-[-.05em] text-[#eff8f4] sm:text-[51px]">Você chama. <br /><span className="text-[#62ddd1]">A gente cuida.</span></h2><p className="mt-6 max-w-[340px] text-[15px] leading-7 text-[#91aaad]">Um processo simples para você não perder tempo, nem ficar com dúvidas.</p><Link href="/avaliacao" className="mt-8 inline-flex items-center gap-2 py-2 text-[13px] font-bold text-[#62ddd1]" data-testid="link-how-assessment">Começar avaliação <ArrowRight size={15} /></Link></div>
               <div className="relative">
                 <div className="absolute bottom-10 left-[21px] top-10 w-px bg-gradient-to-b from-[#5edbd1] via-[#5edbd1]/30 to-transparent" />
                 {[['01', 'Conte o que aconteceu', 'Preencha uma avaliação rápida com o modelo e o problema do aparelho.'], ['02', 'A gente combina o melhor horário', 'Conversamos pelo WhatsApp, confirmamos a região e explicamos as opções.'], ['03', 'Seu celular volta a funcionar', 'O técnico vai até você com as ferramentas e o cuidado necessários.']].map(([number, title, copy]) => (
@@ -496,6 +518,23 @@ function Home() {
           </div>
         </section>
 
+        <section className="border-t border-[#22394a] bg-[#0e1a2b] py-20" id="trabalhos" aria-label="Trabalhos reais">
+          <div className="container-narrow">
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+              <div><p className="eyebrow mb-4">Nossa bancada</p><h2 className="font-display text-[32px] font-bold leading-[1.05] tracking-[-.05em] text-[#eff8f4] sm:text-[42px]">Trabalhos de verdade, <br /><span className="text-[#62ddd1]">sem foto de banco de imagens.</span></h2></div>
+              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2 text-[12px] font-bold text-[#66dcd1] hover:underline" data-testid="link-more-photos">Ver mais fotos no perfil do Google <ArrowRight size={14} /></a>
+            </div>
+            <div className="mt-10 grid grid-cols-2 gap-4">
+              {jobPhotos.map(photo => (
+                <figure key={photo.src} className="overflow-hidden rounded-[18px] border border-[#263f4b] bg-[#142536]" data-testid={`photo-${photo.src.split('/').pop()?.replace('.jpg', '')}`}>
+                  <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="h-[190px] w-full object-cover sm:h-[240px]" />
+                  <figcaption className="px-4 py-3 text-[11px] leading-5 text-[#8ea7aa]">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="bg-[#0e1a2b] py-24" id="depoimentos">
           <div className="container-narrow">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="eyebrow mb-4">Quem já chamou</p><h2 className="font-display text-[37px] font-bold tracking-[-.05em] text-[#eff8f4] sm:text-[49px]">Cuidado que dá <br /><span className="text-[#62ddd1]">para recomendar.</span></h2></div><a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[#f5bc72] hover:underline" data-testid="link-google-rating"><Star size={17} fill="currentColor" /><span className="font-display text-[19px] font-bold">5,0</span><span className="text-[12px] text-[#91aaad]">no Google · 1 avaliação · Ver perfil</span></a></div>
@@ -512,7 +551,7 @@ function Home() {
               </div>
               <p className="mt-5 text-[15px] leading-7 text-[#d1e1de]">“Meu fone caiu na água, estava em viagem e tinha poucas horas para resolver o problema. O Daniel me atendeu prontamente, cedinho na manhã de uma segunda-feira. Ele é um excelente profissional!! Gratidão, Daniel. Tudo de bom a você.”</p>
               <p className="mt-4 rounded-xl border border-[#28434b] bg-[#0e2231] px-4 py-3 text-[12px] leading-5 text-[#9fb8ba]"><span className="font-bold text-[#73dfd4]">Resposta da ArrumaFone:</span> “Eu que agradeço Tamir. Ótima viagem pra você!”</p>
-              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-[12px] font-bold text-[#66dcd1] hover:underline" data-testid="link-review-google">Ver no Google <ArrowRight size={13} /></a>
+              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 py-2 text-[12px] font-bold text-[#66dcd1] hover:underline" data-testid="link-review-google">Ver no Google <ArrowRight size={13} /></a>
             </article>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               {[['“Meu celular não carregava direito há semanas. Resolveram no mesmo dia e ainda me orientaram sobre os cuidados.”', 'Rafael M.', 'Mooca'], ['“O atendimento em casa fez toda diferença. Orçamento claro e o técnico foi muito cuidadoso com o aparelho.”', 'Camila R.', 'Pinheiros']].map(([quote, name, place], index) => <article key={name} className="rounded-[20px] border border-[#263f4b] bg-[#142536] p-6" data-testid={`review-${index}`}><div className="mb-7 flex gap-1 text-[#f5bc72]">{[1, 2, 3, 4, 5].map(star => <Star key={star} size={13} fill="currentColor" />)}</div><p className="min-h-[105px] text-[14px] leading-6 text-[#d1e1de]">{quote}</p><div className="mt-7 flex items-center gap-3 border-t border-[#28434b] pt-5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#28515a] font-display text-[11px] font-bold text-[#73dfd4]">{name.split(' ').map(part => part[0]).join('')}</span><div><p className="text-[12px] font-bold text-[#e4f1ed]">{name}</p><p className="text-[11px] text-[#7e9b9e]">{place}, São Paulo</p></div></div></article>)}
@@ -694,10 +733,10 @@ function Assessment() {
                 <div className="mb-8 flex items-center justify-between border-b border-[#29434d] pb-5"><div><p className="eyebrow !text-[10px]">Passo único</p><p className="mt-2 font-display text-[19px] font-bold text-[#e9f5f1]">Fale um pouco sobre o aparelho</p></div><span className="rounded-full bg-[#1b3e49] px-3 py-1.5 text-[11px] font-bold text-[#69ddd3]">1 / 1</span></div>
                 {error && <div role="alert" className="mb-6 rounded-xl border border-[#b96b63]/50 bg-[#4b2529]/40 px-4 py-3 text-[13px] text-[#f2aaa0]" data-testid="status-form-error">{error}</div>}
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <label className="block"><span className="mb-2 block text-[12px] font-bold text-[#bfd4d2]">Seu nome *</span><input value={fields.name} onChange={event => setField('name', event.target.value)} placeholder="Como podemos chamar você?" className="form-input" data-testid="input-name" /></label>
-                  <label className="block"><span className="mb-2 block text-[12px] font-bold text-[#bfd4d2]">Telefone / WhatsApp *</span><input value={fields.phone} onChange={event => setField('phone', event.target.value)} type="tel" placeholder="(11) 99999-9999" className="form-input" data-testid="input-phone" /></label>
+                  <label className="block"><span className="mb-2 block text-[12px] font-bold text-[#bfd4d2]">Seu nome *</span><input value={fields.name} onChange={event => setField('name', event.target.value)} placeholder="Como podemos chamar você?" autoComplete="name" className="form-input" data-testid="input-name" /></label>
+                  <label className="block"><span className="mb-2 block text-[12px] font-bold text-[#bfd4d2]">Telefone / WhatsApp *</span><input value={fields.phone} onChange={event => setField('phone', event.target.value)} type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 99999-9999" className="form-input" data-testid="input-phone" /></label>
                 </div>
-                <label className="mt-5 block"><span className="mb-2 block text-[12px] font-bold text-[#bfd4d2]">Seu e-mail *</span><input value={fields.email} onChange={event => setField('email', event.target.value)} type="email" placeholder="voce@exemplo.com" className="form-input" data-testid="input-email" /></label>
+                <label className="mt-5 block"><span className="mb-2 block text-[12px] font-bold text-[#bfd4d2]">Seu e-mail *</span><input value={fields.email} onChange={event => setField('email', event.target.value)} type="email" autoComplete="email" placeholder="voce@exemplo.com" className="form-input" data-testid="input-email" /></label>
                 <label className="mt-5 block"><span className="mb-2 block text-[12px] font-bold text-[#bfd4d2]">Qual é o modelo do aparelho? *</span><input value={fields.model} onChange={event => setField('model', event.target.value)} placeholder="Ex.: iPhone 12, Galaxy S22..." className="form-input" data-testid="input-model" /></label>
                 <fieldset className="mt-6"><legend className="mb-3 text-[12px] font-bold text-[#bfd4d2]">O que aconteceu? *</legend><div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{problems.map(problem => <button type="button" key={problem} onClick={() => setField('problem', problem)} className={`rounded-xl border px-3 py-3 text-left text-[12px] font-semibold transition-colors ${fields.problem === problem ? 'border-[#62ddd1] bg-[#1b4a50] text-[#76e4d9]' : 'border-[#2d4a53] bg-[#172c3d] text-[#9eb7ba] hover:border-[#548f91]'}`} data-testid={`button-problem-${problem.toLowerCase().replaceAll(' ', '-')}`}>{problem}</button>)}</div></fieldset>
                 <fieldset className="mt-6"><legend className="mb-3 text-[12px] font-bold text-[#bfd4d2]">Como você prefere ser atendido?</legend><div className="grid gap-2 sm:grid-cols-2">{['Em casa', 'Combinar pelo WhatsApp'].map(preference => <button type="button" key={preference} onClick={() => setField('preference', preference)} className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-[12px] font-semibold transition-colors ${fields.preference === preference ? 'border-[#62ddd1] bg-[#1b4a50] text-[#76e4d9]' : 'border-[#2d4a53] bg-[#172c3d] text-[#9eb7ba] hover:border-[#548f91]'}`} data-testid={`button-preference-${preference === 'Em casa' ? 'home' : 'whatsapp'}`}><span className={`h-3 w-3 rounded-full border ${fields.preference === preference ? 'border-[4px] border-[#62ddd1]' : 'border-[#78979a]'}`} />{preference}</button>)}</div></fieldset>
