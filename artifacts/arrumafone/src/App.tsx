@@ -211,6 +211,7 @@ type ServiceDetail = {
   signs: string[];
   steps: { title: string; copy: string }[];
   price: string;
+  priceFrom?: string;
   faq: { q: string; a: string }[];
 };
 
@@ -231,6 +232,7 @@ const serviceDetails: ServiceDetail[] = [
       { title: 'Troca no local, com teste', copy: 'O técnico troca a tela no endereço combinado e testa toque, brilho, câmera frontal e sensor antes de entregar.' },
     ],
     price: 'O valor depende de três fatores: o modelo do aparelho, o tipo de peça (original ou compatível) e a complexidade da abertura — um iPhone não custa o mesmo que um Android intermediário. Por isso não trabalhamos com tabela fixa: o orçamento é feito caso a caso, com a peça já definida, e o valor é fechado antes do serviço.',
+    priceFrom: 'A partir de R$ 189',
     faq: [
       { q: 'Quanto tempo leva a troca de tela?', a: 'Na maioria dos casos, o serviço é feito no mesmo dia, no local. A previsão exata vem com o orçamento, antes de começarmos.' },
       { q: 'Vocês trocam tela de iPhone e Android?', a: 'Sim. Atendemos os principais modelos de iPhone e Android. Informe o modelo exato na avaliação para conferirmos a peça.' },
@@ -255,6 +257,7 @@ const serviceDetails: ServiceDetail[] = [
       { title: 'Troca e teste de carga', copy: 'O técnico troca a bateria no local e testa carga, temperatura e desempenho antes de sair.' },
     ],
     price: 'O valor varia conforme o modelo do aparelho e a bateria utilizada. Alguns modelos exigem abertura mais delicada, o que muda a mão de obra. O orçamento é gratuito, sem compromisso, e o valor é aprovado por você antes do serviço.',
+    priceFrom: 'A partir de R$ 149',
     faq: [
       { q: 'Quando devo trocar a bateria?', a: 'Quando o aparelho desliga cedo, esquenta, incha ou não segura mais carga. Se houver inchaço, pare de usar e chame a gente: é caso de atenção.' },
       { q: 'Quanto tempo leva?', a: 'A maioria das trocas é feita em menos de uma hora, no local. Informamos a previsão no orçamento.' },
@@ -339,7 +342,8 @@ function ServicePage({ detail }: { detail: ServiceDetail }) {
           <div className="container-narrow grid gap-8 md:grid-cols-[.9fr_1.1fr]">
             <div><p className="eyebrow mb-5">Preço</p><h2 className="font-display text-[28px] font-bold leading-[1.08] tracking-[-.04em] text-[#eff8f4] sm:text-[36px]">Quanto custa</h2></div>
             <div>
-              <p className="text-[15px] leading-7 text-[#9fb8ba]">{detail.price}</p>
+              {detail.priceFrom && <p className="font-display text-[28px] font-bold tracking-[-.03em] text-[#62ddd1]" data-testid="service-price-from">{detail.priceFrom}</p>}
+              <p className={`${detail.priceFrom ? 'mt-4' : ''} text-[15px] leading-7 text-[#9fb8ba]`}>{detail.price}</p>
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-bold" data-testid="link-service-price-whatsapp"><MessageCircle size={16} /> Pedir orçamento grátis</a>
             </div>
           </div>
@@ -514,7 +518,7 @@ function Home() {
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#28515a] font-display text-[13px] font-bold text-[#73dfd4]">TO</span>
                   <div>
-                    <p className="text-[13px] font-bold text-[#e4f1ed]">Tamir Fernandes de Oliveira</p>
+                    <p className="text-[13px] font-bold text-[#e4f1ed]">Tamir Oliveira</p>
                     <p className="text-[11px] text-[#7e9b9e]">Avaliação no Google · há 1 semana</p>
                   </div>
                 </div>
