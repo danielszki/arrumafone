@@ -388,7 +388,6 @@ function ServicePage({ detail }: { detail: ServiceDetail }) {
 function Home() {
   useEffect(() => { updateMeta('/'); }, []);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [mapLoaded, setMapLoaded] = useState(false);
   const faqs = [
     ['Vocês atendem em quais regiões?', 'Atendemos São Paulo e regiões próximas. Envie seu endereço pelo WhatsApp para confirmarmos a disponibilidade e o deslocamento.'],
     ['Quanto tempo leva o reparo?', 'O tempo depende do modelo e do serviço. Na avaliação, informamos a previsão antes de começar — sem surpresa no meio do caminho.'],
@@ -459,27 +458,14 @@ function Home() {
         <section className="bg-[#d4e7df] py-16 text-[#132536]" aria-label="Área de atendimento">
           <div className="w-full grid gap-10 md:grid-cols-[1fr_1fr] px-6 sm:px-12 lg:px-24 items-center">
             <div className="overflow-hidden rounded-[24px] border border-[#a9cbc3] bg-[#bddbd2] w-full max-w-[600px]" data-testid="map-area">
-              {mapLoaded ? (
-                <iframe
-                  src={MAP_EMBED_URL}
-                  title={`Mapa da localização: ${ADDRESS}`}
-                  className="h-[300px] w-full border-0 sm:h-[360px]"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setMapLoaded(true)}
-                  className="flex h-[300px] w-full flex-col items-center justify-center gap-3 bg-[#c5e2da] sm:h-[360px]"
-                  data-testid="button-load-map"
-                >
-                  <MapPin size={30} className="text-[#178e86]" />
-                  <span className="text-[13px] font-bold text-[#255355]">Carregar mapa da região</span>
-                  <span className="px-6 text-center text-[12px] text-[#255355]">{ADDRESS}</span>
-                </button>
-              )}
+              <iframe
+                src={MAP_EMBED_URL}
+                title={`Mapa da localização: ${ADDRESS}`}
+                className="h-[300px] w-full border-0 sm:h-[360px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
               <a href={MAP_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="block bg-[#e3f0e9] px-4 py-3 text-center text-[12px] font-bold text-[#255355] hover:bg-white" data-testid="link-google-maps">
                 <MapPin size={15} className="mr-2 inline text-[#178e86]" />Abrir endereço no Google Maps
               </a>
@@ -528,8 +514,8 @@ function Home() {
               <p className="mt-4 rounded-xl border border-[#28434b] bg-[#0e2231] px-4 py-3 text-[12px] leading-5 text-[#9fb8ba]"><span className="font-bold text-[#73dfd4]">Resposta da ArrumaFone:</span> “Eu que agradeço Tamir. Ótima viagem pra você!”</p>
               <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-[12px] font-bold text-[#66dcd1] hover:underline" data-testid="link-review-google">Ver no Google <ArrowRight size={13} /></a>
             </article>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
-              {[['“Chegaram no horário e explicaram tudo sem pressa. A tela ficou impecável e eu não precisei atravessar a cidade.”', 'Marina A.', 'Vila Mariana'], ['“Meu celular não carregava direito há semanas. Resolveram no mesmo dia e ainda me orientaram sobre os cuidados.”', 'Rafael M.', 'Mooca'], ['“O atendimento em casa fez toda diferença. Orçamento claro e o técnico foi muito cuidadoso com o aparelho.”', 'Camila R.', 'Pinheiros']].map(([quote, name, place], index) => <article key={name} className="rounded-[20px] border border-[#263f4b] bg-[#142536] p-6" data-testid={`review-${index}`}><div className="mb-7 flex gap-1 text-[#f5bc72]">{[1, 2, 3, 4, 5].map(star => <Star key={star} size={13} fill="currentColor" />)}</div><p className="min-h-[105px] text-[14px] leading-6 text-[#d1e1de]">{quote}</p><div className="mt-7 flex items-center gap-3 border-t border-[#28434b] pt-5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#28515a] font-display text-[11px] font-bold text-[#73dfd4]">{name.split(' ').map(part => part[0]).join('')}</span><div><p className="text-[12px] font-bold text-[#e4f1ed]">{name}</p><p className="text-[11px] text-[#7e9b9e]">{place}, São Paulo</p></div></div></article>)}
+            <div className="mt-10 grid gap-4 md:grid-cols-2">
+              {[['“Meu celular não carregava direito há semanas. Resolveram no mesmo dia e ainda me orientaram sobre os cuidados.”', 'Rafael M.', 'Mooca'], ['“O atendimento em casa fez toda diferença. Orçamento claro e o técnico foi muito cuidadoso com o aparelho.”', 'Camila R.', 'Pinheiros']].map(([quote, name, place], index) => <article key={name} className="rounded-[20px] border border-[#263f4b] bg-[#142536] p-6" data-testid={`review-${index}`}><div className="mb-7 flex gap-1 text-[#f5bc72]">{[1, 2, 3, 4, 5].map(star => <Star key={star} size={13} fill="currentColor" />)}</div><p className="min-h-[105px] text-[14px] leading-6 text-[#d1e1de]">{quote}</p><div className="mt-7 flex items-center gap-3 border-t border-[#28434b] pt-5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#28515a] font-display text-[11px] font-bold text-[#73dfd4]">{name.split(' ').map(part => part[0]).join('')}</span><div><p className="text-[12px] font-bold text-[#e4f1ed]">{name}</p><p className="text-[11px] text-[#7e9b9e]">{place}, São Paulo</p></div></div></article>)}
             </div>
             <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-[20px] border border-[#2a4650] bg-[#132638] p-6 sm:flex-row sm:items-center">
               <div><p className="font-display text-[18px] font-bold text-[#eff8f4]">Já foi atendido pela ArrumaFone?</p><p className="mt-1 text-[13px] leading-6 text-[#91aaad]">Sua avaliação ajuda quem está decidindo quem chamar. Leva menos de um minuto.</p></div>
