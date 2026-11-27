@@ -1,0 +1,99 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ArrumaFone — API pública",
+    "version": "1.0.0",
+    "description": "API pública de leitura da ArrumaFone (assistência técnica de celular em São Paulo): serviços, atendimento e marcas. Feita para pessoas, mecanismos de busca e agentes de IA. Ações com dados pessoais (avaliação e WhatsApp) dependem de confirmação do usuário — veja /api/v1/ferramentas.json.",
+    "contact": { "name": "ArrumaFone", "url": "https://arrumafone.vercel.app" }
+  },
+  "servers": [{ "url": "https://arrumafone.vercel.app" }],
+  "paths": {
+    "/api/v1/servicos.json": {
+      "get": {
+        "operationId": "listarServicos",
+        "summary": "Lista os serviços de conserto com preços de referência (a partir de).",
+        "responses": {
+          "200": {
+            "description": "Serviços da ArrumaFone",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Servicos" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/atendimento.json": {
+      "get": {
+        "operationId": "consultarAtendimento",
+        "summary": "NAP (nome, endereço, telefone), horários, área de atendimento e links do Google.",
+        "responses": {
+          "200": {
+            "description": "Informações de atendimento",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Atendimento" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/marcas.json": {
+      "get": {
+        "operationId": "consultarMarcas",
+        "summary": "Política de marcas e modelos atendidos (iPhone e Android).",
+        "responses": {
+          "200": {
+            "description": "Marcas atendidas",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Marcas" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Servicos": {
+        "type": "object",
+        "properties": {
+          "empresa": { "type": "string" },
+          "moeda": { "type": "string", "const": "BRL" },
+          "servicos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "nome": { "type": "string" },
+                "url": { "type": "string", "format": "uri" },
+                "preco": {
+                  "type": "object",
+                  "properties": {
+                    "tipo": { "type": "string", "enum": ["a_partir_de", "sob_orcamento"] },
+                    "valor": { "type": ["number", "null"] },
+                    "observacao": { "type": "string" }
+                  }
+                },
+                "descricao": { "type": "string" },
+                "sinais": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      },
+      "Atendimento": {
+        "type": "object",
+        "properties": {
+          "empresa": { "type": "object" },
+          "contato": { "type": "object" },
+          "endereco": { "type": "object" },
+          "horario": { "type": "object" },
+          "area_de_atendimento": { "type": "object" },
+          "google": { "type": "object" }
+        }
+      },
+      "Marcas": {
+        "type": "object",
+        "properties": {
+          "politica_de_marcas": { "type": "string" },
+          "sistemas": { "type": "array", "items": { "type": "string" } },
+          "como_consultar": { "type": "string" }
+        }
+      }
+    }
+  }
+}

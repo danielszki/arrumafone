@@ -39,6 +39,21 @@ const GOOGLE_PLACE_ID = 'ChIJX7J6abtXzpQRYMFx5xrklP4';
 const GOOGLE_PROFILE_URL = `https://www.google.com/maps/place/?q=place_id:${GOOGLE_PLACE_ID}`;
 const GOOGLE_REVIEW_URL = `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`;
 
+// Link de WhatsApp com mensagem pré-preenchida (contexto do serviço/página).
+const waLink = (mensagem: string) => `https://wa.me/5511976107921?text=${encodeURIComponent(mensagem)}`;
+
+// Dados estruturados por página (Schema.org) — renderizados no HTML para crawlers e IAs.
+function JsonLd({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+const BREADCRUMB_HOME = { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://arrumafone.vercel.app/' };
+const jsonLdFaq = (faq: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+});
+
 const PAGE_META: Record<string, { title: string; description: string; noindex?: boolean }> = {
   '/': {
     title: 'Conserto de celular em São Paulo (SP) | ArrumaFone',
@@ -135,20 +150,20 @@ function SiteHeader() {
           <BrandMark />
         </Link>
         <nav className="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
-          <a href="#servicos" className="text-[13px] font-semibold text-[#a1b3bc] transition-colors hover:text-[#70e0d2]" data-testid="link-services">Serviços</a>
-          <a href="#como-funciona" className="text-[13px] font-semibold text-[#a1b3bc] transition-colors hover:text-[#70e0d2]" data-testid="link-how-it-works">Como funciona</a>
-          <a href="#depoimentos" className="text-[13px] font-semibold text-[#a1b3bc] transition-colors hover:text-[#70e0d2]" data-testid="link-reviews">Avaliações</a>
-          <a href="#duvidas" className="text-[13px] font-semibold text-[#a1b3bc] transition-colors hover:text-[#70e0d2]" data-testid="link-faq">Dúvidas</a>
+          <a href="#servicos" className="text-[16px] font-semibold text-[#a1b3bc] transition-colors hover:text-[#70e0d2]" data-testid="link-services">Serviços</a>
+          <a href="#como-funciona" className="text-[16px] font-semibold text-[#a1b3bc] transition-colors hover:text-[#70e0d2]" data-testid="link-how-it-works">Como funciona</a>
+          <a href="#depoimentos" className="text-[16px] font-semibold text-[#a1b3bc] transition-colors hover:text-[#70e0d2]" data-testid="link-reviews">Avaliações</a>
+          <a href="#duvidas" className="text-[16px] font-semibold text-[#a1b3bc] transition-colors hover:text-[#70e0d2]" data-testid="link-faq">Dúvidas</a>
         </nav>
         <div className="hidden items-center gap-4 md:flex">
-          <a href={`tel:+5511976107921`} className="flex items-center gap-2 text-[13px] font-semibold text-[#a1b3bc] hover:text-[#f1f8f6]" data-testid="link-phone-header">
+          <a href={`tel:+5511976107921`} className="flex items-center gap-2 text-[16px] font-semibold text-[#a1b3bc] hover:text-[#f1f8f6]" data-testid="link-phone-header">
             <Phone size={15} /> {PHONE_LABEL}
           </a>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta shine-button flex items-center gap-2 rounded-full px-5 py-3 text-[12px] font-bold" data-testid="link-whatsapp-header">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta shine-button flex items-center gap-2 rounded-full px-5 py-3 text-[16px] font-bold" data-testid="link-whatsapp-header">
             <MessageCircle size={15} /> Falar pelo WhatsApp
           </a>
         </div>
-        <a href={`tel:+5511976107921`} className="flex h-11 w-11 items-center justify-center rounded-full border border-[#2d4a53] text-[#62ddd1] md:hidden" aria-label="Ligar para a ArrumaFone" data-testid="link-mobile-call"><Phone size={19} /></a>
+        <a href={`tel:+5511976107921`} className="call-relevo flex h-12 w-12 items-center justify-center rounded-full border border-[#2d4a53] text-[#62ddd1] md:hidden" aria-label="Ligar para a ArrumaFone" data-testid="link-mobile-call" data-cta="principal"><Phone size={19} /></a>
         <button type="button" onClick={() => setMenuOpen(!menuOpen)} className="rounded-lg p-3 text-[#d8ebe8] md:hidden" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} data-testid="button-mobile-menu">
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -156,12 +171,12 @@ function SiteHeader() {
       {menuOpen && (
         <nav className="border-t border-white/[.07] bg-[#111f31] px-5 py-5 md:hidden" aria-label="Menu mobile">
           <div className="container-narrow flex flex-col gap-5">
-            <a href="#servicos" onClick={() => setMenuOpen(false)} className="text-sm font-semibold text-[#b4c7cc]" data-testid="mobile-link-services">Serviços</a>
-            <a href="#como-funciona" onClick={() => setMenuOpen(false)} className="text-sm font-semibold text-[#b4c7cc]" data-testid="mobile-link-how">Como funciona</a>
-            <a href="#depoimentos" onClick={() => setMenuOpen(false)} className="text-sm font-semibold text-[#b4c7cc]" data-testid="mobile-link-reviews">Avaliações</a>
-            <a href="#duvidas" onClick={() => setMenuOpen(false)} className="text-sm font-semibold text-[#b4c7cc]" data-testid="mobile-link-faq">Dúvidas</a>
-            <a href={`tel:+5511976107921`} className="flex w-fit items-center gap-2 rounded-full border border-[#2d4a53] px-5 py-3 text-sm font-bold text-[#62ddd1]" data-testid="mobile-link-phone"><Phone size={15} /> Ligar: {PHONE_LABEL}</a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta flex w-fit items-center gap-2 rounded-full px-5 py-3 text-sm font-bold" data-testid="mobile-link-whatsapp">Falar pelo WhatsApp <ArrowRight size={15} /></a>
+            <a href="#servicos" onClick={() => setMenuOpen(false)} className="text-[16px] font-semibold text-[#b4c7cc]" data-testid="mobile-link-services">Serviços</a>
+            <a href="#como-funciona" onClick={() => setMenuOpen(false)} className="text-[16px] font-semibold text-[#b4c7cc]" data-testid="mobile-link-how">Como funciona</a>
+            <a href="#depoimentos" onClick={() => setMenuOpen(false)} className="text-[16px] font-semibold text-[#b4c7cc]" data-testid="mobile-link-reviews">Avaliações</a>
+            <a href="#duvidas" onClick={() => setMenuOpen(false)} className="text-[16px] font-semibold text-[#b4c7cc]" data-testid="mobile-link-faq">Dúvidas</a>
+            <a href={`tel:+5511976107921`} className="flex w-fit items-center gap-2 rounded-full border border-[#2d4a53] px-5 py-3 text-[16px] font-bold text-[#62ddd1]" data-testid="mobile-link-phone"><Phone size={15} /> Ligar: {PHONE_LABEL}</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta flex w-fit items-center gap-2 rounded-full px-5 py-3 text-[16px] font-bold" data-testid="mobile-link-whatsapp">Falar pelo WhatsApp <ArrowRight size={15} /></a>
           </div>
         </nav>
       )}
@@ -194,11 +209,11 @@ function PhoneIllustration() {
       </div>
       <div className="absolute left-1 top-[92px] flex items-center gap-2 rounded-xl border border-[#77e0d3]/20 bg-[#19394a]/90 px-3 py-2 shadow-xl backdrop-blur">
         <ShieldCheck size={16} className="text-[#72e1d5]" />
-        <span className="text-[10px] font-bold text-[#d3ebe7]">Cuidado de verdade</span>
+        <span className="text-[13px] font-bold text-[#d3ebe7]">Cuidado de verdade</span>
       </div>
       <div className="absolute bottom-[52px] right-0 flex items-center gap-2 rounded-xl border border-[#f5bc72]/20 bg-[#263344]/95 px-3 py-2 shadow-xl backdrop-blur">
         <Clock3 size={15} className="text-[#f5bc72]" />
-        <span className="text-[10px] font-bold text-[#d3ebe7]">No seu tempo</span>
+        <span className="text-[13px] font-bold text-[#d3ebe7]">No seu tempo</span>
       </div>
     </div>
   );
@@ -212,23 +227,29 @@ const services = [
 
 // Fotos reais de trabalhos (do perfil da ArrumaFone no Google Maps) — nunca banco de imagens.
 const jobPhotos = [
-  { src: '/fotos/bancada-de-trabalho.jpg', width: 1045, height: 624, alt: 'Bancada de trabalho da ArrumaFone com mat antiestático, multímetro, fonte e dois celulares em reparo', caption: 'A bancada completa vai até você: mat antiestático, multímetro e ferramenta profissional.' },
-  { src: '/fotos/aparelho-aberto.jpg', width: 1280, height: 720, alt: 'Celular Motorola aberto sobre o mat azul da bancada, com tampa traseira e componentes à mostra durante o reparo', caption: 'Aparelho aberto para reparo — você acompanha cada etapa.' },
-  { src: '/fotos/letreiro-arrumafone.jpg', width: 1280, height: 963, alt: 'Letreiro iluminado da ArrumaFone com desenho de celular e as palavras Conserto Celular', caption: 'ArrumaFone: conserto de celular em São Paulo.' },
-  { src: '/fotos/teste-antes-de-entregar.jpg', width: 813, height: 1080, alt: 'Técnico segurando celular ligando com o logotipo Powered by Android sobre a bancada, em teste final', caption: 'Nada é entregue sem teste: o aparelho liga e passa por tudo antes de voltar para você.' },
+  { src: '/fotos/bancada-de-trabalho-580.jpg', width: 580, height: 346, alt: 'Bancada de trabalho da ArrumaFone com mat antiestático, multímetro, fonte e dois celulares em reparo', caption: 'A bancada completa vai até você: mat antiestático, multímetro e ferramenta profissional.' },
+  { src: '/fotos/aparelho-aberto-580.jpg', width: 580, height: 326, alt: 'Celular Motorola aberto sobre o mat azul da bancada, com tampa traseira e componentes à mostra durante o reparo', caption: 'Aparelho aberto para reparo — você acompanha cada etapa.' },
+  { src: '/fotos/letreiro-arrumafone-580.jpg', width: 580, height: 436, alt: 'Letreiro iluminado da ArrumaFone com desenho de celular e as palavras Conserto Celular', caption: 'ArrumaFone: conserto de celular em São Paulo.' },
+  { src: '/fotos/teste-antes-de-entregar-580.jpg', width: 580, height: 770, alt: 'Técnico segurando celular ligando com o logotipo Powered by Android sobre a bancada, em teste final', caption: 'Nada é entregue sem teste: o aparelho liga e passa por tudo antes de voltar para você.' },
 ];
 
+const servicePhotos: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  'troca-de-tela': { src: '/fotos/teste-antes-de-entregar-580.jpg', alt: 'Celular com a tela trocada ligando na bancada, no teste final', width: 580, height: 770 },
+  'troca-de-bateria': { src: '/fotos/bancada-de-trabalho-580.jpg', alt: 'Bancada com mat antiestático e ferramentas pronta para a troca de bateria', width: 580, height: 346 },
+  'reparo-de-conector-usb': { src: '/fotos/aparelho-aberto-580.jpg', alt: 'Aparelho aberto sobre a bancada durante o reparo do conector de carga', width: 580, height: 326 },
+};
+
 function ServiceCard({ service, index }: { service: typeof services[number]; index: number }) {
-  const Icon = service.icon;
+  const photo = servicePhotos[service.slug];
   return (
-    <article className="group relative overflow-hidden rounded-[22px] border border-[#2a4650] bg-[#132638] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#58d8cd]/60 hover:bg-[#173143]" data-testid={`card-service-${index}`}>
-      <div className="mb-10 flex items-start justify-between">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1d4550] text-[#6be1d5] transition-transform group-hover:rotate-[-6deg]"><Icon size={22} /></span>
-        <span className="rounded-full border border-[#35535a] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-[#8faeb0]">{service.tag}</span>
+    <article className="group relative flex flex-col items-center overflow-hidden rounded-[22px] border border-[#2a4650] bg-[#132638] text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#58d8cd]/60 hover:bg-[#173143]" data-testid={`card-service-${index}`}>
+      {photo && <figure className="-mb-2 w-full overflow-hidden"><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="h-[150px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" /></figure>}
+      <div className="flex w-full flex-col items-center gap-3 px-6 pt-5">
+        <span className="rounded-full border border-[#35535a] px-2.5 py-1 text-[13px] font-bold uppercase tracking-[.12em] text-[#8faeb0]">{service.tag}</span>
       </div>
-      <h3 className="font-display text-[22px] font-bold tracking-[-.03em] text-[#eff8f4]">{service.title}</h3>
-      <p className="mt-3 max-w-[270px] text-[14px] leading-6 text-[#9eb7ba]">{service.copy}</p>
-      <Link href={`/${service.slug}`} className="mt-8 flex w-fit items-center gap-2 py-2 text-[12px] font-bold text-[#66dcd1]" data-testid={`link-service-details-${index}`}>Ver detalhes <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></Link>
+      <h3 className="px-6 font-display text-[22px] font-bold tracking-[-.03em] text-[#eff8f4]">{service.title}</h3>
+      <p className="mx-auto mt-3 max-w-[270px] px-6 text-[16px] leading-6 text-[#9eb7ba]">{service.copy}</p>
+      <Link href={`/${service.slug}`} className="mx-auto mb-4 mt-8 flex w-fit items-center gap-2 py-2 text-[16px] font-bold text-[#66dcd1]" data-testid={`link-service-details-${index}`}>Ver detalhes <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></Link>
       <span className="absolute -bottom-12 -right-8 h-32 w-32 rounded-full border border-[#65d8cf]/10" />
     </article>
   );
@@ -326,18 +347,22 @@ const serviceDetails: ServiceDetail[] = [
 
 function ServicePage({ detail }: { detail: ServiceDetail }) {
   useEffect(() => { updateMeta(`/${detail.slug}`); }, [detail.slug]);
+  const waMsg = `Olá! Quero orçamento de ${detail.slug.replace(/-/g, ' ')}. Marca e modelo do aparelho: `;
   return (
     <div className="site-shell noise min-h-[100dvh]">
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: detail.title, description: detail.hero, serviceType: detail.title, url: `https://arrumafone.vercel.app/${detail.slug}`, areaServed: { '@type': 'City', name: 'São Paulo' }, provider: { '@type': 'LocalBusiness', name: 'ArrumaFone', telephone: '+55 11 97610-7921', address: { '@type': 'PostalAddress', streetAddress: 'Rua Júlio Rebollo Perez, 322', addressLocality: 'São Paulo', addressRegion: 'SP', postalCode: '05538-010', addressCountry: 'BR' } } }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [BREADCRUMB_HOME, { '@type': 'ListItem', position: 2, name: detail.title, item: `https://arrumafone.vercel.app/${detail.slug}` }] }} />
+      <JsonLd data={jsonLdFaq(detail.faq)} />
       <SiteHeader />
       <main className="grid-lines">
         <section className="container-narrow pb-14 pt-14 sm:pb-16 sm:pt-20">
           <p className="eyebrow mb-5">Serviço</p>
           <h1 className="font-display max-w-[720px] text-[36px] font-bold leading-[1.03] tracking-[-.05em] text-[#eff8f4] sm:text-[52px]">{detail.title}</h1>
-          <p className="mt-6 max-w-[580px] text-[15px] leading-7 text-[#9fb8ba]">{detail.hero}</p>
+          <p className="mt-6 max-w-[580px] text-[16px] leading-7 text-[#9fb8ba]">{detail.hero}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta shine-button flex items-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-bold" data-testid="link-service-whatsapp"><MessageCircle size={16} /> Orçamento pelo WhatsApp</a>
-            <Link href="/avaliacao" className="shine-button flex items-center gap-2 rounded-full bg-[#62ddd1] px-5 py-3.5 text-[13px] font-bold text-[#0e1a2b]" data-testid="link-service-assessment">Fazer avaliação rápida <ArrowRight size={15} /></Link>
-            <a href={`tel:+5511976107921`} className="flex items-center gap-2 rounded-full border border-[#2d4a53] px-5 py-3.5 text-[13px] font-bold text-[#bfd4d2] hover:border-[#548f91]" data-testid="link-service-phone"><Phone size={15} /> {PHONE_LABEL}</a>
+            <a href={waLink(waMsg)} target="_blank" rel="noopener noreferrer" className="whatsapp-cta shine-button flex items-center gap-2 rounded-full px-5 py-3.5 text-[16px] font-bold" data-testid="link-service-whatsapp"><MessageCircle size={16} /> Orçamento pelo WhatsApp</a>
+            <Link href="/avaliacao" className="shine-button flex items-center gap-2 rounded-full bg-[#62ddd1] px-5 py-3.5 text-[16px] font-bold text-[#0e1a2b]" data-testid="link-service-assessment">Fazer avaliação rápida <ArrowRight size={15} /></Link>
+            <a href={`tel:+5511976107921`} className="flex items-center gap-2 rounded-full border border-[#2d4a53] px-5 py-3.5 text-[16px] font-bold text-[#bfd4d2] hover:border-[#548f91]" data-testid="link-service-phone"><Phone size={15} /> {PHONE_LABEL}</a>
           </div>
         </section>
 
@@ -355,7 +380,7 @@ function ServicePage({ detail }: { detail: ServiceDetail }) {
             <h2 className="font-display max-w-[520px] text-[28px] font-bold leading-[1.08] tracking-[-.04em] text-[#eff8f4] sm:text-[36px]">Quando este serviço resolve o seu problema</h2>
             <ul className="mt-9 grid gap-3 sm:grid-cols-2">
               {detail.signs.map(sign => (
-                <li key={sign} className="flex items-start gap-3 rounded-[16px] border border-[#2a4650] bg-[#101e2e] px-4 py-4 text-[13px] leading-6 text-[#c2d6d4]">
+                <li key={sign} className="flex items-start gap-3 rounded-[16px] border border-[#2a4650] bg-[#101e2e] px-4 py-4 text-[16px] leading-6 text-[#c2d6d4]">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1d4550] text-[#6be1d5]"><Check size={12} /></span>
                   {sign}
                 </li>
@@ -371,9 +396,9 @@ function ServicePage({ detail }: { detail: ServiceDetail }) {
             <div className="mt-9 grid gap-4 md:grid-cols-3">
               {detail.steps.map((step, index) => (
                 <article key={step.title} className="rounded-[20px] border border-[#2a4650] bg-[#132638] p-6" data-testid={`card-service-step-${index}`}>
-                  <span className="font-display text-[13px] font-bold text-[#62ddd1]">0{index + 1}</span>
+                  <span className="font-display text-[16px] font-bold text-[#62ddd1]">0{index + 1}</span>
                   <h3 className="mt-3 font-display text-[18px] font-bold tracking-[-.02em] text-[#eff8f4]">{step.title}</h3>
-                  <p className="mt-2 text-[13px] leading-6 text-[#9eb7ba]">{step.copy}</p>
+                  <p className="mt-2 text-[16px] leading-6 text-[#9eb7ba]">{step.copy}</p>
                 </article>
               ))}
             </div>
@@ -385,8 +410,8 @@ function ServicePage({ detail }: { detail: ServiceDetail }) {
             <div><p className="eyebrow mb-5">Preço</p><h2 className="font-display text-[28px] font-bold leading-[1.08] tracking-[-.04em] text-[#eff8f4] sm:text-[36px]">Quanto custa</h2></div>
             <div>
               {detail.priceFrom && <p className="font-display text-[28px] font-bold tracking-[-.03em] text-[#62ddd1]" data-testid="service-price-from">{detail.priceFrom}</p>}
-              <p className={`${detail.priceFrom ? 'mt-4' : ''} text-[15px] leading-7 text-[#9fb8ba]`}>{detail.price}</p>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-bold" data-testid="link-service-price-whatsapp"><MessageCircle size={16} /> Pedir orçamento grátis</a>
+              <p className={`${detail.priceFrom ? 'mt-4' : ''} text-[16px] leading-7 text-[#9fb8ba]`}>{detail.price}</p>
+              <a href={waLink(waMsg)} target="_blank" rel="noopener noreferrer" className="whatsapp-cta mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[16px] font-bold" data-testid="link-service-price-whatsapp"><MessageCircle size={16} /> Pedir orçamento grátis</a>
             </div>
           </div>
         </section>
@@ -396,13 +421,13 @@ function ServicePage({ detail }: { detail: ServiceDetail }) {
             <div>
               <p className="eyebrow mb-5">Dúvidas</p>
               <h2 className="font-display text-[28px] font-bold leading-[1.08] tracking-[-.04em] text-[#eff8f4] sm:text-[36px]">Perguntas frequentes</h2>
-              <p className="mt-4 max-w-[280px] text-[13px] leading-6 text-[#8ea7aa]">Não achou a sua? Chame no WhatsApp — a gente responde de verdade.</p>
+              <p className="mt-4 max-w-[280px] text-[16px] leading-6 text-[#8ea7aa]">Não achou a sua? Chame no WhatsApp — a gente responde de verdade.</p>
             </div>
             <div className="space-y-3">
               {detail.faq.map(item => (
                 <details key={item.q} className="group rounded-[16px] border border-[#2a4650] bg-[#132638] px-5 py-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[14px] font-bold text-[#e4f1ed] [&::-webkit-details-marker]:hidden">{item.q}<ChevronDown size={16} className="shrink-0 text-[#62ddd1] transition-transform group-open:rotate-180" /></summary>
-                  <p className="mt-3 text-[13px] leading-6 text-[#9eb7ba]">{item.a}</p>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-bold text-[#e4f1ed] [&::-webkit-details-marker]:hidden">{item.q}<ChevronDown size={16} className="shrink-0 text-[#62ddd1] transition-transform group-open:rotate-180" /></summary>
+                  <p className="mt-3 text-[16px] leading-6 text-[#9eb7ba]">{item.a}</p>
                 </details>
               ))}
             </div>
@@ -412,12 +437,12 @@ function ServicePage({ detail }: { detail: ServiceDetail }) {
         <section className="relative overflow-hidden bg-[#62cfc4] py-14 text-[#102432]">
           <div className="container-narrow relative z-10 flex flex-col items-start justify-between gap-7 md:flex-row md:items-center">
             <div>
-              <p className="font-display text-[11px] font-bold uppercase tracking-[.2em] text-[#246c6d]">Pronto para resolver</p>
+              <p className="font-display text-[13px] font-bold uppercase tracking-[.2em] text-[#14484a]">Pronto para resolver</p>
               <h2 className="mt-3 max-w-[560px] font-display text-[30px] font-bold leading-[1.04] tracking-[-.05em] sm:text-[42px]">{detail.title.replace(' em São Paulo', '')}, sem sair de casa.</h2>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/avaliacao" className="shine-button flex items-center gap-2 rounded-full bg-[#102432] px-6 py-4 text-[13px] font-bold text-[#e4f5ef]" data-testid="link-service-bottom-assessment">Fazer avaliação gratuita <ArrowRight size={16} /></Link>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-[#102432]/30 px-6 py-4 text-[13px] font-bold text-[#102432]" data-testid="link-service-bottom-whatsapp"><MessageCircle size={16} /> WhatsApp</a>
+              <Link href="/avaliacao" className="shine-button flex items-center gap-2 rounded-full bg-[#102432] px-6 py-4 text-[16px] font-bold text-[#e4f5ef]" data-testid="link-service-bottom-assessment">Fazer avaliação gratuita <ArrowRight size={16} /></Link>
+              <a href={waLink(waMsg)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-[#102432]/30 px-6 py-4 text-[16px] font-bold text-[#102432]" data-testid="link-service-bottom-whatsapp"><MessageCircle size={16} /> WhatsApp</a>
             </div>
           </div>
         </section>
@@ -544,20 +569,23 @@ const neighborhoods: Neighborhood[] = [
 
 function NeighborhoodPage({ neighborhood }: { neighborhood: Neighborhood }) {
   useEffect(() => { updateMeta(`/${neighborhood.slug}`); }, [neighborhood.slug]);
+  const waMsg = `Olá! Moro em ${neighborhood.name} e quero orçamento. Marca e modelo do aparelho: `;
   return (
     <div className="site-shell noise min-h-[100dvh]">
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [BREADCRUMB_HOME, { '@type': 'ListItem', position: 2, name: `Conserto de celular no ${neighborhood.name}`, item: `https://arrumafone.vercel.app/${neighborhood.slug}` }] }} />
+      <JsonLd data={jsonLdFaq(neighborhood.faq)} />
       <SiteHeader />
       <main className="grid-lines">
         <section className="container-narrow pb-10 pt-14 sm:pt-20">
           <p className="eyebrow mb-5">Onde atendemos</p>
           <h1 className="font-display max-w-[720px] text-[36px] font-bold leading-[1.03] tracking-[-.05em] text-[#eff8f4] sm:text-[52px]">{neighborhood.h1}</h1>
           {neighborhood.intro.map(paragraph => (
-            <p key={paragraph.slice(0, 30)} className="mt-5 max-w-[620px] text-[15px] leading-7 text-[#9fb8ba]">{paragraph}</p>
+            <p key={paragraph.slice(0, 30)} className="mt-5 max-w-[620px] text-[16px] leading-7 text-[#9fb8ba]">{paragraph}</p>
           ))}
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta shine-button flex items-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-bold" data-testid="link-neighborhood-whatsapp"><MessageCircle size={16} /> Orçamento pelo WhatsApp</a>
-            <Link href="/avaliacao" className="shine-button flex items-center gap-2 rounded-full bg-[#62ddd1] px-5 py-3.5 text-[13px] font-bold text-[#0e1a2b]" data-testid="link-neighborhood-assessment">Fazer avaliação rápida <ArrowRight size={15} /></Link>
-            <a href={`tel:+5511976107921`} className="flex items-center gap-2 rounded-full border border-[#2d4a53] px-5 py-3.5 text-[13px] font-bold text-[#bfd4d2] hover:border-[#548f91]" data-testid="link-neighborhood-phone"><Phone size={15} /> {PHONE_LABEL}</a>
+            <a href={waLink(waMsg)} target="_blank" rel="noopener noreferrer" className="whatsapp-cta shine-button flex items-center gap-2 rounded-full px-5 py-3.5 text-[16px] font-bold" data-testid="link-neighborhood-whatsapp"><MessageCircle size={16} /> Orçamento pelo WhatsApp</a>
+            <Link href="/avaliacao" className="shine-button flex items-center gap-2 rounded-full bg-[#62ddd1] px-5 py-3.5 text-[16px] font-bold text-[#0e1a2b]" data-testid="link-neighborhood-assessment">Fazer avaliação rápida <ArrowRight size={15} /></Link>
+            <a href={`tel:+5511976107921`} className="flex items-center gap-2 rounded-full border border-[#2d4a53] px-5 py-3.5 text-[16px] font-bold text-[#bfd4d2] hover:border-[#548f91]" data-testid="link-neighborhood-phone"><Phone size={15} /> {PHONE_LABEL}</a>
           </div>
         </section>
 
@@ -577,7 +605,7 @@ function NeighborhoodPage({ neighborhood }: { neighborhood: Neighborhood }) {
               {neighborhood.spots.map((spot, index) => (
                 <article key={spot.title} className="rounded-[20px] border border-[#2a4650] bg-[#101e2e] p-6" data-testid={`card-neighborhood-spot-${index}`}>
                   <h3 className="font-display text-[17px] font-bold tracking-[-.02em] text-[#eff8f4]"><MapPin size={15} className="mr-2 inline text-[#62ddd1]" />{spot.title}</h3>
-                  <p className="mt-2 text-[13px] leading-6 text-[#9eb7ba]">{spot.copy}</p>
+                  <p className="mt-2 text-[16px] leading-6 text-[#9eb7ba]">{spot.copy}</p>
                 </article>
               ))}
             </div>
@@ -593,7 +621,7 @@ function NeighborhoodPage({ neighborhood }: { neighborhood: Neighborhood }) {
             <div className="space-y-3">
               {services.map(service => (
                 <Link key={service.slug} href={`/${service.slug}`} className="flex items-center justify-between gap-4 rounded-[16px] border border-[#2a4650] bg-[#132638] px-5 py-4 transition-colors hover:border-[#58d8cd]/60" data-testid={`link-neighborhood-service-${service.slug}`}>
-                  <span><span className="block text-[14px] font-bold text-[#e4f1ed]">{service.title}</span><span className="mt-1 block text-[12px] text-[#8ea7aa]">{service.copy}</span></span>
+                  <span><span className="block text-[16px] font-bold text-[#e4f1ed]">{service.title}</span><span className="mt-1 block text-[16px] text-[#8ea7aa]">{service.copy}</span></span>
                   <ArrowRight size={16} className="shrink-0 text-[#62ddd1]" />
                 </Link>
               ))}
@@ -606,13 +634,13 @@ function NeighborhoodPage({ neighborhood }: { neighborhood: Neighborhood }) {
             <div>
               <p className="eyebrow mb-5">Dúvidas</p>
               <h2 className="font-display text-[28px] font-bold leading-[1.08] tracking-[-.04em] text-[#eff8f4] sm:text-[36px]">Perguntas frequentes</h2>
-              <p className="mt-4 max-w-[280px] text-[13px] leading-6 text-[#8ea7aa]">Não achou a sua? Chame no WhatsApp — a gente responde de verdade.</p>
+              <p className="mt-4 max-w-[280px] text-[16px] leading-6 text-[#8ea7aa]">Não achou a sua? Chame no WhatsApp — a gente responde de verdade.</p>
             </div>
             <div className="space-y-3">
               {neighborhood.faq.map(item => (
                 <details key={item.q} className="group rounded-[16px] border border-[#2a4650] bg-[#132638] px-5 py-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-1 text-[14px] font-bold text-[#e4f1ed] [&::-webkit-details-marker]:hidden">{item.q}<ChevronDown size={16} className="shrink-0 text-[#62ddd1] transition-transform group-open:rotate-180" /></summary>
-                  <p className="mt-3 text-[13px] leading-6 text-[#9eb7ba]">{item.a}</p>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-1 text-[16px] font-bold text-[#e4f1ed] [&::-webkit-details-marker]:hidden">{item.q}<ChevronDown size={16} className="shrink-0 text-[#62ddd1] transition-transform group-open:rotate-180" /></summary>
+                  <p className="mt-3 text-[16px] leading-6 text-[#9eb7ba]">{item.a}</p>
                 </details>
               ))}
             </div>
@@ -622,12 +650,12 @@ function NeighborhoodPage({ neighborhood }: { neighborhood: Neighborhood }) {
         <section className="relative overflow-hidden bg-[#62cfc4] py-14 text-[#102432]">
           <div className="container-narrow relative z-10 flex flex-col items-start justify-between gap-7 md:flex-row md:items-center">
             <div>
-              <p className="font-display text-[11px] font-bold uppercase tracking-[.2em] text-[#246c6d]">No {neighborhood.name} e região</p>
+              <p className="font-display text-[13px] font-bold uppercase tracking-[.2em] text-[#14484a]">No {neighborhood.name} e região</p>
               <h2 className="mt-3 max-w-[560px] font-display text-[30px] font-bold leading-[1.04] tracking-[-.05em] sm:text-[42px]">Celular resolvido sem sair de casa.</h2>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/avaliacao" className="shine-button flex items-center gap-2 rounded-full bg-[#102432] px-6 py-4 text-[13px] font-bold text-[#e4f5ef]" data-testid="link-neighborhood-bottom-assessment">Fazer avaliação gratuita <ArrowRight size={16} /></Link>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-[#102432]/30 px-6 py-4 text-[13px] font-bold text-[#102432]" data-testid="link-neighborhood-bottom-whatsapp"><MessageCircle size={16} /> WhatsApp</a>
+              <Link href="/avaliacao" className="shine-button flex items-center gap-2 rounded-full bg-[#102432] px-6 py-4 text-[16px] font-bold text-[#e4f5ef]" data-testid="link-neighborhood-bottom-assessment">Fazer avaliação gratuita <ArrowRight size={16} /></Link>
+              <a href={waLink(waMsg)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-[#102432]/30 px-6 py-4 text-[16px] font-bold text-[#102432]" data-testid="link-neighborhood-bottom-whatsapp"><MessageCircle size={16} /> WhatsApp</a>
             </div>
           </div>
         </section>
@@ -653,18 +681,17 @@ function Home() {
       <SiteHeader />
       <main>
         <section className="relative grid-lines">
-          <div className="container-narrow grid min-h-[650px] items-center gap-8 pb-16 pt-14 md:grid-cols-[1.05fr_.95fr] md:pb-20 md:pt-20">
+          <div className="container-narrow grid min-h-[650px] items-center gap-8 pb-16 pt-14 md:grid-cols-[1.05fr_.95fr] md:pb-16 md:pt-12">
             <div className="reveal relative z-10">
-              <div className="eyebrow mb-6 flex items-center gap-3"><span className="h-px w-8 bg-[#5edbd1]" /> Assistência que vai até você</div>
-              <h1 className="font-display max-w-[650px] text-[45px] font-bold leading-[.98] tracking-[-.065em] text-[#f0f8f5] sm:text-[62px] lg:text-[76px]">Conserto de celular <br /><span className="text-[#62ddd1]">em São Paulo.</span></h1>
-              <p className="mt-7 max-w-[475px] text-[17px] leading-7 text-[#a9bec1]">Troca de tela, bateria e conector USB com atendimento em domicílio. Um técnico de confiança resolve com cuidado, no endereço combinado.</p>
-              <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                <Link href="/avaliacao" className="shine-button flex items-center gap-3 rounded-full bg-[#62ddd1] px-6 py-4 text-[13px] font-bold text-[#0e1a2b]" data-testid="link-start-assessment">Avaliar meu aparelho <ArrowRight size={17} /></Link>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta shine-button flex items-center gap-2 rounded-full px-5 py-3 text-[13px] font-bold" data-testid="link-hero-whatsapp"><MessageCircle size={16} /> Falar pelo WhatsApp</a>
-              </div>
-              <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 text-[11px] font-semibold text-[#789599]">
-                <span className="flex items-center gap-2"><Check size={14} className="text-[#62ddd1]" /> Orçamento antes do reparo</span>
-                <span className="flex items-center gap-2"><Check size={14} className="text-[#62ddd1]" /> Atendimento com hora marcada</span>
+              <div className="eyebrow mb-6 flex items-center gap-3"><span className="h-px w-8 bg-[#5edbd1]" /> Assistência em domicílio</div>
+              <h1 className="font-display max-w-[650px] text-[45px] font-bold leading-[.98] tracking-[-.065em] text-[#f0f8f5] sm:text-[62px] lg:text-[76px]">Conserto de celular em São Paulo. <br /><span className="text-[#62ddd1]">Nota 5,0 no Google.</span></h1>
+              <p className="mt-7 max-w-[475px] text-[17px] leading-7 text-[#a9bec1]">Tela, bateria e conector USB consertados onde você estiver.</p>
+              <figure className="mt-5 overflow-hidden rounded-[20px] border border-[#2a4650]" data-testid="hero-photo">
+                <img src="/fotos/aparelho-aberto-580.jpg" alt="Celular aberto sobre a bancada durante o reparo" width={580} height={326} className="h-[130px] w-full object-cover sm:h-[138px]" />
+              </figure>
+              <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                <Link href="/avaliacao" className="shine-button cta-relevo flex items-center gap-3 rounded-full bg-[#62ddd1] px-6 py-4 text-[16px] font-bold text-[#0e1a2b]" data-testid="link-start-assessment" data-cta>Avaliar meu aparelho <ArrowRight size={17} /></Link>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta shine-button flex items-center gap-2 rounded-full px-5 py-3 text-[16px] font-bold" data-testid="link-hero-whatsapp" data-cta><MessageCircle size={16} /> Falar pelo WhatsApp</a>
               </div>
             </div>
             <div className="reveal reveal-delay-2 relative z-10 md:pl-4"><PhoneIllustration /></div>
@@ -676,30 +703,30 @@ function Home() {
           <div className="container-narrow">
             <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div><p className="eyebrow mb-4">O que a gente resolve</p><h2 className="font-display max-w-[560px] text-[35px] font-bold leading-[1.05] tracking-[-.05em] text-[#eef8f4] sm:text-[46px]">Problema no celular não precisa parar seu dia.</h2></div>
-              <p className="max-w-[260px] text-[13px] leading-5 text-[#8ea7aa]">Diagnóstico claro, peça adequada e um cuidado que você percebe no primeiro contato.</p>
+              <p className="max-w-[260px] text-[16px] leading-5 text-[#8ea7aa]">Diagnóstico claro, peça adequada e um cuidado que você percebe no primeiro contato.</p>
             </div>
-            <div className="grid gap-4 md:grid-cols-3">{services.map((service, index) => <ServiceCard key={service.title} service={service} index={index} />)}</div>
+            <div className="grid gap-4 md:grid-cols-[1.2fr_1fr_1fr]">{services.map((service, index) => <ServiceCard key={service.title} service={service} index={index} />)}</div>
           </div>
         </section>
 
-        <section className="border-y border-[#263b47] bg-[#132638] py-7">
+        <section className="relative z-10 -mt-6 rounded-t-[28px] bg-[#132638] py-7 shadow-[0_-24px_60px_rgba(2,8,17,.35)]">
           <div className="container-narrow grid gap-6 sm:grid-cols-3">
-            <div className="flex items-center gap-4"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1c4652] text-[#62ddd1]"><House size={19} /></span><div><p className="text-[12px] font-bold text-[#e1f0ed]">Atendimento em domicílio</p><p className="mt-1 text-[11px] text-[#8eaaad]">São Paulo e região</p></div></div>
-            <div className="flex items-center gap-4"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1c4652] text-[#62ddd1]"><ShieldCheck size={19} /></span><div><p className="text-[12px] font-bold text-[#e1f0ed]">Transparência do começo ao fim</p><p className="mt-1 text-[11px] text-[#8eaaad]">Você aprova antes de reparar</p></div></div>
-            <div className="flex items-center gap-4"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#3f3c33] text-[#f5bc72]"><Clock3 size={19} /></span><div><p className="text-[12px] font-bold text-[#e1f0ed]">Agilidade de verdade</p><p className="mt-1 text-[11px] text-[#8eaaad]">Horários que cabem na sua rotina</p></div></div>
+            <div className="flex items-center gap-4"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1c4652] text-[#62ddd1]"><House size={19} /></span><div><p className="text-[16px] font-bold text-[#e1f0ed]">Atendimento em domicílio</p><p className="mt-1 text-[13px] text-[#8eaaad]">São Paulo e região</p></div></div>
+            <div className="flex items-center gap-4"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1c4652] text-[#62ddd1]"><ShieldCheck size={19} /></span><div><p className="text-[16px] font-bold text-[#e1f0ed]">Transparência do começo ao fim</p><p className="mt-1 text-[13px] text-[#8eaaad]">Você aprova antes de reparar</p></div></div>
+            <div className="flex items-center gap-4"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#3f3c33] text-[#f5bc72]"><Clock3 size={19} /></span><div><p className="text-[16px] font-bold text-[#e1f0ed]">Agilidade de verdade</p><p className="mt-1 text-[13px] text-[#8eaaad]">Horários que cabem na sua rotina</p></div></div>
           </div>
         </section>
 
         <section className="bg-[#101e2e] py-24" id="como-funciona">
           <div className="container-narrow">
             <div className="grid gap-14 md:grid-cols-[.8fr_1.2fr]">
-              <div><p className="eyebrow mb-5">Como funciona</p><h2 className="font-display text-[38px] font-bold leading-[1.03] tracking-[-.05em] text-[#eff8f4] sm:text-[51px]">Você chama. <br /><span className="text-[#62ddd1]">A gente cuida.</span></h2><p className="mt-6 max-w-[340px] text-[15px] leading-7 text-[#91aaad]">Um processo simples para você não perder tempo, nem ficar com dúvidas.</p><Link href="/avaliacao" className="mt-8 inline-flex items-center gap-2 py-2 text-[13px] font-bold text-[#62ddd1]" data-testid="link-how-assessment">Começar avaliação <ArrowRight size={15} /></Link></div>
+              <div><p className="eyebrow mb-5">Como funciona</p><h2 className="font-display text-[38px] font-bold leading-[1.03] tracking-[-.05em] text-[#eff8f4] sm:text-[51px]">Você chama. <br /><span className="text-[#62ddd1]">A gente cuida.</span></h2><p className="mt-6 max-w-[340px] text-[16px] leading-7 text-[#91aaad]">Um processo simples para você não perder tempo, nem ficar com dúvidas.</p><Link href="/avaliacao" className="mt-8 inline-flex items-center gap-2 py-2 text-[16px] font-bold text-[#62ddd1]" data-testid="link-how-assessment">Começar avaliação <ArrowRight size={15} /></Link></div>
               <div className="relative">
-                <div className="absolute bottom-10 left-[21px] top-10 w-px bg-gradient-to-b from-[#5edbd1] via-[#5edbd1]/30 to-transparent" />
+                <div className="absolute bottom-10 left-[21px] top-[-28px] w-px bg-gradient-to-b from-[#5edbd1] via-[#5edbd1]/30 to-transparent" />
                 {[['01', 'Conte o que aconteceu', 'Preencha uma avaliação rápida com o modelo e o problema do aparelho.'], ['02', 'A gente combina o melhor horário', 'Conversamos pelo WhatsApp, confirmamos a região e explicamos as opções.'], ['03', 'Seu celular volta a funcionar', 'O técnico vai até você com as ferramentas e o cuidado necessários.']].map(([number, title, copy]) => (
                   <div key={number} className="relative mb-9 flex gap-7 last:mb-0" data-testid={`step-${number}`}>
-                    <span className="relative z-10 flex h-[43px] w-[43px] shrink-0 items-center justify-center rounded-full border border-[#5edbd1]/50 bg-[#122638] font-display text-[12px] font-bold text-[#62ddd1]">{number}</span>
-                    <div className="pt-1"><h3 className="font-display text-[20px] font-bold tracking-[-.03em] text-[#edf8f4]">{title}</h3><p className="mt-2 max-w-[360px] text-[14px] leading-6 text-[#8ea7aa]">{copy}</p></div>
+                    <span className="relative z-10 flex h-[43px] w-[43px] shrink-0 items-center justify-center rounded-full border border-[#5edbd1]/50 bg-[#122638] font-display text-[16px] font-bold text-[#62ddd1]">{number}</span>
+                    <div className="pt-1"><h3 className="font-display text-[20px] font-bold tracking-[-.03em] text-[#edf8f4]">{title}</h3><p className="mt-2 max-w-[360px] text-[16px] leading-6 text-[#8ea7aa]">{copy}</p></div>
                   </div>
                 ))}
               </div>
@@ -707,7 +734,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="bg-[#d4e7df] py-16 text-[#132536]" aria-label="Área de atendimento">
+        <section className="seam-diagonal bg-[#d4e7df] py-16 text-[#132536]" aria-label="Área de atendimento">
           <div className="w-full grid gap-10 md:grid-cols-[1fr_1fr] px-6 sm:px-12 lg:px-24 items-center">
             <div className="overflow-hidden rounded-[24px] border border-[#a9cbc3] bg-[#bddbd2] w-full max-w-[600px]" data-testid="map-area">
               <iframe
@@ -718,8 +745,8 @@ function Home() {
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />
-              <a href={MAP_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="block bg-[#e3f0e9] px-4 py-3 text-center text-[12px] font-bold text-[#255355] hover:bg-white" data-testid="link-google-maps">
-                <MapPin size={15} className="mr-2 inline text-[#178e86]" />Abrir endereço no Google Maps
+              <a href={MAP_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="block bg-[#e3f0e9] px-4 py-3 text-center text-[16px] font-bold text-[#255355] hover:bg-white" data-testid="link-google-maps">
+                <MapPin size={15} className="mr-2 inline text-[#0d5f58]" />Abrir endereço no Google Maps
               </a>
             </div>
             <div className="space-y-6">
@@ -734,125 +761,86 @@ function Home() {
                 <div className="shrink-0 flex h-10 w-10 items-center justify-center rounded-full bg-[#a9cbc3] text-[#132536]"><Phone size={18} /></div>
                 <div>
                   <p className="font-bold text-[#132536]">Telefone</p>
-                  <a href={`tel:+5511976107921`} className="text-[#178e86] font-semibold hover:underline">{PHONE_LABEL}</a>
+                  <a href={`tel:+5511976107921`} className="inline-flex min-h-[44px] items-center text-[#0d5f58] font-semibold hover:underline">{PHONE_LABEL}</a>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <div className="shrink-0 flex h-10 w-10 items-center justify-center rounded-full bg-[#a9cbc3] text-[#132536]"><MessageCircle size={18} /></div>
                 <div>
                   <p className="font-bold text-[#132536]">WhatsApp</p>
-                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-[#178e86] font-semibold hover:underline">Falar pelo WhatsApp</a>
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-[#0d5f58] font-semibold hover:underline">Falar pelo WhatsApp</a>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="border-t border-[#22394a] bg-[#0e1a2b] py-20" id="trabalhos" aria-label="Trabalhos reais">
+        <section className="seam-diagonal-inv bg-[#0e1a2b] py-20" id="trabalhos" aria-label="Trabalhos reais">
           <div className="container-narrow">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div><p className="eyebrow mb-4">Nossa bancada</p><h2 className="font-display text-[32px] font-bold leading-[1.05] tracking-[-.05em] text-[#eff8f4] sm:text-[42px]">Trabalhos de verdade, <br /><span className="text-[#62ddd1]">sem foto de banco de imagens.</span></h2></div>
-              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2 text-[12px] font-bold text-[#66dcd1] hover:underline" data-testid="link-more-photos">Ver mais fotos no perfil do Google <ArrowRight size={14} /></a>
+              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2 text-[16px] font-bold text-[#66dcd1] hover:underline" data-testid="link-more-photos">Ver mais fotos no perfil do Google <ArrowRight size={14} /></a>
             </div>
             <div className="mt-10 grid grid-cols-2 gap-4">
               {jobPhotos.map(photo => (
                 <figure key={photo.src} className="overflow-hidden rounded-[18px] border border-[#263f4b] bg-[#142536]" data-testid={`photo-${photo.src.split('/').pop()?.replace('.jpg', '')}`}>
                   <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="h-[190px] w-full object-cover sm:h-[240px]" />
-                  <figcaption className="px-4 py-3 text-[11px] leading-5 text-[#8ea7aa]">{photo.caption}</figcaption>
+                  <figcaption className="px-4 py-3 text-[13px] leading-5 text-[#8ea7aa]">{photo.caption}</figcaption>
                 </figure>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="bg-[#0e1a2b] py-24" id="depoimentos">
+        <section className="relative z-10 -mt-6 rounded-t-[28px] bg-[#101e2e] py-24 shadow-[0_-24px_60px_rgba(2,8,17,.35)]" id="depoimentos">
           <div className="container-narrow">
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="eyebrow mb-4">Quem já chamou</p><h2 className="font-display text-[37px] font-bold tracking-[-.05em] text-[#eff8f4] sm:text-[49px]">Cuidado que dá <br /><span className="text-[#62ddd1]">para recomendar.</span></h2></div><a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[#f5bc72] hover:underline" data-testid="link-google-rating"><Star size={17} fill="currentColor" /><span className="font-display text-[19px] font-bold">5,0</span><span className="text-[12px] text-[#91aaad]">no Google · 1 avaliação · Ver perfil</span></a></div>
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="eyebrow mb-4">Clientes</p><h2 className="font-display text-[37px] font-bold tracking-[-.05em] text-[#eff8f4] sm:text-[49px]">Cuidado que dá <br /><span className="text-[#62ddd1]">para recomendar.</span></h2></div><a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[#f5bc72] hover:underline" data-testid="link-google-rating"><Star size={17} fill="currentColor" /><span className="font-display text-[19px] font-bold">5,0</span><span className="text-[16px] text-[#91aaad]">no Google · 1 avaliação</span></a></div>
             <article className="mt-12 rounded-[22px] border border-[#58d8cd]/35 bg-[#12303c] p-7" data-testid="review-google">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#28515a] font-display text-[13px] font-bold text-[#73dfd4]">TO</span>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#28515a] font-display text-[16px] font-bold text-[#73dfd4]">TO</span>
                   <div>
-                    <p className="text-[13px] font-bold text-[#e4f1ed]">Tamir Oliveira</p>
-                    <p className="text-[11px] text-[#7e9b9e]">Avaliação no Google · há 1 semana</p>
+                    <p className="text-[16px] font-bold text-[#e4f1ed]">Tamir Oliveira</p>
+                    <p className="text-[13px] text-[#7e9b9e]">No Google</p>
                   </div>
                 </div>
                 <div className="flex gap-1 text-[#f5bc72]">{[1, 2, 3, 4, 5].map(star => <Star key={star} size={14} fill="currentColor" />)}</div>
               </div>
-              <p className="mt-5 text-[15px] leading-7 text-[#d1e1de]">“Meu fone caiu na água, estava em viagem e tinha poucas horas para resolver o problema. O Daniel me atendeu prontamente, cedinho na manhã de uma segunda-feira. Ele é um excelente profissional!! Gratidão, Daniel. Tudo de bom a você.”</p>
-              <p className="mt-4 rounded-xl border border-[#28434b] bg-[#0e2231] px-4 py-3 text-[12px] leading-5 text-[#9fb8ba]"><span className="font-bold text-[#73dfd4]">Resposta da ArrumaFone:</span> “Eu que agradeço Tamir. Ótima viagem pra você!”</p>
-              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 py-2 text-[12px] font-bold text-[#66dcd1] hover:underline" data-testid="link-review-google">Ver no Google <ArrowRight size={13} /></a>
+              <p className="mt-5 max-w-[62ch] text-[16px] leading-7 text-[#d1e1de]">“Meu fone caiu na água […]. O Daniel me atendeu cedo, numa segunda-feira. Ele é um excelente profissional!!”</p>
+              <p className="mt-4 rounded-xl border border-[#28434b] bg-[#0e2231] px-4 py-3 text-[16px] leading-5 text-[#9fb8ba]"><span className="font-bold text-[#73dfd4]">Resposta da ArrumaFone:</span> “Eu que agradeço Tamir. Ótima viagem pra você!”</p>
+              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 py-2 text-[16px] font-bold text-[#66dcd1] hover:underline" data-testid="link-review-google">Ver no Google <ArrowRight size={13} /></a>
             </article>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {[['“Meu celular não carregava direito há semanas. Resolveram no mesmo dia e ainda me orientaram sobre os cuidados.”', 'Rafael M.', 'Mooca'], ['“O atendimento em casa fez toda diferença. Orçamento claro e o técnico foi muito cuidadoso com o aparelho.”', 'Camila R.', 'Pinheiros']].map(([quote, name, place], index) => <article key={name} className="rounded-[20px] border border-[#263f4b] bg-[#142536] p-6" data-testid={`review-${index}`}><div className="mb-7 flex gap-1 text-[#f5bc72]">{[1, 2, 3, 4, 5].map(star => <Star key={star} size={13} fill="currentColor" />)}</div><p className="min-h-[105px] text-[14px] leading-6 text-[#d1e1de]">{quote}</p><div className="mt-7 flex items-center gap-3 border-t border-[#28434b] pt-5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#28515a] font-display text-[11px] font-bold text-[#73dfd4]">{name.split(' ').map(part => part[0]).join('')}</span><div><p className="text-[12px] font-bold text-[#e4f1ed]">{name}</p><p className="text-[11px] text-[#7e9b9e]">{place}, São Paulo</p></div></div></article>)}
+              {[['“Carregava mal há semanas. Resolveram no mesmo dia.”', 'Rafael M.', 'Mooca'], ['“O atendimento em casa fez toda diferença. Orçamento claro.”', 'Camila R.', 'Pinheiros']].map(([quote, name, place], index) => <article key={name} className="flex flex-col items-center rounded-[20px] border border-[#263f4b] bg-[#142536] p-6 text-center" data-testid={`review-${index}`}><div className="mb-7 flex gap-1 text-[#f5bc72]">{[1, 2, 3, 4, 5].map(star => <Star key={star} size={13} fill="currentColor" />)}</div><p className="min-h-[105px] text-[16px] leading-6 text-[#d1e1de]">{quote}</p><div className="mt-7 flex items-center gap-3 border-t border-[#28434b] pt-5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#28515a] font-display text-[13px] font-bold text-[#73dfd4]">{name.split(' ').map(part => part[0]).join('')}</span><div><p className="text-[16px] font-bold text-[#e4f1ed]">{name}</p><p className="text-[13px] text-[#7e9b9e]">{place}, São Paulo</p></div></div></article>)}
             </div>
             <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-[20px] border border-[#2a4650] bg-[#132638] p-6 sm:flex-row sm:items-center">
-              <div><p className="font-display text-[18px] font-bold text-[#eff8f4]">Já foi atendido pela ArrumaFone?</p><p className="mt-1 text-[13px] leading-6 text-[#91aaad]">Sua avaliação ajuda quem está decidindo quem chamar. Leva menos de um minuto.</p></div>
-              <Link href="/avalie-no-google" className="shine-button flex shrink-0 items-center gap-2 rounded-full bg-[#62ddd1] px-5 py-3 text-[12px] font-bold text-[#0e1a2b]" data-testid="link-review-cta">Avaliar no Google <Star size={14} fill="currentColor" /></Link>
+              <div><p className="font-display text-[18px] font-bold text-[#eff8f4]">Já foi atendido? Deixe sua avaliação.</p></div>
+              <Link href="/avalie-no-google" className="shine-button cta-relevo flex shrink-0 items-center gap-2 rounded-full bg-[#62ddd1] px-5 py-3 text-[16px] font-bold text-[#0e1a2b]" data-testid="link-review-cta" data-cta>Avaliar no Google <Star size={14} fill="currentColor" /></Link>
             </div>
           </div>
         </section>
 
-        <section className="border-t border-[#22394a] bg-[#0e1a2b] pb-24 pt-20" id="conserto-de-celular">
+        <section className="relative z-10 -mt-6 rounded-t-[28px] bg-[#0e1a2b] pb-24 pt-20 shadow-[0_-24px_60px_rgba(2,8,17,.35)]" id="conserto-de-celular">
           <div className="container-narrow">
-            <div className="grid gap-12 md:grid-cols-[1.15fr_.85fr] md:gap-16">
-              <div>
-                <p className="eyebrow mb-5">Conserto de celular em São Paulo</p>
-                <h2 className="font-display max-w-[600px] text-[34px] font-bold leading-[1.05] tracking-[-.05em] text-[#eef8f4] sm:text-[44px]">Conserto de celular em São Paulo, com o técnico na sua porta.</h2>
-                <div className="mt-7 space-y-5 text-[15px] leading-7 text-[#9fb6b8]">
-                  <p>Quando a tela racha, a bateria não segura a carga ou o conector USB para de encaixar, o conserto de celular em São Paulo costuma virar um dia inteiro: deslocamento, fila na assistência e prazo que ninguém confirma. O ArrumaFone encurta esse caminho. Você chama no WhatsApp, combina o horário e recebe o técnico no endereço que escolher — casa, trabalho ou o café da esquina.</p>
-                  <p>O conserto de celular em domicílio segue o mesmo padrão técnico de uma bancada: o aparelho é aberto com ferramenta adequada, a peça é conferida na sua frente e o teste é feito antes de fechar. A diferença é que você acompanha cada etapa, sem deixar o celular numa fila de terceiros por dias.</p>
-                  <h3 className="font-display pt-2 text-[20px] font-bold tracking-[-.03em] text-[#edf8f4]">Quais defeitos mais chegam para conserto</h3>
-                  <p>Os pedidos se repetem: <Link href="/troca-de-tela" className="font-semibold text-[#62ddd1] hover:underline">troca de tela</Link> depois de queda, <Link href="/troca-de-bateria" className="font-semibold text-[#62ddd1] hover:underline">troca de bateria</Link> quando o aparelho desliga em 30% ou incha, e reparo do conector de carga quando o cabo só carrega em certa posição. Também aparecem alto-falante com som abafado, câmera embaçada e aparelho que aquece sem motivo aparente. Em todos os casos, o diagnóstico vem antes do orçamento: se o problema não for o que você imaginou, a gente explica e não mexe no que está bom.</p>
-                  <h3 className="font-display pt-2 text-[20px] font-bold tracking-[-.03em] text-[#edf8f4]">O que está incluído no atendimento</h3>
-                  <p>Peça selecionada, mão de obra e teste de funcionamento ficam no mesmo orçamento, aprovado por você antes de qualquer reparo. O conserto de celular em São Paulo feito em casa evita o custo invisível do deslocamento e o risco de transporte. Modelos iPhone e Android dos principais fabricantes são atendidos; basta informar o modelo exato na <Link href="/avaliacao" className="font-semibold text-[#62ddd1] hover:underline">avaliação rápida</Link> para conferirmos a disponibilidade da peça.</p>
-                  <h3 className="font-display pt-2 text-[20px] font-bold tracking-[-.03em] text-[#edf8f4]">Como o preço do conserto é definido</h3>
-                  <p>Três fatores mandam no valor: o modelo do aparelho, o tipo de peça e a complexidade da abertura. Um conserto de tela de iPhone não custa o mesmo de um Android intermediário, e um conector de carga pode exigir solda. Por isso não trabalhamos com tabela fixa no site: o orçamento é feito caso a caso, com a peça já definida. Você recebe o valor, decide com calma e só então agendamos o <Link href="/#como-funciona" className="font-semibold text-[#62ddd1] hover:underline">atendimento em domicílio</Link>.</p>
-                  <p>Atendemos São Paulo com foco na região oeste — <Link href="/conserto-de-celular-butanta" className="font-semibold text-[#62ddd1] hover:underline">Butantã</Link> (onde fica nossa base), <Link href="/conserto-de-celular-morumbi" className="font-semibold text-[#62ddd1] hover:underline">Morumbi</Link>, <Link href="/conserto-de-celular-vila-sonia" className="font-semibold text-[#62ddd1] hover:underline">Vila Sônia</Link>, <Link href="/conserto-de-celular-raposo-tavares" className="font-semibold text-[#62ddd1] hover:underline">Raposo Tavares</Link> e <Link href="/conserto-de-celular-pinheiros" className="font-semibold text-[#62ddd1] hover:underline">Pinheiros</Link>. Confirme seu bairro pelo WhatsApp para checarmos a agenda do dia. Ficou com dúvida sobre o seu caso? As <Link href="/#duvidas" className="font-semibold text-[#62ddd1] hover:underline">perguntas frequentes</Link> respondem as mais comuns e, se precisar, o time continua no chat.</p>
-                </div>
-              </div>
-              <div className="space-y-4">
-                <div className="rounded-[20px] border border-[#263f4b] bg-[#142536] p-6">
-                  <h3 className="font-display text-[16px] font-bold tracking-[-.02em] text-[#e9f6f2]">Atendimento em São Paulo</h3>
-                  <p className="mt-3 text-[13px] leading-6 text-[#8ea7aa]">Técnico em domicílio com hora marcada, orçamento aprovado antes do reparo e garantia do serviço explicada no orçamento.</p>
-                  <address className="mt-5 space-y-2 border-t border-[#263f4b] pt-5 text-[13px] not-italic leading-6 text-[#9fb6b8]">
-                    <p className="flex items-start gap-2"><MapPin size={15} className="mt-1 shrink-0 text-[#62ddd1]" />{ADDRESS}</p>
-                    <p className="flex items-center gap-2"><Phone size={15} className="shrink-0 text-[#62ddd1]" /><a href="tel:+5511976107921" className="font-semibold hover:text-[#62ddd1]" data-testid="link-content-phone">(11) 97610-7921</a></p>
-                    <p className="flex items-center gap-2"><MessageCircle size={15} className="shrink-0 text-[#62ddd1]" /><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-[#62ddd1]" data-testid="link-content-whatsapp">Falar no WhatsApp</a></p>
-                  </address>
-                </div>
-                <div className="rounded-[20px] border border-[#263f4b] bg-[#132638] p-6">
-                  <p className="text-[11px] font-bold uppercase tracking-[.18em] text-[#6e8d92]">Navegue</p>
-                  <nav aria-label="Links internos sobre conserto de celular" className="mt-4 flex flex-col gap-3 text-[13px] font-semibold text-[#a9c6c6]">
-                    <a href="/#servicos" className="hover:text-[#62ddd1]">Serviços de conserto de celular</a>
-                    <a href="/#como-funciona" className="hover:text-[#62ddd1]">Como funciona o atendimento</a>
-                    <a href="/#depoimentos" className="hover:text-[#62ddd1]">Avaliações de clientes</a>
-                    <Link href="/avaliacao" className="hover:text-[#62ddd1]">Avaliar meu aparelho</Link>
-                  </nav>
-                </div>
-                <div className="rounded-[20px] border border-[#263f4b] bg-[#142536] p-6">
-                  <h3 className="font-display text-[16px] font-bold tracking-[-.02em] text-[#e9f6f2]">O que conferimos antes de fechar</h3>
-                  <ul className="mt-4 space-y-2.5 text-[13px] leading-6 text-[#9fb6b8]">
-                    <li className="flex items-start gap-2"><Check size={14} className="mt-1.5 shrink-0 text-[#62ddd1]" />Toque e brilho em toda a extensão da tela</li>
-                    <li className="flex items-start gap-2"><Check size={14} className="mt-1.5 shrink-0 text-[#62ddd1]" />Carga, conector e reconhecimento do cabo</li>
-                    <li className="flex items-start gap-2"><Check size={14} className="mt-1.5 shrink-0 text-[#62ddd1]" />Câmeras, alto-falante e microfone</li>
-                    <li className="flex items-start gap-2"><Check size={14} className="mt-1.5 shrink-0 text-[#62ddd1]" />Sensores e conexão Wi-Fi/móvel</li>
-                  </ul>
-                </div>
-              </div>
+            <p className="eyebrow mb-5">Conserto de celular em São Paulo</p>
+            <h2 className="font-display max-w-[600px] text-[34px] font-bold leading-[1.05] tracking-[-.05em] text-[#eef8f4] sm:text-[44px]">Conserto de celular em São Paulo, com o técnico na sua porta.</h2>
+            <div className="mt-7 max-w-[58ch] space-y-5 text-[16px] leading-7 text-[#9fb6b8]">
+              <p>Quando a tela racha, a bateria não segura ou o conector para de encaixar, o conserto costuma virar um dia inteiro. O ArrumaFone encurta o caminho: você combina o horário e recebe o técnico onde estiver — casa, trabalho ou café.</p>
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className="font-semibold text-[#e4f1ed]">Serviços:</span> <Link href="/troca-de-tela" className="font-semibold text-[#62ddd1] hover:underline">Troca de tela</Link> <span>·</span> <Link href="/troca-de-bateria" className="font-semibold text-[#62ddd1] hover:underline">Troca de bateria</Link> <span>·</span> <Link href="/reparo-de-conector-usb" className="font-semibold text-[#62ddd1] hover:underline">Conector USB</Link></p>
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className="font-semibold text-[#e4f1ed]">Regiões:</span> <Link href="/conserto-de-celular-butanta" className="font-semibold text-[#62ddd1] hover:underline">Butantã</Link> <span>·</span> <Link href="/conserto-de-celular-morumbi" className="font-semibold text-[#62ddd1] hover:underline">Morumbi</Link> <span>·</span> <Link href="/conserto-de-celular-vila-sonia" className="font-semibold text-[#62ddd1] hover:underline">Vila Sônia</Link> <span>·</span> <Link href="/conserto-de-celular-raposo-tavares" className="font-semibold text-[#62ddd1] hover:underline">Raposo Tavares</Link> <span>·</span> <Link href="/conserto-de-celular-pinheiros" className="font-semibold text-[#62ddd1] hover:underline">Pinheiros</Link></p>
             </div>
           </div>
         </section>
 
-        <section className="bg-[#101e2e] py-24" id="duvidas">
+        <section className="relative z-10 -mt-6 rounded-t-[28px] bg-[#101e2e] py-24 shadow-[0_-24px_60px_rgba(2,8,17,.35)]" id="duvidas">
           <div className="container-narrow grid gap-12 md:grid-cols-[.7fr_1.3fr]">
-            <div><p className="eyebrow mb-5">Ainda com dúvida?</p><h2 className="font-display text-[37px] font-bold leading-[1.04] tracking-[-.05em] text-[#eff8f4] sm:text-[49px]">A resposta pode estar aqui.</h2><p className="mt-5 max-w-[300px] text-[14px] leading-6 text-[#8ea7aa]">Se não estiver, é só chamar no WhatsApp. A gente responde de verdade.</p><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta mt-7 inline-flex items-center gap-2 rounded-full px-5 py-3 text-[12px] font-bold" data-testid="link-faq-whatsapp"><MessageCircle size={15} /> Falar pelo WhatsApp</a></div>
-            <div className="divide-y divide-[#29414c] border-y border-[#29414c]">{faqs.map(([question, answer], index) => <div key={question} data-testid={`faq-item-${index}`}><button type="button" onClick={() => setOpenFaq(openFaq === index ? null : index)} className="flex w-full items-center justify-between gap-5 py-5 text-left" data-testid={`button-faq-${index}`}><span className="text-[14px] font-semibold text-[#d9e9e5]">{question}</span><ChevronDown size={17} className={`shrink-0 text-[#62ddd1] transition-transform ${openFaq === index ? 'rotate-180' : ''}`} /></button><p className={`accordion-copy -mt-2 max-w-[650px] pb-5 pr-8 text-[13px] leading-6 text-[#8ea7aa] ${openFaq === index ? '' : 'hidden'}`} data-testid={`faq-answer-${index}`}>{answer}</p></div>)}</div>
+            <div><p className="eyebrow mb-5">Ainda com dúvida?</p><h2 className="font-display text-[37px] font-bold leading-[1.04] tracking-[-.05em] text-[#eff8f4] sm:text-[49px]">A resposta pode estar aqui.</h2><p className="mt-5 max-w-[300px] text-[16px] leading-6 text-[#8ea7aa]">Se não estiver, é só chamar no WhatsApp. A gente responde de verdade.</p><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="whatsapp-cta mt-7 inline-flex items-center gap-2 rounded-full px-5 py-3 text-[16px] font-bold" data-testid="link-faq-whatsapp"><MessageCircle size={15} /> Falar pelo WhatsApp</a></div>
+            <div className="divide-y divide-[#29414c] border-y border-[#29414c]">{faqs.map(([question, answer], index) => <div key={question} data-testid={`faq-item-${index}`}><button type="button" onClick={() => setOpenFaq(openFaq === index ? null : index)} className="flex w-full items-center justify-between gap-5 py-5 text-left" data-testid={`button-faq-${index}`}><span className="text-[16px] font-semibold text-[#d9e9e5]">{question}</span><ChevronDown size={17} className={`shrink-0 text-[#62ddd1] transition-transform ${openFaq === index ? 'rotate-180' : ''}`} /></button><p className={`accordion-copy -mt-2 max-w-[650px] pb-5 pr-8 text-[16px] leading-6 text-[#8ea7aa] ${openFaq === index ? '' : 'hidden'}`} data-testid={`faq-answer-${index}`}>{answer}</p></div>)}</div>
           </div>
         </section>
 
-        <section className="relative overflow-hidden bg-[#62cfc4] py-20 text-[#102432]">
-          <div className="container-narrow relative z-10 flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><p className="font-display text-[11px] font-bold uppercase tracking-[.2em] text-[#246c6d]">Seu próximo passo</p><h2 className="mt-3 max-w-[650px] font-display text-[38px] font-bold leading-[1.02] tracking-[-.05em] sm:text-[54px]">Seu celular merece <br />um cuidado melhor.</h2><ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[12px] font-semibold text-[#14484a]"><li className="flex items-center gap-2"><Check size={14} /> Orçamento antes de qualquer cobrança</li><li className="flex items-center gap-2"><Check size={14} /> Peças selecionadas</li><li className="flex items-center gap-2"><Check size={14} /> Garantia explicada no orçamento</li></ul></div><Link href="/avaliacao" className="shine-button flex shrink-0 items-center gap-3 rounded-full bg-[#102432] px-6 py-4 text-[13px] font-bold text-[#e4f5ef]" data-testid="link-bottom-assessment">Fazer avaliação gratuita <ArrowRight size={17} /></Link></div>
+        <section className="seam-diagonal relative overflow-hidden bg-[#62cfc4] py-20 text-[#102432]">
+          <div className="container-narrow relative z-10 flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><p className="font-display text-[13px] font-bold uppercase tracking-[.2em] text-[#14484a]">Seu próximo passo</p><h2 className="mt-3 max-w-[650px] font-display text-[38px] font-bold leading-[1.02] tracking-[-.05em] sm:text-[54px]">Seu celular merece <br />um cuidado melhor.</h2><ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[16px] font-semibold text-[#14484a]"><li className="flex items-center gap-2"><Check size={14} /> Orçamento antes de qualquer cobrança</li><li className="flex items-center gap-2"><Check size={14} /> Peças selecionadas</li><li className="flex items-center gap-2"><Check size={14} /> Garantia explicada no orçamento</li></ul></div><Link href="/avaliacao" className="shine-button cta-relevo flex shrink-0 items-center gap-3 rounded-full bg-[#102432] px-6 py-4 text-[16px] font-bold text-[#e4f5ef]" data-testid="link-bottom-assessment" data-cta>Fazer avaliação gratuita <ArrowRight size={17} /></Link></div>
           <div className="absolute -right-16 -top-24 h-72 w-72 rounded-full border-[34px] border-[#8ee7dc]/40" />
         </section>
       </main>
@@ -866,14 +854,14 @@ function SiteFooter() {
     <footer className="bg-[#091521] py-10">
       <div className="container-narrow flex flex-col gap-9 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <Link href="/" data-testid="link-footer-home"><BrandMark /></Link>
-          <p className="mt-4 max-w-[270px] text-[12px] leading-5 text-[#718b91]">Conserto de celular em São Paulo, em domicílio, com transparência e cuidado.</p>
-          <address className="mt-4 text-[12px] not-italic leading-5 text-[#718b91]">
+          <Link href="/" className="inline-flex" data-testid="link-footer-home"><BrandMark /></Link>
+          <p className="mt-4 max-w-[270px] text-[16px] leading-5 text-[#718b91]">Conserto de celular em São Paulo, em domicílio, com transparência e cuidado.</p>
+          <address className="mt-4 text-[16px] not-italic leading-5 text-[#718b91]">
             <span className="block">{ADDRESS}</span>
             <a href="tel:+5511976107921" className="mt-1 inline-block font-semibold text-[#8ba7aa] hover:text-[#62ddd1]" data-testid="link-footer-phone-text">Telefone: (11) 97610-7921</a>
           </address>
         </div>
-        <nav aria-label="Navegação do rodapé" className="flex flex-col gap-2.5 text-[12px] font-semibold text-[#8ba7aa] sm:items-end">
+        <nav aria-label="Navegação do rodapé" className="flex flex-col gap-2.5 text-[16px] font-semibold text-[#8ba7aa] sm:items-end">
           <a href="/#servicos" className="hover:text-[#62ddd1]">Serviços</a>
           <a href="/#conserto-de-celular" className="hover:text-[#62ddd1]">Conserto de celular em São Paulo</a>
           <a href="/#como-funciona" className="hover:text-[#62ddd1]">Como funciona</a>
@@ -888,7 +876,7 @@ function SiteFooter() {
             <a href="tel:+5511976107921" aria-label="Ligar para a ArrumaFone" className="text-[#8ba7aa] hover:text-[#62ddd1]" data-testid="link-footer-phone"><Phone size={17} /></a>
             <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" aria-label="Avaliar a ArrumaFone no Google" className="text-[#8ba7aa] hover:text-[#62ddd1]" data-testid="link-footer-review"><Star size={17} /></a>
           </div>
-          <p className="text-[11px] text-[#607a80]">© <span suppressHydrationWarning>{new Date().getFullYear()}</span> ArrumaFone · São Paulo, SP</p>
+          <p className="text-[13px] text-[#748d93]">© <span suppressHydrationWarning>{new Date().getFullYear()}</span> ArrumaFone · São Paulo, SP</p>
         </div>
       </div>
     </footer>
@@ -899,7 +887,11 @@ type AssessmentFields = { name: string; phone: string; email: string; model: str
 
 function Assessment() {
   useEffect(() => { updateMeta('/avaliacao'); }, []);
-  const [fields, setFields] = useState<AssessmentFields>({ name: '', phone: '', email: '', model: '', problem: '', preference: 'Em casa', notes: '' });
+  // Pré-preenchimento via link (agentes e CTAs): /avaliacao?modelo=...&problema=...&observacoes=...
+  const [fields, setFields] = useState<AssessmentFields>(() => {
+    const params = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search);
+    return { name: '', phone: '', email: '', model: params?.get('modelo') ?? '', problem: params?.get('problema') ?? '', preference: 'Em casa', notes: params?.get('observacoes') ?? '' };
+  });
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -950,34 +942,34 @@ function Assessment() {
   return (
     <div className="site-shell noise min-h-[100dvh]">
       <header className="border-b border-white/[.07] bg-[#0e1a2b]/90">
-        <div className="container-narrow flex h-[76px] items-center justify-between"><Link href="/" data-testid="link-assessment-logo"><BrandMark /></Link><Link href="/" className="flex items-center gap-2 text-[13px] font-semibold text-[#a5b9bc] hover:text-[#62ddd1]" data-testid="link-back-home"><ArrowRight size={15} className="rotate-180" /> Voltar para o início</Link></div>
+        <div className="container-narrow flex h-[76px] items-center justify-between"><Link href="/" data-testid="link-assessment-logo"><BrandMark /></Link><Link href="/" className="flex items-center gap-2 text-[16px] font-semibold text-[#a5b9bc] hover:text-[#62ddd1]" data-testid="link-back-home"><ArrowRight size={15} className="rotate-180" /> Voltar para o início</Link></div>
       </header>
       <main className="grid-lines">
         <section className="container-narrow pb-20 pt-16 sm:pb-28 sm:pt-24">
            <div className="mx-auto max-w-[760px] text-center"><p className="eyebrow mb-6">Avaliação sem compromisso</p><h1 className="font-display text-[42px] font-bold leading-[.99] tracking-[-.06em] text-[#f0f8f5] sm:text-[64px]">Avaliação para conserto <br /><span className="text-[#62ddd1]">de celular em São Paulo.</span></h1><p className="mx-auto mt-6 max-w-[520px] text-[16px] leading-7 text-[#9fb8ba]">Conte os detalhes abaixo. A avaliação é rápida e todas as informações chegam por e-mail à nossa equipe.</p></div>
           <div className="mx-auto mt-14 max-w-[760px] rounded-[26px] border border-[#2a4550] bg-[#122336] p-5 shadow-[0_22px_65px_rgba(1,9,18,.25)] sm:p-9">
             {submitted ? (
-              <div className="flex min-h-[420px] flex-col items-center justify-center text-center"><span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#5edbd1] text-[#0e1a2b]"><Check size={30} /></span><h2 className="mt-7 font-display text-[30px] font-bold tracking-[-.04em] text-[#eff8f4]">Recebemos sua avaliação.</h2><p className="mt-3 max-w-[390px] text-[14px] leading-6 text-[#9fb8ba]">Avaliação enviada com sucesso! Entraremos em contato em breve.</p><button type="button" onClick={() => setSubmitted(false)} className="mt-8 text-[12px] font-semibold text-[#7fa0a1] hover:text-[#62ddd1]" data-testid="button-edit-assessment">Enviar outra avaliação</button></div>
+              <div className="flex min-h-[420px] flex-col items-center justify-center text-center"><span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#5edbd1] text-[#0e1a2b]"><Check size={30} /></span><h2 className="mt-7 font-display text-[30px] font-bold tracking-[-.04em] text-[#eff8f4]">Recebemos sua avaliação.</h2><p className="mt-3 max-w-[390px] text-[16px] leading-6 text-[#9fb8ba]">Avaliação enviada com sucesso! Entraremos em contato em breve.</p><button type="button" onClick={() => setSubmitted(false)} className="mt-8 text-[16px] font-semibold text-[#7fa0a1] hover:text-[#62ddd1]" data-testid="button-edit-assessment">Enviar outra avaliação</button></div>
             ) : (
               <form onSubmit={submit} noValidate data-testid="form-assessment">
-                <div className="mb-8 flex items-center justify-between border-b border-[#29434d] pb-5"><div><p className="eyebrow !text-[10px]">Passo único</p><p className="mt-2 font-display text-[19px] font-bold text-[#e9f5f1]">Fale um pouco sobre o aparelho</p></div><span className="rounded-full bg-[#1b3e49] px-3 py-1.5 text-[11px] font-bold text-[#69ddd3]">1 / 1</span></div>
-                {error && <div role="alert" className="mb-6 rounded-xl border border-[#b96b63]/50 bg-[#4b2529]/40 px-4 py-3 text-[13px] text-[#f2aaa0]" data-testid="status-form-error">{error}</div>}
+                <div className="mb-8 flex items-center justify-between border-b border-[#29434d] pb-5"><div><p className="eyebrow !text-[13px]">Passo único</p><p className="mt-2 font-display text-[19px] font-bold text-[#e9f5f1]">Fale um pouco sobre o aparelho</p></div><span className="rounded-full bg-[#1b3e49] px-3 py-1.5 text-[13px] font-bold text-[#69ddd3]">1 / 1</span></div>
+                {error && <div role="alert" className="mb-6 rounded-xl border border-[#b96b63]/50 bg-[#4b2529]/40 px-4 py-3 text-[16px] text-[#f2aaa0]" data-testid="status-form-error">{error}</div>}
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <label className="block"><span className="mb-2 block text-[12px] font-bold text-[#bfd4d2]">Seu nome *</span><input value={fields.name} onChange={event => setField('name', event.target.value)} placeholder="Como podemos chamar você?" autoComplete="name" className="form-input" data-testid="input-name" /></label>
-                  <label className="block"><span className="mb-2 block text-[12px] font-bold text-[#bfd4d2]">Telefone / WhatsApp *</span><input value={fields.phone} onChange={event => setField('phone', event.target.value)} type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 99999-9999" className="form-input" data-testid="input-phone" /></label>
+                  <label className="block"><span className="mb-2 block text-[16px] font-bold text-[#bfd4d2]">Seu nome *</span><input value={fields.name} onChange={event => setField('name', event.target.value)} placeholder="Como podemos chamar você?" autoComplete="name" className="form-input" data-testid="input-name" /></label>
+                  <label className="block"><span className="mb-2 block text-[16px] font-bold text-[#bfd4d2]">Telefone / WhatsApp *</span><input value={fields.phone} onChange={event => setField('phone', event.target.value)} type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 99999-9999" className="form-input" data-testid="input-phone" /></label>
                 </div>
-                <label className="mt-5 block"><span className="mb-2 block text-[12px] font-bold text-[#bfd4d2]">Seu e-mail *</span><input value={fields.email} onChange={event => setField('email', event.target.value)} type="email" autoComplete="email" placeholder="voce@exemplo.com" className="form-input" data-testid="input-email" /></label>
-                <label className="mt-5 block"><span className="mb-2 block text-[12px] font-bold text-[#bfd4d2]">Qual é o modelo do aparelho? *</span><input value={fields.model} onChange={event => setField('model', event.target.value)} placeholder="Ex.: iPhone 12, Galaxy S22..." className="form-input" data-testid="input-model" /></label>
-                <fieldset className="mt-6"><legend className="mb-3 text-[12px] font-bold text-[#bfd4d2]">O que aconteceu? *</legend><div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{problems.map(problem => <button type="button" key={problem} onClick={() => setField('problem', problem)} className={`rounded-xl border px-3 py-3 text-left text-[12px] font-semibold transition-colors ${fields.problem === problem ? 'border-[#62ddd1] bg-[#1b4a50] text-[#76e4d9]' : 'border-[#2d4a53] bg-[#172c3d] text-[#9eb7ba] hover:border-[#548f91]'}`} data-testid={`button-problem-${problem.toLowerCase().replaceAll(' ', '-')}`}>{problem}</button>)}</div></fieldset>
-                <fieldset className="mt-6"><legend className="mb-3 text-[12px] font-bold text-[#bfd4d2]">Como você prefere ser atendido?</legend><div className="grid gap-2 sm:grid-cols-2">{['Em casa', 'Combinar pelo WhatsApp'].map(preference => <button type="button" key={preference} onClick={() => setField('preference', preference)} className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-[12px] font-semibold transition-colors ${fields.preference === preference ? 'border-[#62ddd1] bg-[#1b4a50] text-[#76e4d9]' : 'border-[#2d4a53] bg-[#172c3d] text-[#9eb7ba] hover:border-[#548f91]'}`} data-testid={`button-preference-${preference === 'Em casa' ? 'home' : 'whatsapp'}`}><span className={`h-3 w-3 rounded-full border ${fields.preference === preference ? 'border-[4px] border-[#62ddd1]' : 'border-[#78979a]'}`} />{preference}</button>)}</div></fieldset>
-                <label className="mt-6 block"><span className="mb-2 block text-[12px] font-bold text-[#bfd4d2]">Alguma observação?</span><textarea value={fields.notes} onChange={event => setField('notes', event.target.value)} placeholder="Quando começou, se o aparelho liga, detalhes importantes..." className="form-input min-h-[105px] resize-y" data-testid="input-notes" /></label>
-                 <div className="mt-8 flex flex-col items-start justify-between gap-5 border-t border-[#29434d] pt-6 sm:flex-row sm:items-center"><p className="flex max-w-[330px] gap-2 text-[11px] leading-5 text-[#7f9b9e]"><ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#62ddd1]" /> Seus dados são usados apenas para responder sua solicitação.</p><button type="submit" disabled={isSubmitting} className="shine-button flex w-full items-center justify-center gap-2 rounded-full bg-[#62ddd1] px-6 py-4 text-[13px] font-bold text-[#0e1a2b] disabled:cursor-wait disabled:opacity-70 sm:w-auto" data-testid="button-submit-assessment">{isSubmitting ? 'Enviando...' : 'Enviar avaliação'} <ArrowRight size={16} /></button></div>
+                <label className="mt-5 block"><span className="mb-2 block text-[16px] font-bold text-[#bfd4d2]">Seu e-mail *</span><input value={fields.email} onChange={event => setField('email', event.target.value)} type="email" autoComplete="email" placeholder="voce@exemplo.com" className="form-input" data-testid="input-email" /></label>
+                <label className="mt-5 block"><span className="mb-2 block text-[16px] font-bold text-[#bfd4d2]">Qual é o modelo do aparelho? *</span><input value={fields.model} onChange={event => setField('model', event.target.value)} placeholder="Ex.: iPhone 12, Galaxy S22..." className="form-input" data-testid="input-model" /></label>
+                <fieldset className="mt-6"><legend className="mb-3 text-[16px] font-bold text-[#bfd4d2]">O que aconteceu? *</legend><div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{problems.map(problem => <button type="button" key={problem} onClick={() => setField('problem', problem)} className={`rounded-xl border px-3 py-3 text-left text-[16px] font-semibold transition-colors ${fields.problem === problem ? 'border-[#62ddd1] bg-[#1b4a50] text-[#76e4d9]' : 'border-[#2d4a53] bg-[#172c3d] text-[#9eb7ba] hover:border-[#548f91]'}`} data-testid={`button-problem-${problem.toLowerCase().replaceAll(' ', '-')}`}>{problem}</button>)}</div></fieldset>
+                <fieldset className="mt-6"><legend className="mb-3 text-[16px] font-bold text-[#bfd4d2]">Como você prefere ser atendido?</legend><div className="grid gap-2 sm:grid-cols-2">{['Em casa', 'Combinar pelo WhatsApp'].map(preference => <button type="button" key={preference} onClick={() => setField('preference', preference)} className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-[16px] font-semibold transition-colors ${fields.preference === preference ? 'border-[#62ddd1] bg-[#1b4a50] text-[#76e4d9]' : 'border-[#2d4a53] bg-[#172c3d] text-[#9eb7ba] hover:border-[#548f91]'}`} data-testid={`button-preference-${preference === 'Em casa' ? 'home' : 'whatsapp'}`}><span className={`h-3 w-3 rounded-full border ${fields.preference === preference ? 'border-[4px] border-[#62ddd1]' : 'border-[#78979a]'}`} />{preference}</button>)}</div></fieldset>
+                <label className="mt-6 block"><span className="mb-2 block text-[16px] font-bold text-[#bfd4d2]">Alguma observação?</span><textarea value={fields.notes} onChange={event => setField('notes', event.target.value)} placeholder="Quando começou, se o aparelho liga, detalhes importantes..." className="form-input min-h-[105px] resize-y" data-testid="input-notes" /></label>
+                 <div className="mt-8 flex flex-col items-start justify-between gap-5 border-t border-[#29434d] pt-6 sm:flex-row sm:items-center"><p className="flex max-w-[330px] gap-2 text-[13px] leading-5 text-[#7f9b9e]"><ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#62ddd1]" /> Seus dados são usados apenas para responder sua solicitação.</p><button type="submit" disabled={isSubmitting} className="shine-button flex w-full items-center justify-center gap-2 rounded-full bg-[#62ddd1] px-6 py-4 text-[16px] font-bold text-[#0e1a2b] disabled:cursor-wait disabled:opacity-70 sm:w-auto" data-testid="button-submit-assessment">{isSubmitting ? 'Enviando...' : 'Enviar avaliação'} <ArrowRight size={16} /></button></div>
               </form>
             )}
           </div>
         </section>
       </main>
-      <footer className="border-t border-[#223946] bg-[#091521] py-7"><div className="container-narrow flex flex-col justify-between gap-3 text-[11px] text-[#718b91] sm:flex-row"><span>ArrumaFone · Assistência em domicílio</span><span>{PHONE_LABEL} · São Paulo, SP</span></div></footer>
+      <footer className="border-t border-[#223946] bg-[#091521] py-7"><div className="container-narrow flex flex-col justify-between gap-3 text-[13px] text-[#718b91] sm:flex-row"><span>ArrumaFone · Assistência em domicílio</span><span>{PHONE_LABEL} · São Paulo, SP</span></div></footer>
     </div>
   );
 }
@@ -993,20 +985,20 @@ function ReviewInvite() {
   return (
     <div className="site-shell noise min-h-[100dvh]">
       <header className="border-b border-white/[.07] bg-[#0e1a2b]/90">
-        <div className="container-narrow flex h-[76px] items-center justify-between"><Link href="/" data-testid="link-review-logo"><BrandMark /></Link><Link href="/" className="flex items-center gap-2 text-[13px] font-semibold text-[#a5b9bc] hover:text-[#62ddd1]" data-testid="link-review-back-home"><ArrowRight size={15} className="rotate-180" /> Voltar para o início</Link></div>
+        <div className="container-narrow flex h-[76px] items-center justify-between"><Link href="/" data-testid="link-review-logo"><BrandMark /></Link><Link href="/" className="flex items-center gap-2 text-[16px] font-semibold text-[#a5b9bc] hover:text-[#62ddd1]" data-testid="link-review-back-home"><ArrowRight size={15} className="rotate-180" /> Voltar para o início</Link></div>
       </header>
       <main className="grid-lines">
         <section className="container-narrow pb-20 pt-16 sm:pb-28 sm:pt-24">
           <div className="mx-auto max-w-[640px] rounded-[26px] border border-[#2a4550] bg-[#122336] p-8 text-center shadow-[0_22px_65px_rgba(1,9,18,.25)] sm:p-11">
             <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#5edbd1] text-[#0e1a2b]"><Star size={30} fill="currentColor" /></span>
             <h1 className="mt-7 font-display text-[30px] font-bold leading-[1.05] tracking-[-.04em] text-[#eff8f4] sm:text-[40px]">Obrigado por confiar <br /><span className="text-[#62ddd1]">na ArrumaFone.</span></h1>
-            <p className="mx-auto mt-5 max-w-[430px] text-[14px] leading-6 text-[#9fb8ba]">Estamos abrindo o formulário de avaliação do Google. Se não abrir automaticamente, use o botão abaixo — leva menos de um minuto e ajuda quem está escolhendo uma assistência.</p>
-            <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="shine-button mt-8 inline-flex items-center gap-2 rounded-full bg-[#62ddd1] px-7 py-4 text-[14px] font-bold text-[#0e1a2b]" data-testid="link-google-review">Abrir avaliação no Google <ArrowRight size={17} /></a>
-            <p className="mt-6 text-[11px] leading-5 text-[#7f9b9e]">Sua avaliação fica no perfil da ArrumaFone no Google Maps, visível para todos.</p>
+            <p className="mx-auto mt-5 max-w-[430px] text-[16px] leading-6 text-[#9fb8ba]">Estamos abrindo o formulário de avaliação do Google. Se não abrir automaticamente, use o botão abaixo — leva menos de um minuto e ajuda quem está escolhendo uma assistência.</p>
+            <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="shine-button mt-8 inline-flex items-center gap-2 rounded-full bg-[#62ddd1] px-7 py-4 text-[16px] font-bold text-[#0e1a2b]" data-testid="link-google-review">Abrir avaliação no Google <ArrowRight size={17} /></a>
+            <p className="mt-6 text-[13px] leading-5 text-[#7f9b9e]">Sua avaliação fica no perfil da ArrumaFone no Google Maps, visível para todos.</p>
           </div>
         </section>
       </main>
-      <footer className="border-t border-[#223946] bg-[#091521] py-7"><div className="container-narrow flex flex-col justify-between gap-3 text-[11px] text-[#718b91] sm:flex-row"><span>ArrumaFone · Assistência em domicílio</span><span>{PHONE_LABEL} · São Paulo, SP</span></div></footer>
+      <footer className="border-t border-[#223946] bg-[#091521] py-7"><div className="container-narrow flex flex-col justify-between gap-3 text-[13px] text-[#718b91] sm:flex-row"><span>ArrumaFone · Assistência em domicílio</span><span>{PHONE_LABEL} · São Paulo, SP</span></div></footer>
     </div>
   );
 }
@@ -1026,7 +1018,7 @@ function WhatsAppFloatingButton() {
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="whatsapp-cta whatsapp-floating inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-bold"
+      className="whatsapp-cta whatsapp-floating inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[16px] font-bold"
       aria-label={`Falar com a ArrumaFone pelo WhatsApp no número ${PHONE_LABEL}`}
       data-testid="link-floating-whatsapp"
     >

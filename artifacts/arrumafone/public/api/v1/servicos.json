@@ -1,0 +1,34 @@
+{
+  "empresa": "ArrumaFone",
+  "atualizado_em": "2026-12-05",
+  "moeda": "BRL",
+  "servicos": [
+    {
+      "id": "troca-de-tela",
+      "nome": "Troca de tela de celular",
+      "url": "https://arrumafone.vercel.app/troca-de-tela",
+      "preco": { "tipo": "a_partir_de", "valor": 189, "observacao": "Varia conforme o modelo. Orçamento gratuito e sem compromisso." },
+      "descricao": "Substituição de tela quebrada ou com defeito em iPhone e Android, em domicílio, com teste do toque antes de entregar.",
+      "sinais": ["Tela trincada ou preta", "Toque falhando", "Manchas ou listras na imagem"],
+      "local": "Em domicílio, na sua casa ou no seu trabalho, em São Paulo."
+    },
+    {
+      "id": "troca-de-bateria",
+      "nome": "Troca de bateria de celular",
+      "url": "https://arrumafone.vercel.app/troca-de-bateria",
+      "preco": { "tipo": "a_partir_de", "valor": 149, "observacao": "Varia conforme o modelo. Orçamento gratuito e sem compromisso." },
+      "descricao": "Troca de bateria de aparelhos que desligam cedo, incham ou esquentam, em domicílio.",
+      "sinais": ["Descarrega rápido", "Desliga sozinho", "Bateria inchada ou aparelho esquentando"],
+      "local": "Em domicílio, na sua casa ou no seu trabalho, em São Paulo."
+    },
+    {
+      "id": "reparo-de-conector-usb",
+      "nome": "Reparo de conector USB (carga)",
+      "url": "https://arrumafone.vercel.app/reparo-de-conector-usb",
+      "preco": { "tipo": "sob_orcamento", "valor": null, "observacao": "Depende do modelo e do tipo de dano. Orçamento gratuito e sem compromisso." },
+      "descricao": "Reparo de conector de carga que não conecta, solta ou só carrega em certa posição.",
+      "sinais": ["Só carrega em certa posição", "Cabo solto", "Não reconhece o carregador"],
+      "local": "Em domicílio, na sua casa ou no seu trabalho, em São Paulo."
+    }
+  ]
+}

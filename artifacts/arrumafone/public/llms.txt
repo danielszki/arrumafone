@@ -34,3 +34,13 @@
 ## Observações
 - O orçamento depende do modelo do aparelho, do tipo de peça e da complexidade do reparo; não há tabela fixa de preços.
 - Todas as informações de contato acima são as oficiais do site.
+
+## Agent-Ready: API e ferramentas para agentes de IA
+- Serviços e preços de referência (JSON): /api/v1/servicos.json
+- Atendimento, horários e NAP (JSON): /api/v1/atendimento.json
+- Marcas e modelos atendidos (JSON): /api/v1/marcas.json
+- Catálogo de ferramentas com entradas, saídas, erros e regras de autorização: /api/v1/ferramentas.json
+- Especificação OpenAPI 3.1: /openapi.json
+- Iniciar avaliação do aparelho (deep link pré-preenchido; envio só com confirmação do usuário): /avaliacao?modelo=<modelo>&problema=<problema>&observacoes=<texto>
+- Link de WhatsApp com mensagem pronta: https://wa.me/5511976107921?text=<mensagem codificada em URL>
+Nenhuma mensagem ou formulário é enviado sem o usuário revisar e confirmar.

@@ -1,0 +1,47 @@
+{
+  "empresa": {
+    "nome": "ArrumaFone",
+    "nome_completo_perfil_google": "Arruma Fone | Conserto de Celular | Assistência Técnica",
+    "atividade": "Assistência técnica de celular (conserto, troca de tela, troca de bateria e reparo de conector USB) em domicílio",
+    "site": "https://arrumafone.vercel.app"
+  },
+  "contato": {
+    "telefone": "+55 11 97610-7921",
+    "telefone_ddd": "11",
+    "whatsapp": {
+      "numero": "5511976107921",
+      "link_base": "https://wa.me/5511976107921",
+      "como_montar_mensagem": "https://wa.me/5511976107921?text=<mensagem codificada em URL>; nunca envie mensagem sem o usuário confirmar o texto."
+    },
+    "avaliacao_do_aparelho": "https://arrumafone.vercel.app/avaliacao"
+  },
+  "endereco": {
+    "linha": "Rua Júlio Rebollo Perez, 322",
+    "bairro": "Butantã",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "05538-010",
+    "observacao": "Base da assistência; o atendimento é feito em domicílio (casa ou trabalho do cliente)."
+  },
+  "horario": {
+    "dias": ["segunda", "terça", "quarta", "quinta", "sexta"],
+    "abre": "08:00",
+    "fecha": "22:00",
+    "observacao": "Confirme a disponibilidade pelo WhatsApp antes de se deslocar."
+  },
+  "area_de_atendimento": {
+    "cidade": "São Paulo",
+    "bairros_com_pagina_propria": [
+      "Butantã",
+      "Morumbi",
+      "Vila Sônia",
+      "Raposo Tavares",
+      "Pinheiros"
+    ],
+    "observacao": "Outras regiões de São Paulo podem ser atendidas mediante consulta pelo WhatsApp."
+  },
+  "google": {
+    "perfil": "https://www.google.com/maps/place/?q=place_id:ChIJX7J6abtXzpQRYMFx5xrklP4",
+    "avaliacoes": { "nota": 5.0, "total": 1, "url_avaliar": "https://arrumafone.vercel.app/avalie-no-google" }
+  }
+}

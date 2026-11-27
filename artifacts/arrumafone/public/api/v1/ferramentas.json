@@ -1,0 +1,81 @@
+{
+  "empresa": "ArrumaFone",
+  "versao": "1.0",
+  "descricao": "Ferramentas públicas para agentes de IA interagirem com a ArrumaFone (assistência técnica de celular em São Paulo). Leitura é livre; qualquer ação com dados pessoais, envio de mensagem ou agendamento só acontece com confirmação do usuário.",
+  "endpoints_de_dados": {
+    "servicos": "https://arrumafone.vercel.app/api/v1/servicos.json",
+    "atendimento": "https://arrumafone.vercel.app/api/v1/atendimento.json",
+    "marcas": "https://arrumafone.vercel.app/api/v1/marcas.json",
+    "openapi": "https://arrumafone.vercel.app/openapi.json"
+  },
+  "regras_de_seguranca": [
+    "Nunca envie mensagem, e-mail ou formulário sem o usuário revisar e confirmar o conteúdo.",
+    "Não exponha dados de clientes; todos os dados públicos estão nestes arquivos.",
+    "Preços são 'a partir de' ou sob orçamento; nunca afirme valor final sem confirmação da ArrumaFone."
+  ],
+  "ferramentas": [
+    {
+      "nome": "listar_servicos",
+      "descricao": "Lista os serviços de conserto oferecidos, com preços de referência (a partir de) e URLs.",
+      "entrada": { "tipo": "objeto", "propriedades": {}, "obrigatorias": [] },
+      "saida": { "tipo": "objeto", "conteudo": "servicos[] com id, nome, preco{tipo,valor,observacao}, descricao, sinais[], url" },
+      "implementacao": { "metodo": "GET", "url": "https://arrumafone.vercel.app/api/v1/servicos.json" },
+      "erros": ["404: arquivo indisponível — use https://arrumafone.vercel.app/llms.txt"]
+    },
+    {
+      "nome": "consultar_marcas_atendidas",
+      "descricao": "Informa a política de marcas e modelos atendidos (iPhone e Android, principais modelos; confirmação por modelo exato).",
+      "entrada": { "tipo": "objeto", "propriedades": { "marca": { "tipo": "string", "exemplo": "Samsung" }, "modelo": { "tipo": "string", "exemplo": "Galaxy S23" } }, "obrigatorias": [] },
+      "saida": { "tipo": "objeto", "conteudo": "politica_de_marcas, sistemas[], como_consultar" },
+      "implementacao": { "metodo": "GET", "url": "https://arrumafone.vercel.app/api/v1/marcas.json" },
+      "observacao": "A disponibilidade de peça para um modelo específico é confirmada pelo WhatsApp; a ferramenta não promete peça em estoque."
+    },
+    {
+      "nome": "consultar_horarios",
+      "descricao": "Consulta o horário de atendimento e a área de atendimento.",
+      "entrada": { "tipo": "objeto", "propriedades": {}, "obrigatorias": [] },
+      "saida": { "tipo": "objeto", "conteudo": "horario{dias,abre,fecha}, area_de_atendimento{cidade,bairros_com_pagina_propria}" },
+      "implementacao": { "metodo": "GET", "url": "https://arrumafone.vercel.app/api/v1/atendimento.json" }
+    },
+    {
+      "nome": "consultar_informacoes_de_atendimento",
+      "descricao": "NAP completo (nome, endereço, telefone), link do perfil no Google e da avaliação do aparelho.",
+      "entrada": { "tipo": "objeto", "propriedades": {}, "obrigatorias": [] },
+      "saida": { "tipo": "objeto", "conteudo": "empresa, contato, endereco, google" },
+      "implementacao": { "metodo": "GET", "url": "https://arrumafone.vercel.app/api/v1/atendimento.json" }
+    },
+    {
+      "nome": "iniciar_avaliacao",
+      "descricao": "Abre o formulário de avaliação do aparelho já preenchido com marca/modelo e problema informados pelo usuário. O envio depende de confirmação do próprio usuário no formulário.",
+      "entrada": {
+        "tipo": "objeto",
+        "propriedades": {
+          "modelo": { "tipo": "string", "exemplo": "Motorola G84" },
+          "problema": { "tipo": "string", "enum": ["Tela quebrada", "Bateria ruim", "Conector USB", "Outro problema"] },
+          "observacoes": { "tipo": "string" }
+        },
+        "obrigatorias": ["modelo", "problema"]
+      },
+      "saida": { "tipo": "string", "conteudo": "URL do formulário preenchido, para o usuário abrir e confirmar" },
+      "implementacao": { "metodo": "GET (deep link)", "url": "https://arrumafone.vercel.app/avaliacao?modelo={modelo}&problema={problema}&observacoes={observacoes}" },
+      "autorizacao": "Obrigatória: nada é enviado sem o usuário preencher e confirmar no formulário.",
+      "erros": ["modelo/problema vazios: o formulário abre sem pré-preenchimento"]
+    },
+    {
+      "nome": "gerar_link_whatsapp",
+      "descricao": "Monta o link do WhatsApp com a mensagem de orçamento já escrita (marca, modelo, defeito). O envio só acontece quando o usuário clicar e confirmar no WhatsApp.",
+      "entrada": {
+        "tipo": "objeto",
+        "propriedades": {
+          "servico": { "tipo": "string", "exemplo": "Troca de tela" },
+          "marca_modelo": { "tipo": "string", "exemplo": "Samsung Galaxy A54" },
+          "defeito": { "tipo": "string", "exemplo": "Tela trincada, toque funcionando" }
+        },
+        "obrigatorias": ["marca_modelo"]
+      },
+      "saida": { "tipo": "string", "conteudo": "URL https://wa.me/5511976107921?text=... com a mensagem codificada" },
+      "implementacao": { "tipo": "cliente", "formula": "url = 'https://wa.me/5511976107921?text=' + encodeURIComponent('Olá! Quero orçamento de ' + servico + '. Marca e modelo: ' + marca_modelo + '. Defeito: ' + defeito)" },
+      "autorizacao": "Obrigatória: mostre a mensagem ao usuário antes; nunca clique/envie por ele."
+    }
+  ]
+}
