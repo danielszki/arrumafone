@@ -112,9 +112,18 @@
 
 :root { color-scheme: dark; }
 
-.site-shell { overflow: hidden; background: #0e1a2b; }
+/* Moldura: a página não encosta na borda da tela (nivel-de-referencia, item 1) */
+body { background: #06101a; padding: 12px; }
+.site-shell { overflow: hidden; background: #0e1a2b; border-radius: 28px; min-height: calc(100dvh - 24px); }
+
+/* Costuras: corte diagonal (forma da metáfora — corte de chapa) */
+.seam-diagonal { clip-path: polygon(0 28px, 100% 0, 100% 100%, 0 100%); margin-top: -28px; padding-top: calc(28px + 4rem); }
+.seam-diagonal-inv { clip-path: polygon(0 0, 100% 28px, 100% 100%, 0 100%); margin-top: -28px; padding-top: calc(28px + 4rem); }
+
+/* Fotos com um só tratamento (mesmo ensaio) */
+figure img { filter: saturate(.9) contrast(1.05); }
 .container-narrow { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
-.eyebrow { color: #54d8cc; font: 700 11px/1 'Space Grotesk', sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+.eyebrow { color: #54d8cc; font: 700 13px/1 'Space Grotesk', sans-serif; letter-spacing: .18em; text-transform: uppercase; }
 .grid-lines {
   background-image: linear-gradient(rgba(110, 222, 211, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(110, 222, 211, .05) 1px, transparent 1px);
   background-size: 44px 44px;
@@ -133,13 +142,27 @@
 .shine-button:active { transform: translateY(0); }
 .whatsapp-cta {
   background-color: #15803d;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%);
+  border-bottom: 3px solid #0e5327;
   color: #fff;
-  box-shadow: 0 0 0 0 rgba(34, 197, 94, .5), 0 8px 24px rgba(22, 163, 74, .26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), 0 0 0 0 rgba(34, 197, 94, .5), 0 8px 24px rgba(22, 163, 74, .26);
   animation: whatsapp-pulse 2s ease-out infinite;
 }
 .whatsapp-cta:hover {
   background-color: #166534;
-  box-shadow: 0 10px 30px rgba(34, 197, 94, .38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 10px 30px rgba(22, 163, 74, .38);
+}
+/* Relevo de botão principal (brilho interno, borda inferior e sombra colorida) */
+.cta-relevo {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, 0) 55%);
+  border-bottom: 3px solid rgba(10, 46, 50, .45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 10px 26px rgba(37, 132, 124, .32);
+}
+.cta-relevo:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 13px 30px rgba(37, 132, 124, .4); }
+/* Relevo do botão de ligar (círculo do header mobile) */
+.call-relevo {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 6px 16px rgba(37, 132, 124, .3);
 }
 .whatsapp-floating {
   position: fixed;
@@ -149,7 +172,7 @@
 }
 .section-rule { height: 1px; background: linear-gradient(90deg, transparent, rgba(123, 198, 201, .3), transparent); }
 .device-shadow { filter: drop-shadow(22px 30px 22px rgba(2, 8, 17, .55)); }
-.form-input { width: 100%; border: 1px solid #2d4a53; border-radius: 12px; background: #172c3d; color: #e8f4f1; padding: 13px 14px; font-size: 13px; outline: none; transition: border-color .2s ease, background-color .2s ease; }
+.form-input { width: 100%; border: 1px solid #2d4a53; border-radius: 12px; background: #172c3d; color: #e8f4f1; padding: 13px 14px; font-size: 16px; min-height: 44px; outline: none; transition: border-color .2s ease, background-color .2s ease; }
 .form-input::placeholder { color: #708e91; }
 .form-input:focus { border-color: #62ddd1; background: #193344; box-shadow: 0 0 0 3px rgba(98, 221, 209, .09); }
 .phone-float { animation: phone-float 5s ease-in-out infinite; }
@@ -175,5 +198,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .whatsapp-cta { animation: none; }
+  .whatsapp-cta, .orbit, .phone-float, .reveal, .accordion-copy, .shine-button { animation: none !important; }
+  .whatsapp-cta, .orbit, .phone-float, .reveal { transition: none; }
+}
+
+/* Alvo de toque mínimo (44px) para todo controle clicável.
+   Links dentro de parágrafo são exceção (o min-height não se aplica a inline). */
+a, button, summary, input, select, textarea {
+  min-height: 44px;
+  min-width: 44px;
 }

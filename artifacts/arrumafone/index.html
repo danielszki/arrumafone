@@ -151,18 +151,9 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <!-- Google Tag Manager: GTM-KBR4J2D5 -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtm.js?id=GTM-KBR4J2D5"
-    ></script>
-    <!-- End Google Tag Manager -->
-    <!-- Google Analytics 4: G-N9ENQTNL81. Nao crie uma tag GA4 para esta
-         mesma propriedade dentro do GTM: haveria dupla contagem. -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-N9ENQTNL81"
-    ></script>
+    <!-- Google Tag Manager: GTM-KBR4J2D5 + GA4 G-N9ENQTNL81.
+         Carregados apenas na primeira interacao do usuario (pointer/tecla/scroll):
+         ~350 KB de JS de terceiros fora da carga inicial. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -170,8 +161,28 @@
       }
       gtag('js', new Date());
       gtag('config', 'G-N9ENQTNL81');
+      (function () {
+        var carregado = false;
+        function carregar() {
+          if (carregado) return;
+          carregado = true;
+          ['pointerdown', 'keydown', 'touchstart'].forEach(function (e) {
+            window.removeEventListener(e, carregar, { passive: true });
+          });
+          var gtm = document.createElement('script');
+          gtm.async = true;
+          gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KBR4J2D5';
+          document.head.appendChild(gtm);
+          var ga = document.createElement('script');
+          ga.async = true;
+          ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-N9ENQTNL81';
+          document.head.appendChild(ga);
+        }
+        ['pointerdown', 'keydown', 'touchstart'].forEach(function (e) {
+          window.addEventListener(e, carregar, { passive: true, once: true });
+        });
+      })();
     </script>
-    <!-- End Google Analytics 4 -->
     <!-- FAQ_SCHEMA_START -->
     <script type="application/ld+json">
       {
