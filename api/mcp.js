@@ -72,6 +72,15 @@ const TOOLS = [
   },
 ];
 
+// Anotações MCP: todas as ferramentas são somente leitura (retornam dados ou
+// montam links; nada é enviado ou alterado sem o usuário confirmar fora).
+const TOOL_ANNOTATIONS = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+};
+
 async function readJson(path) {
   const response = await fetch(`${SITE}/api/v1/${path}`, { headers: { accept: "application/json" } });
   if (!response.ok) throw new Error(`Falha ao consultar ${path}: ${response.status}`);
@@ -172,7 +181,7 @@ module.exports = async function handler(req, res) {
       return res.end();
     }
     if (method === "ping") return reply({});
-    if (method === "tools/list") return reply({ tools: TOOLS });
+    if (method === "tools/list") return reply({ tools: TOOLS.map(tool => ({ annotations: TOOL_ANNOTATIONS, ...tool })) });
     if (method === "tools/call") {
       const name = params?.name;
       let result;
