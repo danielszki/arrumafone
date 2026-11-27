@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.danielszki/arrumafone",
   "title": "ArrumaFone — conserto de celular em São Paulo",
-  "description": "Assistência técnica de celular em São Paulo (ArrumaFone), atendimento em domicílio. Consulte serviços e preços de referência (troca de tela a partir de R$ 189, troca de bateria a partir de R$ 149), marcas e modelos atendidos (iPhone e Android), horários (segunda a sexta, 08h às 22h), área de atendimento e informações de contato. Monte o link de WhatsApp com a mensagem de orçamento ou o link do formulário de avaliação do aparelho. Somente leitura: nenhuma mensagem ou formulário é enviado sem o usuário revisar e confirmar.",
+  "description": "Conserto de celular em SP: serviços, preços, marcas, horários e links de WhatsApp/avaliação.",
   "repository": {
     "url": "https://github.com/danielszki/arrumafone",
     "source": "github"
