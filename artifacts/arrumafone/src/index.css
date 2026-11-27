@@ -132,13 +132,13 @@
 .shine-button:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(84, 216, 204, .18); }
 .shine-button:active { transform: translateY(0); }
 .whatsapp-cta {
-  background-color: #16a34a;
+  background-color: #15803d;
   color: #fff;
   box-shadow: 0 0 0 0 rgba(34, 197, 94, .5), 0 8px 24px rgba(22, 163, 74, .26);
   animation: whatsapp-pulse 2s ease-out infinite;
 }
 .whatsapp-cta:hover {
-  background-color: #15803d;
+  background-color: #166534;
   box-shadow: 0 10px 30px rgba(34, 197, 94, .38);
 }
 .whatsapp-floating {
