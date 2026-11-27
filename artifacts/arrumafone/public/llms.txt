@@ -36,6 +36,8 @@
 - Todas as informações de contato acima são as oficiais do site.
 
 ## Agent-Ready: API e ferramentas para agentes de IA
+- Servidor MCP (Model Context Protocol, Streamable HTTP) para agentes: https://arrumafone.vercel.app/api/mcp
+- Índice de APIs (APIs.json): /apis.json
 - Serviços e preços de referência (JSON): /api/v1/servicos.json
 - Atendimento, horários e NAP (JSON): /api/v1/atendimento.json
 - Marcas e modelos atendidos (JSON): /api/v1/marcas.json

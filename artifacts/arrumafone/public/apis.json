@@ -1,0 +1,42 @@
+{
+  "name": "ArrumaFone",
+  "description": "API pública da ArrumaFone — assistência técnica de celular em São Paulo: serviços de conserto (troca de tela, bateria, conector USB), informações de atendimento e ferramentas para agentes de IA.",
+  "image": "https://arrumafone.vercel.app/og-image.png",
+  "tags": ["conserto de celular", "assistência técnica", "troca de tela", "troca de bateria", "serviços locais", "São Paulo", "MCP"],
+  "humanURL": "https://arrumafone.vercel.app",
+  "baseURL": "https://arrumafone.vercel.app/api/v1/",
+  "contact": [
+    { "FN": "ArrumaFone", "URL": "https://arrumafone.vercel.app" }
+  ],
+  "properties": [
+    { "type": "OpenAPI", "url": "https://arrumafone.vercel.app/openapi.json" },
+    { "type": "MCP", "url": "https://arrumafone.vercel.app/api/mcp" }
+  ],
+  "apis": [
+    {
+      "name": "Serviços da ArrumaFone",
+      "description": "Serviços de conserto de celular com preços de referência (a partir de) e sinais de defeito.",
+      "tags": ["serviços", "preços"],
+      "humanURL": "https://arrumafone.vercel.app/api/v1/servicos.json",
+      "baseURL": "https://arrumafone.vercel.app/api/v1/",
+      "properties": [{ "type": "OpenAPI", "url": "https://arrumafone.vercel.app/openapi.json" }]
+    },
+    {
+      "name": "Atendimento da ArrumaFone",
+      "description": "NAP (nome, endereço, telefone), horários, área de atendimento e perfil no Google.",
+      "tags": ["atendimento", "NAP", "horários"],
+      "humanURL": "https://arrumafone.vercel.app/api/v1/atendimento.json",
+      "baseURL": "https://arrumafone.vercel.app/api/v1/",
+      "properties": [{ "type": "OpenAPI", "url": "https://arrumafone.vercel.app/openapi.json" }]
+    },
+    {
+      "name": "Marcas atendidas",
+      "description": "Política de marcas e modelos atendidos (iPhone e Android).",
+      "tags": ["marcas", "modelos"],
+      "humanURL": "https://arrumafone.vercel.app/api/v1/marcas.json",
+      "baseURL": "https://arrumafone.vercel.app/api/v1/",
+      "properties": [{ "type": "OpenAPI", "url": "https://arrumafone.vercel.app/openapi.json" }]
+    }
+  ],
+  "dateModified": "2026-12-05"
+}
