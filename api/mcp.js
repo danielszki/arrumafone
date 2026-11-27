@@ -92,7 +92,7 @@ async function callTool(name, args = {}) {
     }
     case "consultar_informacoes_de_atendimento": {
       const atendimento = await readJson("atendimento.json");
-      return { empresa: atendimento.empresa, contato: atendimento.contato, endereco: atendimento.endereco, google: atendimento.google };
+      return { empresa: atendimento.empresa, contato: atendimento.contato, endereco: atendimento.endereco, prazo_de_reparo: atendimento.prazo_de_reparo, google: atendimento.google };
     }
     case "iniciar_avaliacao": {
       if (!args.modelo || !args.problema) throw new Error("modelo e problema são obrigatórios");
