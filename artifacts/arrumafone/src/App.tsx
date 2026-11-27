@@ -287,7 +287,7 @@ const serviceDetails: ServiceDetail[] = [
     priceFrom: 'A partir de R$ 189',
     photo: { src: '/fotos/aparelho-aberto.jpg', alt: 'Celular aberto sobre a bancada durante o reparo de tela', width: 1280, height: 720 },
     faq: [
-      { q: 'Quanto tempo leva a troca de tela?', a: 'Na maioria dos casos, o serviço é feito no mesmo dia, no local. A previsão exata vem com o orçamento, antes de começarmos.' },
+      { q: 'Quanto tempo leva a troca de tela?', a: 'Na maioria dos casos, o serviço é feito no mesmo dia, no local, dependendo da disponibilidade da peça. A previsão exata vem com o orçamento, antes de começarmos.' },
       { q: 'Vocês trocam tela de iPhone e Android?', a: 'Sim. Atendemos os principais modelos de iPhone e Android. Informe o modelo exato na avaliação para conferirmos a peça.' },
       { q: 'A tela nova tem garantia?', a: 'Sim. Usamos peças selecionadas e a cobertura da garantia é explicada no orçamento, por escrito.' },
       { q: 'E se o problema não for a tela?', a: 'O diagnóstico vem antes do reparo. Se o defeito for outro — placa ou conector, por exemplo — explicamos e não mexemos no que está bom.' },
@@ -521,7 +521,7 @@ const neighborhoods: Neighborhood[] = [
     faq: [
       { q: 'Vocês atendem perto da estação da Linha 4?', a: 'Sim. Atendemos todo o distrito da Vila Sônia, incluindo o entorno da Estação Vila Sônia e do terminal de ônibus.' },
       { q: 'Atendem em casa e em apartamento?', a: 'Nos dois. Em apartamento, basta combinar a autorização na portaria.' },
-      { q: 'Quanto tempo leva o reparo?', a: 'Depende do modelo e do defeito; a previsão vem no orçamento, antes de começar. Na maioria dos casos, no mesmo dia.' },
+      { q: 'Quanto tempo leva o reparo?', a: 'Na maioria dos casos, no mesmo dia, dependendo da disponibilidade da peça. A previsão exata vem no orçamento, antes de começar.' },
     ],
     photo: { src: '/fotos/aparelho-aberto.jpg', alt: 'Celular aberto sobre a bancada durante o reparo', width: 1280, height: 720 },
   },
@@ -670,7 +670,7 @@ function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const faqs = [
     ['Vocês atendem em quais regiões?', 'Atendemos São Paulo e regiões próximas. Envie seu endereço pelo WhatsApp para confirmarmos a disponibilidade e o deslocamento.'],
-    ['Quanto tempo leva o reparo?', 'O tempo depende do modelo e do serviço. Na avaliação, informamos a previsão antes de começar — sem surpresa no meio do caminho.'],
+    ['Quanto tempo leva o reparo?', 'Na maioria dos casos, no mesmo dia, dependendo da disponibilidade da peça. Na avaliação, confirmamos a previsão antes de começar — sem surpresa no meio do caminho.'],
     ['A peça tem garantia?', 'Sim. Usamos peças selecionadas e explicamos a cobertura da garantia do serviço no orçamento.'],
     ['O atendimento é realmente em casa?', 'Sim. Combinamos o melhor horário e levamos as ferramentas necessárias até você. Em alguns casos, indicamos a retirada segura do aparelho.'],
     ['Como faço para pedir um orçamento?', 'Preencha a avaliação rápida ou chame no WhatsApp. Uma pessoa da equipe responde com os próximos passos.'],
@@ -859,6 +859,7 @@ function SiteFooter() {
           <address className="mt-4 text-[16px] not-italic leading-5 text-[#718b91]">
             <span className="block">{ADDRESS}</span>
             <a href="tel:+5511976107921" className="mt-1 inline-block font-semibold text-[#8ba7aa] hover:text-[#62ddd1]" data-testid="link-footer-phone-text">Telefone: (11) 97610-7921</a>
+            <a href="mailto:arrumafonepix@gmail.com" className="mt-1 inline-block font-semibold text-[#8ba7aa] hover:text-[#62ddd1]" data-testid="link-footer-email">E-mail: arrumafonepix@gmail.com</a>
           </address>
         </div>
         <nav aria-label="Navegação do rodapé" className="flex flex-col gap-2.5 text-[16px] font-semibold text-[#8ba7aa] sm:items-end">

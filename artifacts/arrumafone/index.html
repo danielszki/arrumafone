@@ -71,82 +71,93 @@
         rel="stylesheet"
       />
     </noscript>
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "__SITE_URL__/#localbusiness",
+  "name": "ArrumaFone",
+  "alternateName": "Arruma Fone | Conserto de Celular | Assistência Técnica",
+  "url": "__SITE_URL__/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "__SITE_URL__/"
+  },
+  "image": "__SITE_URL__/og-image.webp",
+  "logo": "__SITE_URL__/icon-512.png",
+  "description": "Conserto de celular em domicílio em São Paulo, incluindo troca de tela, bateria e reparo de conector USB.",
+  "telephone": "+5511976107921",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Julio Rebollo Perez, 322",
+    "addressLocality": "São Paulo",
+    "addressRegion": "SP",
+    "postalCode": "05538-010",
+    "addressCountry": "BR"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "São Paulo"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "22:00"
+    }
+  ],
+  "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJX7J6abtXzpQRYMFx5xrklP4",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+5511976107921",
+    "contactType": "customer service",
+    "availableLanguage": "Portuguese",
+    "email": "arrumafonepix@gmail.com"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Serviços de conserto de celular",
+    "itemListElement": [
       {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "@id": "__SITE_URL__/#localbusiness",
-        "name": "ArrumaFone",
-        "alternateName": "Arruma Fone | Conserto de Celular | Assistência Técnica",
-        "url": "__SITE_URL__/",
-        "mainEntityOfPage": { "@type": "WebPage", "@id": "__SITE_URL__/" },
-        "image": "__SITE_URL__/og-image.webp",
-        "logo": "__SITE_URL__/icon-512.png",
-        "description": "Conserto de celular em domicílio em São Paulo, incluindo troca de tela, bateria e reparo de conector USB.",
-        "telephone": "+5511976107921",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Rua Julio Rebollo Perez, 322",
-          "addressLocality": "São Paulo",
-          "addressRegion": "SP",
-          "postalCode": "05538-010",
-          "addressCountry": "BR"
-        },
-        "areaServed": {
-          "@type": "City",
-          "name": "São Paulo"
-        },
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens": "08:00",
-            "closes": "22:00"
-          }
-        ],
-        "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJX7J6abtXzpQRYMFx5xrklP4",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+5511976107921",
-          "contactType": "customer service",
-          "availableLanguage": "Portuguese"
-        },
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Serviços de conserto de celular",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Troca de tela de celular",
-                "description": "Substituição de tela quebrada ou com defeito em iPhone e Android, com peças selecionadas e garantia explicada no orçamento.",
-                "url": "__SITE_URL__/troca-de-tela"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Troca de bateria de celular",
-                "description": "Troca de bateria de celular em iPhone e Android, com avaliação do aparelho antes do serviço.",
-                "url": "__SITE_URL__/troca-de-bateria"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Reparo de conector USB de celular",
-                "description": "Reparo de conector USB de carga em iPhone e Android.",
-                "url": "__SITE_URL__/reparo-de-conector-usb"
-              }
-            }
-          ]
-        },
-        "sameAs": ["https://wa.me/5511976107921", "https://www.google.com/maps/place/?q=place_id:ChIJX7J6abtXzpQRYMFx5xrklP4"]
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Troca de tela de celular",
+          "description": "Substituição de tela quebrada ou com defeito em iPhone e Android, com peças selecionadas e garantia explicada no orçamento.",
+          "url": "__SITE_URL__/troca-de-tela"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Troca de bateria de celular",
+          "description": "Troca de bateria de celular em iPhone e Android, com avaliação do aparelho antes do serviço.",
+          "url": "__SITE_URL__/troca-de-bateria"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Reparo de conector USB de celular",
+          "description": "Reparo de conector USB de carga em iPhone e Android.",
+          "url": "__SITE_URL__/reparo-de-conector-usb"
+        }
       }
-    </script>
+    ]
+  },
+  "sameAs": [
+    "https://wa.me/5511976107921",
+    "https://www.google.com/maps/place/?q=place_id:ChIJX7J6abtXzpQRYMFx5xrklP4"
+  ]
+}</script>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -184,62 +195,60 @@
       })();
     </script>
     <!-- FAQ_SCHEMA_START -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Vocês atendem em quais regiões?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Atendemos São Paulo e regiões próximas. Envie seu endereço pelo WhatsApp para confirmarmos a disponibilidade e o deslocamento."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quanto tempo leva o reparo?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "O tempo depende do modelo e do serviço. Na avaliação, informamos a previsão antes de começar — sem surpresa no meio do caminho."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "A peça tem garantia?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sim. Usamos peças selecionadas e explicamos a cobertura da garantia do serviço no orçamento."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "O atendimento é realmente em casa?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sim. Combinamos o melhor horário e levamos as ferramentas necessárias até você. Em alguns casos, indicamos a retirada segura do aparelho."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Como faço para pedir um orçamento?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Preencha a avaliação rápida ou chame no WhatsApp. Uma pessoa da equipe responde com os próximos passos."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Vocês mexem em iPhone e Android?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Atendemos os principais modelos de iPhone e Android. Informe o modelo exato para avaliarmos a peça correta."
-            }
-          }
-        ]
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Vocês atendem em quais regiões?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Atendemos São Paulo e regiões próximas. Envie seu endereço pelo WhatsApp para confirmarmos a disponibilidade e o deslocamento."
       }
-    </script>
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto tempo leva o reparo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Na maioria dos casos, no mesmo dia, dependendo da disponibilidade da peça. A previsão exata é confirmada no orçamento, antes de começar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A peça tem garantia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Usamos peças selecionadas e explicamos a cobertura da garantia do serviço no orçamento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O atendimento é realmente em casa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Combinamos o melhor horário e levamos as ferramentas necessárias até você. Em alguns casos, indicamos a retirada segura do aparelho."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como faço para pedir um orçamento?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Preencha a avaliação rápida ou chame no WhatsApp. Uma pessoa da equipe responde com os próximos passos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vocês mexem em iPhone e Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Atendemos os principais modelos de iPhone e Android. Informe o modelo exato para avaliarmos a peça correta."
+      }
+    }
+  ]
+}</script>
     <!-- FAQ_SCHEMA_END -->
   </head>
   <body>

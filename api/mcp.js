@@ -35,7 +35,7 @@ const TOOLS = [
   {
     name: "consultar_informacoes_de_atendimento",
     description:
-      "Informações de atendimento: nome, endereço, telefone, WhatsApp, perfil no Google e link para avaliação do aparelho.",
+      "Informações de atendimento: nome, endereço, telefone, e-mail, WhatsApp, prazo de reparo, perfil no Google e link para avaliação do aparelho.",
     inputSchema: { type: "object", properties: {}, required: [] },
   },
   {

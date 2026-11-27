@@ -23,7 +23,7 @@
     "/api/v1/atendimento.json": {
       "get": {
         "operationId": "consultarAtendimento",
-        "summary": "NAP (nome, endereço, telefone), horários, área de atendimento e links do Google.",
+        "summary": "NAP (nome, endereço, telefone, e-mail), prazo, horários, área de atendimento e links do Google.",
         "responses": {
           "200": {
             "description": "Informações de atendimento",

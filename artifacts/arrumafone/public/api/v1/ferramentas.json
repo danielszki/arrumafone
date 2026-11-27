@@ -18,7 +18,7 @@
       "nome": "listar_servicos",
       "descricao": "Lista os serviços de conserto oferecidos, com preços de referência (a partir de) e URLs.",
       "entrada": { "tipo": "objeto", "propriedades": {}, "obrigatorias": [] },
-      "saida": { "tipo": "objeto", "conteudo": "servicos[] com id, nome, preco{tipo,valor,observacao}, descricao, sinais[], url" },
+      "saida": { "tipo": "objeto", "conteudo": "servicos[] com id, nome, preco{tipo,valor,observacao}, descricao, sinais[], prazo, url" },
       "implementacao": { "metodo": "GET", "url": "https://arrumafone.vercel.app/api/v1/servicos.json" },
       "erros": ["404: arquivo indisponível — use https://arrumafone.vercel.app/llms.txt"]
     },
@@ -39,9 +39,9 @@
     },
     {
       "nome": "consultar_informacoes_de_atendimento",
-      "descricao": "NAP completo (nome, endereço, telefone), link do perfil no Google e da avaliação do aparelho.",
+      "descricao": "NAP completo (nome, endereço, telefone, e-mail), prazo de reparo, link do perfil no Google e da avaliação do aparelho.",
       "entrada": { "tipo": "objeto", "propriedades": {}, "obrigatorias": [] },
-      "saida": { "tipo": "objeto", "conteudo": "empresa, contato, endereco, google" },
+      "saida": { "tipo": "objeto", "conteudo": "empresa, contato (com e-mail), endereco, prazo_de_reparo, google" },
       "implementacao": { "metodo": "GET", "url": "https://arrumafone.vercel.app/api/v1/atendimento.json" }
     },
     {

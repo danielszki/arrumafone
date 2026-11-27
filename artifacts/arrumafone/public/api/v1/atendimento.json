@@ -13,7 +13,8 @@
       "link_base": "https://wa.me/5511976107921",
       "como_montar_mensagem": "https://wa.me/5511976107921?text=<mensagem codificada em URL>; nunca envie mensagem sem o usuário confirmar o texto."
     },
-    "avaliacao_do_aparelho": "https://arrumafone.vercel.app/avaliacao"
+    "avaliacao_do_aparelho": "https://arrumafone.vercel.app/avaliacao",
+    "email": "arrumafonepix@gmail.com"
   },
   "endereco": {
     "linha": "Rua Júlio Rebollo Perez, 322",
@@ -24,7 +25,13 @@
     "observacao": "Base da assistência; o atendimento é feito em domicílio (casa ou trabalho do cliente)."
   },
   "horario": {
-    "dias": ["segunda", "terça", "quarta", "quinta", "sexta"],
+    "dias": [
+      "segunda",
+      "terça",
+      "quarta",
+      "quinta",
+      "sexta"
+    ],
     "abre": "08:00",
     "fecha": "22:00",
     "observacao": "Confirme a disponibilidade pelo WhatsApp antes de se deslocar."
@@ -42,6 +49,14 @@
   },
   "google": {
     "perfil": "https://www.google.com/maps/place/?q=place_id:ChIJX7J6abtXzpQRYMFx5xrklP4",
-    "avaliacoes": { "nota": 5.0, "total": 1, "url_avaliar": "https://arrumafone.vercel.app/avalie-no-google" }
+    "avaliacoes": {
+      "nota": 5.0,
+      "total": 1,
+      "url_avaliar": "https://arrumafone.vercel.app/avalie-no-google"
+    }
+  },
+  "prazo_de_reparo": {
+    "prazo": "No mesmo dia, na maioria dos casos",
+    "observacao": "Depende da disponibilidade da peça. A previsão exata é confirmada no orçamento, antes de começar."
   }
 }
