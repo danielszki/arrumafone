@@ -181,8 +181,18 @@ await writeFile(
   `User-agent: *
 Allow: /
 
-# IA / LLM
-# Consulte ${siteUrl}/llms.txt para um resumo estruturado do site.
+# Agentes de IA e mecanismos de resposta — conteúdo público e factual
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: Google-Extended
+Allow: /
+
+# Resumo estruturado para IAs: ${siteUrl}/llms.txt
+# API pública para agentes: ${siteUrl}/api/v1/ferramentas.json e ${siteUrl}/openapi.json
 
 Sitemap: ${siteUrl}/sitemap.xml
 `,
