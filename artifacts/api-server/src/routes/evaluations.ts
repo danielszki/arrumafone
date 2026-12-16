@@ -10,13 +10,37 @@ const RESEND_URL = "https://api.resend.com/emails";
 const SUCCESS_MESSAGE =
   "Avaliação enviada com sucesso! Entraremos em contato em breve.";
 
+const hits = new Map<string, { count: number; resetAt: number }>();
+function rateLimit(ip: string, limit = 10, windowMs = 10 * 60 * 1000): boolean {
+  const now = Date.now();
+
+  // Opportunistic cleanup to avoid unbounded in-memory growth.
+  if (hits.size > 5000) {
+    for (const [key, value] of hits) {
+      if (value.resetAt <= now) hits.delete(key);
+    }
+  }
+
+  const entry = hits.get(ip);
+  if (!entry || entry.resetAt <= now) {
+    hits.set(ip, { count: 1, resetAt: now + windowMs });
+    return true;
+  }
+  if (entry.count >= limit) return false;
+  entry.count += 1;
+  return true;
+}
+
+const HTML_ESCAPE_MAP: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#039;",
+};
+
 function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+  return value.replace(/[&<>"']/g, (ch) => HTML_ESCAPE_MAP[ch] ?? ch);
 }
 
 function buildEmailText(fields: EvaluationInput): string {
@@ -53,6 +77,12 @@ function buildEmailHtml(fields: EvaluationInput): string {
 }
 
 router.post("/evaluations", async (req, res): Promise<void> => {
+  const ip = req.ip || req.socket.remoteAddress || "unknown";
+  if (!rateLimit(ip)) {
+    res.status(429).json({ error: "Muitas tentativas. Tente novamente em alguns minutos." });
+    return;
+  }
+
   const parsed = SendEvaluationBodySchema.safeParse(req.body);
   if (!parsed.success) {
     req.log.warn({ errors: parsed.error.flatten() }, "Invalid evaluation submission");
@@ -80,8 +110,11 @@ router.post("/evaluations", async (req, res): Promise<void> => {
   const fields = parsed.data;
 
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10_000);
     const providerResponse = await fetch(RESEND_URL, {
       method: "POST",
+      signal: controller.signal,
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
@@ -94,7 +127,7 @@ router.post("/evaluations", async (req, res): Promise<void> => {
         text: buildEmailText(fields),
         html: buildEmailHtml(fields),
       }),
-    });
+    }).finally(() => clearTimeout(timeout));
 
     if (!providerResponse.ok) {
       const providerError = await providerResponse.text();
