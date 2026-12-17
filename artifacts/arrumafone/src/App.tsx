@@ -29,7 +29,8 @@ const WHATSAPP_URL = 'https://wa.me/5511976107921';
 const PHONE_LABEL = '(11) 97610-7921';
 const ADDRESS = 'Rua Júlio Rebollo Perez, 322 — Butantã, São Paulo - SP';
 const ADDRESS_QUERY = encodeURIComponent('Rua Julio Rebollo Perez, 322, São Paulo, SP, Brasil');
-const MAP_EMBED_URL = `https://maps.google.com/maps?q=${ADDRESS_QUERY}&output=embed`;
+const MAP_EMBED_URL =
+  'https://www.openstreetmap.org/export/embed.html?bbox=-46.74214%2C-23.59232%2C-46.73214%2C-23.58432&layer=mapnik&marker=-23.58832%2C-46.73714';
 const MAP_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${ADDRESS_QUERY}`;
 const EVALUATION_API_URL = (
   import.meta.env.VITE_EVALUATION_API_URL || '/api'
