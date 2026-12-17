@@ -1047,18 +1047,18 @@ function App({ ssrPath }: { ssrPath?: string }) {
       const el = document.getElementById('mapa');
       if (!el) return;
       const L = (window as any).L;
-      L.Icon.Default.imagePath = '/mapa';
-      L.Icon.Default.mergeOptions({
-        iconUrl: '/mapa/marker-icon.png',
-        iconRetinaUrl: '/mapa/marker-icon-2x.png',
-        shadowUrl: '/mapa/marker-shadow.png',
+      const meuIcone = L.divIcon({
+        className: 'meu-marcador',
+        html: '<div style="width:22px;height:22px;background:#15803d;border-radius:50%;border:2.5px solid #ffffff;box-shadow:0 2px 4px rgba(0,0,0,0.3);"></div>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11],
       });
       const mapa = L.map('mapa', { scrollWheelZoom: false }).setView(MAP_CENTER, 16);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors',
         maxZoom: 19,
       }).addTo(mapa);
-      L.marker(MAP_CENTER).addTo(mapa).bindPopup('ArrumaFone — conserto de celular em domicílio');
+      L.marker(MAP_CENTER, { icon: meuIcone }).addTo(mapa).bindPopup('ArrumaFone — conserto de celular em domicílio');
       mapa.invalidateSize();
     };
     document.head.appendChild(script);
