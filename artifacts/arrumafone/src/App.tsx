@@ -29,12 +29,12 @@ const WHATSAPP_URL = 'https://wa.me/5511976107921';
 const PHONE_LABEL = '(11) 97610-7921';
 const ADDRESS = 'Rua Júlio Rebollo Perez, 322 — Butantã, São Paulo - SP';
 const ADDRESS_QUERY = encodeURIComponent('Rua Julio Rebollo Perez, 322, São Paulo, SP, Brasil');
-const MAP_EMBED_URL =
-  'https://www.openstreetmap.org/export/embed.html?bbox=-46.74214%2C-23.59232%2C-46.73214%2C-23.58432&layer=mapnik&marker=-23.58832%2C-46.73714';
 const MAP_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${ADDRESS_QUERY}`;
 const EVALUATION_API_URL = (
   import.meta.env.VITE_EVALUATION_API_URL || '/api'
 ).replace(/\/$/, '');
+
+const MAP_CENTER = [-23.5883201, -46.7371423] as [number, number];
 
 const GOOGLE_PLACE_ID = 'ChIJX7J6abtXzpQRYMFx5xrklP4';
 const GOOGLE_PROFILE_URL = `https://www.google.com/maps/place/?q=place_id:${GOOGLE_PLACE_ID}`;
@@ -738,14 +738,7 @@ function Home() {
         <section className="seam-diagonal bg-[#d4e7df] py-16 text-[#132536]" aria-label="Área de atendimento">
           <div className="w-full grid gap-10 md:grid-cols-[1fr_1fr] px-6 sm:px-12 lg:px-24 items-center">
             <div className="overflow-hidden rounded-[24px] border border-[#a9cbc3] bg-[#bddbd2] w-full max-w-[600px]" data-testid="map-area">
-              <iframe
-                src={MAP_EMBED_URL}
-                title={`Mapa da localização: ${ADDRESS}`}
-                className="h-[300px] w-full border-0 sm:h-[360px]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+              <div id="mapa" className="h-[300px] w-full sm:h-[360px]" />
               <a href={MAP_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="block bg-[#e3f0e9] px-4 py-3 text-center text-[16px] font-bold text-[#255355] hover:bg-white" data-testid="link-google-maps">
                 <MapPin size={15} className="mr-2 inline text-[#0d5f58]" />Abrir endereço no Google Maps
               </a>
@@ -1036,6 +1029,35 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
 }
 
 function App({ ssrPath }: { ssrPath?: string }) {
+  // Mapa da assistência (Leaflet + tiles OpenStreetMap). Injetado via CDN
+  // e inicializado no cliente; evita o bloqueio de iframe do embed do Google Maps/OSM.
+  useEffect(() => {
+    if (typeof window === 'undefined' || document.getElementById('mapa-leaflet-css')) return;
+    const link = document.createElement('link');
+    link.id = 'mapa-leaflet-css';
+    link.rel = 'stylesheet';
+    link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(link);
+
+    const script = document.createElement('script');
+    script.id = 'mapa-leaflet-js';
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.async = true;
+    script.onload = () => {
+      const el = document.getElementById('mapa');
+      if (!el) return;
+      const L = (window as any).L;
+      const mapa = L.map('mapa', { scrollWheelZoom: false }).setView(MAP_CENTER, 16);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors',
+        maxZoom: 19,
+      }).addTo(mapa);
+      L.marker(MAP_CENTER).addTo(mapa).bindPopup('ArrumaFone — conserto de celular em domicílio');
+      mapa.invalidateSize();
+    };
+    document.head.appendChild(script);
+  }, []);
+
   return <QueryClientProvider client={queryClient}><TooltipProvider><WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} ssrPath={ssrPath}><Router /></WouterRouter></TooltipProvider></QueryClientProvider>;
 }
 
