@@ -133,7 +133,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'sha256-7vPeHM6sChnmx1gTfDuPzrV01g9P2HV22j+bxQAxfok=' 'sha256-9aqIb8jnyrMySf7WDvKip23O5lZFudniLyhZs8FoBGs=' 'sha256-9bnUJ1q+Hq1CJq1UHBQukaAwUqt9Gt/mOFWAWfvqXNo=' 'sha256-AGCRmYxP+3MJb2dhV8tfU3Annc087BYe9ZT76MHPFYE=' 'sha256-Au6koG/UyyhlAvdSUeUTRQ3qKVD3uUcwVPBADQsqxNs=' 'sha256-DJUqscPaNOBQOSJ4Fk1kIttwjxDp64WEIdXhr4Cj/Ms=' 'sha256-I6aNWRtA+WV66YLz4UyYDK1xFQhmvYRpyqpPicc8IME=' 'sha256-Jq7SMqmo6PyJrnxO8cBe14j6BrQP3VNwHn62D5Nurbk=' 'sha256-ME48i2H/Z1ja+mhsDmToMPtgmR6gCgVeREjCKRzzD34=' 'sha256-RtmdpfwjLoI6wmQMYZxfwDK13k1F66cA1KNZkZbwXDk=' 'sha256-SWqa1mMF+NLRW1/AFJyIB52Ua3cWnvrvww87BDrvl6g=' 'sha256-XCAF1KY6y8gzzRloC0Yu5hMSLJ4nIbeFaG6TWbMMdPk=' 'sha256-Y4Wo/ADS8JxgjD1XV5RDZDOyUWITlp6jL6azK2/+suI=' 'sha256-c9qLMFvvtVtk6R78LnFvMok+dt+GYHAQtzFaw9JRC9s=' 'sha256-eYNyg6cWBSjOYvDitwINMHSoGbfUAaxXzz1ARpfdHBU=' 'sha256-fWylWjq3FPDjJxj3QETasBmwMKvR7l4SoWvDzWdp6MA=' 'sha256-k6y2+W8fn7EebykrO2NCPD4Ebp6xA2xZD8ZOVIsS1k0=' 'sha256-qO3ft7m28uNIH9QgMabQRgKe2Ev5OyKzx8FxeIQhVwY=' 'sha256-sHEJqtzhFDCkX4DBbxaGZa25Aw6wBT8gopapQ2ZNrJE=' 'sha256-x/T6yF2FSPLB53Q4d2evBAFPqGl/UjBdpRacJh2zvyQ=' 'sha256-yZjB3BBH92h8r4IGV6hfmohg5Ih8qyCVq+M1mQcvlsg=' 'sha256-zclrR0D6hjs+qo+WtTep72nmyEO654KDZFLVpJ5qdEI=' https://www.googletagmanager.com https://www.google-analytics.com 'strict-dynamic'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.googletagmanager.com; upgrade-insecure-requests"
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.googletagmanager.com; upgrade-insecure-requests"
         },
         {
           "key": "X-DNS-Prefetch-Control",
@@ -142,7 +142,6 @@
         {
           "key": "X-Permitted-Cross-Domain-Policies",
           "value": "none"
-        }
       ]
     },
     {
