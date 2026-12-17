@@ -5,31 +5,96 @@
   "buildCommand": "pnpm run typecheck:libs && PORT=4173 BASE_PATH=/ VITE_EVALUATION_API_URL=/api VITE_PUBLIC_SITE_URL=https://arrumafone.vercel.app pnpm --filter @workspace/arrumafone run build",
   "outputDirectory": "artifacts/arrumafone/dist/public",
   "rewrites": [
-    { "source": "/avaliacao", "destination": "/avaliacao/index.html" },
-    { "source": "/avaliacao/", "destination": "/avaliacao/index.html" },
-    { "source": "/troca-de-tela", "destination": "/troca-de-tela/index.html" },
-    { "source": "/troca-de-tela/", "destination": "/troca-de-tela/index.html" },
-    { "source": "/troca-de-bateria", "destination": "/troca-de-bateria/index.html" },
-    { "source": "/troca-de-bateria/", "destination": "/troca-de-bateria/index.html" },
-    { "source": "/reparo-de-conector-usb", "destination": "/reparo-de-conector-usb/index.html" },
-    { "source": "/reparo-de-conector-usb/", "destination": "/reparo-de-conector-usb/index.html" },
-    { "source": "/conserto-de-celular-butanta", "destination": "/conserto-de-celular-butanta/index.html" },
-    { "source": "/conserto-de-celular-butanta/", "destination": "/conserto-de-celular-butanta/index.html" },
-    { "source": "/conserto-de-celular-morumbi", "destination": "/conserto-de-celular-morumbi/index.html" },
-    { "source": "/conserto-de-celular-morumbi/", "destination": "/conserto-de-celular-morumbi/index.html" },
-    { "source": "/conserto-de-celular-vila-sonia", "destination": "/conserto-de-celular-vila-sonia/index.html" },
-    { "source": "/conserto-de-celular-vila-sonia/", "destination": "/conserto-de-celular-vila-sonia/index.html" },
-    { "source": "/conserto-de-celular-raposo-tavares", "destination": "/conserto-de-celular-raposo-tavares/index.html" },
-    { "source": "/conserto-de-celular-raposo-tavares/", "destination": "/conserto-de-celular-raposo-tavares/index.html" },
-    { "source": "/conserto-de-celular-pinheiros", "destination": "/conserto-de-celular-pinheiros/index.html" },
-    { "source": "/conserto-de-celular-pinheiros/", "destination": "/conserto-de-celular-pinheiros/index.html" },
-    { "source": "/avalie-no-google", "destination": "/avalie-no-google/index.html" },
-    { "source": "/avalie-no-google/", "destination": "/avalie-no-google/index.html" }
+    {
+      "source": "/avaliacao",
+      "destination": "/avaliacao/index.html"
+    },
+    {
+      "source": "/avaliacao/",
+      "destination": "/avaliacao/index.html"
+    },
+    {
+      "source": "/troca-de-tela",
+      "destination": "/troca-de-tela/index.html"
+    },
+    {
+      "source": "/troca-de-tela/",
+      "destination": "/troca-de-tela/index.html"
+    },
+    {
+      "source": "/troca-de-bateria",
+      "destination": "/troca-de-bateria/index.html"
+    },
+    {
+      "source": "/troca-de-bateria/",
+      "destination": "/troca-de-bateria/index.html"
+    },
+    {
+      "source": "/reparo-de-conector-usb",
+      "destination": "/reparo-de-conector-usb/index.html"
+    },
+    {
+      "source": "/reparo-de-conector-usb/",
+      "destination": "/reparo-de-conector-usb/index.html"
+    },
+    {
+      "source": "/conserto-de-celular-butanta",
+      "destination": "/conserto-de-celular-butanta/index.html"
+    },
+    {
+      "source": "/conserto-de-celular-butanta/",
+      "destination": "/conserto-de-celular-butanta/index.html"
+    },
+    {
+      "source": "/conserto-de-celular-morumbi",
+      "destination": "/conserto-de-celular-morumbi/index.html"
+    },
+    {
+      "source": "/conserto-de-celular-morumbi/",
+      "destination": "/conserto-de-celular-morumbi/index.html"
+    },
+    {
+      "source": "/conserto-de-celular-vila-sonia",
+      "destination": "/conserto-de-celular-vila-sonia/index.html"
+    },
+    {
+      "source": "/conserto-de-celular-vila-sonia/",
+      "destination": "/conserto-de-celular-vila-sonia/index.html"
+    },
+    {
+      "source": "/conserto-de-celular-raposo-tavares",
+      "destination": "/conserto-de-celular-raposo-tavares/index.html"
+    },
+    {
+      "source": "/conserto-de-celular-raposo-tavares/",
+      "destination": "/conserto-de-celular-raposo-tavares/index.html"
+    },
+    {
+      "source": "/conserto-de-celular-pinheiros",
+      "destination": "/conserto-de-celular-pinheiros/index.html"
+    },
+    {
+      "source": "/conserto-de-celular-pinheiros/",
+      "destination": "/conserto-de-celular-pinheiros/index.html"
+    },
+    {
+      "source": "/avalie-no-google",
+      "destination": "/avalie-no-google/index.html"
+    },
+    {
+      "source": "/avalie-no-google/",
+      "destination": "/avalie-no-google/index.html"
+    }
   ],
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.arrumafone.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.arrumafone.vercel.app"
+        }
+      ],
       "destination": "https://arrumafone.vercel.app/$1",
       "permanent": true
     }
@@ -38,23 +103,55 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
-        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" },
-        { "key": "Cross-Origin-Resource-Policy", "value": "same-site" },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-site"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'sha256-I6aNWRtA+WV66YLz4UyYDK1xFQhmvYRpyqpPicc8IME=' 'sha256-SWqa1mMF+NLRW1/AFJyIB52Ua3cWnvrvww87BDrvl6g=' 'sha256-RtmdpfwjLoI6wmQMYZxfwDK13k1F66cA1KNZkZbwXDk=' 'sha256-nPogt0jGj0RmysPxQR83EYj+yj9xpx3NFQHXC0Jmpr4=' https://www.googletagmanager.com https://www.google-analytics.com 'strict-dynamic'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.googletagmanager.com; upgrade-insecure-requests"
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'sha256-7vPeHM6sChnmx1gTfDuPzrV01g9P2HV22j+bxQAxfok=' 'sha256-9aqIb8jnyrMySf7WDvKip23O5lZFudniLyhZs8FoBGs=' 'sha256-9bnUJ1q+Hq1CJq1UHBQukaAwUqt9Gt/mOFWAWfvqXNo=' 'sha256-AGCRmYxP+3MJb2dhV8tfU3Annc087BYe9ZT76MHPFYE=' 'sha256-Au6koG/UyyhlAvdSUeUTRQ3qKVD3uUcwVPBADQsqxNs=' 'sha256-DJUqscPaNOBQOSJ4Fk1kIttwjxDp64WEIdXhr4Cj/Ms=' 'sha256-I6aNWRtA+WV66YLz4UyYDK1xFQhmvYRpyqpPicc8IME=' 'sha256-Jq7SMqmo6PyJrnxO8cBe14j6BrQP3VNwHn62D5Nurbk=' 'sha256-ME48i2H/Z1ja+mhsDmToMPtgmR6gCgVeREjCKRzzD34=' 'sha256-RtmdpfwjLoI6wmQMYZxfwDK13k1F66cA1KNZkZbwXDk=' 'sha256-SWqa1mMF+NLRW1/AFJyIB52Ua3cWnvrvww87BDrvl6g=' 'sha256-XCAF1KY6y8gzzRloC0Yu5hMSLJ4nIbeFaG6TWbMMdPk=' 'sha256-Y4Wo/ADS8JxgjD1XV5RDZDOyUWITlp6jL6azK2/+suI=' 'sha256-c9qLMFvvtVtk6R78LnFvMok+dt+GYHAQtzFaw9JRC9s=' 'sha256-eYNyg6cWBSjOYvDitwINMHSoGbfUAaxXzz1ARpfdHBU=' 'sha256-fWylWjq3FPDjJxj3QETasBmwMKvR7l4SoWvDzWdp6MA=' 'sha256-k6y2+W8fn7EebykrO2NCPD4Ebp6xA2xZD8ZOVIsS1k0=' 'sha256-qO3ft7m28uNIH9QgMabQRgKe2Ev5OyKzx8FxeIQhVwY=' 'sha256-sHEJqtzhFDCkX4DBbxaGZa25Aw6wBT8gopapQ2ZNrJE=' 'sha256-x/T6yF2FSPLB53Q4d2evBAFPqGl/UjBdpRacJh2zvyQ=' 'sha256-yZjB3BBH92h8r4IGV6hfmohg5Ih8qyCVq+M1mQcvlsg=' 'sha256-zclrR0D6hjs+qo+WtTep72nmyEO654KDZFLVpJ5qdEI=' https://www.googletagmanager.com https://www.google-analytics.com 'strict-dynamic'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.googletagmanager.com; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-DNS-Prefetch-Control",
+          "value": "off"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
         }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]
