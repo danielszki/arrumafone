@@ -1047,6 +1047,7 @@ function App({ ssrPath }: { ssrPath?: string }) {
       const el = document.getElementById('mapa');
       if (!el) return;
       const L = (window as any).L;
+      L.Icon.Default.imagePath = '/mapa';
       L.Icon.Default.mergeOptions({
         iconUrl: '/mapa/marker-icon.png',
         iconRetinaUrl: '/mapa/marker-icon-2x.png',
