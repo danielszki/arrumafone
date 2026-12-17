@@ -1029,24 +1029,29 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
 }
 
 function App({ ssrPath }: { ssrPath?: string }) {
-  // Mapa da assistência (Leaflet + tiles OpenStreetMap). Injetado via CDN
-  // e inicializado no cliente; evita o bloqueio de iframe do embed do Google Maps/OSM.
+  // Mapa da assistência (Leaflet + tiles OpenStreetMap). CSS/JS servidos do
+  // próprio site ('self') para não bater na Content Security Policy.
   useEffect(() => {
     if (typeof window === 'undefined' || document.getElementById('mapa-leaflet-css')) return;
     const link = document.createElement('link');
     link.id = 'mapa-leaflet-css';
     link.rel = 'stylesheet';
-    link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    link.href = '/mapa/leaflet.css';
     document.head.appendChild(link);
 
     const script = document.createElement('script');
     script.id = 'mapa-leaflet-js';
-    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.src = '/mapa/leaflet.js';
     script.async = true;
     script.onload = () => {
       const el = document.getElementById('mapa');
       if (!el) return;
       const L = (window as any).L;
+      L.Icon.Default.mergeOptions({
+        iconUrl: '/mapa/marker-icon.png',
+        iconRetinaUrl: '/mapa/marker-icon-2x.png',
+        shadowUrl: '/mapa/marker-shadow.png',
+      });
       const mapa = L.map('mapa', { scrollWheelZoom: false }).setView(MAP_CENTER, 16);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors',
